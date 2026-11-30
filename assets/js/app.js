@@ -116,8 +116,8 @@
       var best = r.id === bestId && !r.retired;
       var pillClass = r.retired ? "plan-pill dead" : (r.overflow ? "plan-pill warn" : "plan-pill");
       var right = [];
-      if (o.perUnitLabel && r.perUnit) right.push(r.perUnit);
-      if (o.secondLabel && r.second) right.push(r.second);
+      if (r.perUnit) right.push(r.perUnit);
+      if (r.second) right.push(r.second);
       return '<tr class="' + (best ? "is-best" : "") + '">' +
         '<td><div class="v-name">' + esc(r.vendor) +
           ' <span class="' + pillClass + '">' + esc(r.planName) + "</span>" +
