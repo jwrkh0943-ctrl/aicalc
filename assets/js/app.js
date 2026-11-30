@@ -400,7 +400,8 @@
           if (!m) return "";
           return '<tr><td class="rowlabel">' + v + '</td><td>' + esc(m.name) +
             '</td><td class="n">' + money(m.input, 2) + '</td><td class="n">' + money(m.output, 2) +
-            '</td><td class="n">' + money(m.monthly) + "</td></tr>";
+            '</td><td class="n">' + money(m.cached, 3) + '</td><td class="n">' + money(m.monthly) +
+            '</td><td><small>' + esc(m.note || "") + "</small></td></tr>";
         }).join("");
       }
       setText("#l-footer-blend", E.fmtCompact(r.totalTokensM * 1e6) + " tokens");

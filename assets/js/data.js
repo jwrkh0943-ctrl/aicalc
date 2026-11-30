@@ -157,7 +157,7 @@
 
   /* ---------- LLM API ---------- */
   var LLM_MODELS = [
-    { vendor: "OpenAI", name: "gpt-6.2-sol", input: 2.0, output: 10.0, cached: 0.20, note: "Long context doubles to $4 / $15" },
+    { vendor: "OpenAI", name: "gpt-6.2-sol", input: 2.0, output: 10.0, cached: 0.20, note: "Long context $4 / $15" },
     { vendor: "OpenAI", name: "gpt-6-luna", input: 0.10, output: 0.50, cached: 0.01 },
     { vendor: "OpenAI", name: "gpt-5.6-terra", input: 2.0, output: 12.0, cached: 0.20 },
     { vendor: "OpenAI", name: "gpt-5.1", input: 1.25, output: 10.0, cached: 0.125 },

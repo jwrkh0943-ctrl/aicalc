@@ -308,7 +308,7 @@
       monthly: round2(totalSeconds * soraRate), credits: 0,
       creditsPerClip: 0, capacity: null, overflow: false,
       retired: true,
-      note: "Last list price $" + soraRate + "/s at " + (res === "1080" ? "1080p" : "720p") + " — API shut down"
+      note: "Last list price $" + soraRate.toFixed(2) + "/s at " + (res === "1080" ? "1080p" : "720p") + " — API shut down"
     });
 
     rows.forEach(function (r) {
