@@ -176,7 +176,9 @@
     }
     rows.push({
       id: "opusclip", vendor: oc.label, billing: oc.billing,
-      planName: ocPick.plan.name + (ocPick.overflow ? " + " + Math.ceil(ocPick.extra / oc.extraPackCredits) + " pack(s)" : ""),
+      planName: ocPick.plan.name + (ocPick.overflow
+        ? " + " + Math.ceil(ocPick.extra / oc.extraPackCredits) + " pack" + (Math.ceil(ocPick.extra / oc.extraPackCredits) > 1 ? "s" : "")
+        : ""),
       monthly: round2(ocCost), need: ocNeed, capacity: ocPick.capacity, unit: "min",
       note: oc.creditNote, overflow: ocPick.overflow
     });

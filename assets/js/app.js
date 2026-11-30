@@ -211,6 +211,13 @@
       render();
     });
     wireSeg("#v-unit", function (val) {
+      var pace = num(cpwEl, 950) || 950;
+      if (val === "characters" && mode !== "characters" && charsEl) {
+        charsEl.value = Math.round(num(minutesEl, 60) * pace);
+      } else if (val === "minutes" && mode === "characters" && minutesEl) {
+        minutesEl.value = Math.max(1, Math.round(num(charsEl, 57000) / pace));
+        if (rangeEl) rangeEl.value = Math.min(600, minutesEl.value);
+      }
       mode = val;
       if (minutesWrap) minutesWrap.hidden = val === "characters";
       if (charsWrap) charsWrap.hidden = val !== "characters";
