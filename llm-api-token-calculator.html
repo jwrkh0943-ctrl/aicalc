@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LLM API Token Cost Calculator 2026 | GPT vs Claude vs Gemini</title>
+<meta name="description" content="Turn monthly input and output tokens into a real API bill. Compare GPT-6.2 Sol, Claude Sonnet 5.5, Gemini 4 Carbon and their budget siblings, with cached-input and batch pricing applied. Official prices checked November 30, 2026 — including Google's December 1 price doubling.">
+<link rel="canonical" href="https://jwrkh0943-ctrl.github.io/aicalc/llm-api-token-calculator.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#3355ff">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AI Calc Lab">
+<meta property="og:title" content="LLM API Token Cost Calculator — GPT vs Claude vs Gemini">
+<meta property="og:description" content="Your monthly tokens, priced across 17 models from OpenAI, Anthropic and Google, cached input and batch discounts included.">
+<meta property="og:url" content="https://jwrkh0943-ctrl.github.io/aicalc/llm-api-token-calculator.html">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css?v=1">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "LLM API Token Cost Calculator",
+  "url": "https://jwrkh0943-ctrl.github.io/aicalc/llm-api-token-calculator.html",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Any browser",
+  "inLanguage": "en",
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+  "description": "Calculates monthly LLM API cost for OpenAI GPT, Anthropic Claude and Google Gemini models from input and output token volume, prompt caching and batch pricing."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "Why do output tokens cost more than input tokens?", "acceptedAnswer": {"@type": "Answer", "text": "Input tokens are processed in parallel, while output tokens are generated one at a time, so the vendor pays for sequential compute. On the current frontier flagships output costs five times input: GPT-6.2 Sol, Claude Sonnet 5.5 and Gemini 4 Carbon all list $2 per million input and $10 per million output."}},
+    {"@type": "Question", "name": "How much does 50M input and 10M output tokens cost per month?", "acceptedAnswer": {"@type": "Answer", "text": "$200 on each of the three frontier flagships at list price: 50 × $2 plus 10 × $10. On budget tiers it falls sharply — gpt-6-luna at $0.10 / $0.50 costs $10, and Gemini 3.1 Flash-Lite at $0.25 / $1.50 costs $27.50 for the same volume."}},
+    {"@type": "Question", "name": "Does prompt caching really save money?", "acceptedAnswer": {"@type": "Answer", "text": "Only when a large prefix repeats. If 70% of your input is a fixed system prompt, GPT-6.2 Sol's cached rate of $0.20 per million cuts a $200 bill to about $137, a 31% saving. If every request carries different text, caching saves nothing and the write surcharge can cost more."}},
+    {"@type": "Question", "name": "Are prices changing soon?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Google lists Gemini 4 Carbon and 4 Argon at $2 / $10 through November 30, 2026 and $4 / $20 from December 1, 2026 — a doubling. Gemini 3.6 Flash rises from $0.75 / $3.75 to $1.50 / $7.50 on January 1, 2027."}}
+  ]
+}
+</script>
+</head>
+<body data-page="llm">
+<a class="skip-link" href="#calc">Skip to the calculator</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="AI Calc Lab home">
+      <span class="brand-mark" aria-hidden="true">Σ</span>
+      <span class="brand-name">AI Calc <span>Lab</span></span>
+    </a>
+    <nav class="nav" aria-label="Calculators">
+      <a href="ai-voice-cost-calculator.html">Voice &amp; dubbing</a>
+      <a href="ai-shorts-clipper-calculator.html">Shorts clipping</a>
+      <a href="ai-video-gen-calculator.html">Video generation</a>
+      <a href="llm-api-token-calculator.html" aria-current="page">LLM tokens</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Switch to dark mode">☾</button>
+  </div>
+</header>
+
+<main class="page">
+  <section class="hero">
+    <span class="eyebrow">LLM API · prices checked November 30, 2026</span>
+    <h1>LLM API Token Cost Calculator</h1>
+    <p class="hero-sub">Model pages quote two numbers, input and output, and your bill depends on the ratio between them. Enter your monthly token volume to price 17 models from OpenAI, Anthropic and Google on the same inputs — with prompt caching and batch pricing applied where the vendor publishes them.</p>
+    <div class="hero-meta">
+      <span>GPT · Claude · Gemini</span>
+      <span>17 models, 3 vendors</span>
+      <span>Cache and batch included</span>
+    </div>
+  </section>
+
+  <div class="banner">
+    <span class="pulse" aria-hidden="true"></span>
+    <span><strong>Price change tomorrow:</strong> Gemini 4 Carbon and 4 Argon double from $2 / $10 to $4 / $20 per 1M tokens on December 1, 2026. The table below shows today's rate; the note on each row flags the change.</span>
+  </div>
+
+  <section class="section" id="calc">
+    <div class="calc-wrap">
+      <form class="card calc-card" id="l-form" onsubmit="return false">
+        <h2>Your monthly token volume</h2>
+        <p class="calc-sub">Defaults: a chat product at 50M input and 10M output tokens a month.</p>
+
+        <div class="field">
+          <label for="l-input">Input tokens <span class="hint">in millions</span></label>
+          <div class="input-row">
+            <input id="l-input" type="number" min="0" max="1000000" step="1" value="50" inputmode="numeric" aria-label="Input tokens per month in millions">
+            <span class="unit">M tokens / month</span>
+          </div>
+          <div class="chips" id="l-presets" role="group" aria-label="Input volume presets">
+            <button type="button" class="chip" data-value="10">10M</button>
+            <button type="button" class="chip" data-value="50" aria-pressed="true">50M</button>
+            <button type="button" class="chip" data-value="200">200M</button>
+            <button type="button" class="chip" data-value="1000">1B</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="l-output">Output tokens <span class="hint">in millions</span></label>
+          <div class="input-row">
+            <input id="l-output" type="number" min="0" max="1000000" step="1" value="10" inputmode="numeric" aria-label="Output tokens per month in millions">
+            <span class="unit">M tokens / month</span>
+          </div>
+          <p class="field-note">Chat replies usually run at 10 to 30% of input volume. Agentic coding can exceed it.</p>
+        </div>
+
+        <div class="field">
+          <label for="l-cached">Input that hits the prompt cache <span class="hint">percent</span></label>
+          <div class="input-row">
+            <input id="l-cached" type="number" min="0" max="95" step="5" value="0" inputmode="numeric" aria-label="Percent of input tokens served from cache">
+            <span class="unit">% of input</span>
+          </div>
+          <p class="field-note">Only a repeated prefix can be cached: a fixed system prompt, a long document, a code repository. Cached reads are 90 to 95% cheaper on the flagships.</p>
+        </div>
+
+        <div class="field">
+          <label for="l-batch" style="align-items:center;gap:10px">
+            <span>Apply 50% batch pricing</span>
+            <input id="l-batch" type="checkbox" style="width:18px;height:18px;accent-color:var(--brand)">
+          </label>
+          <p class="field-note">OpenAI, Anthropic and Google all publish batch discounts around 50% in exchange for slower turnaround. Useful for backfills, not for live chat.</p>
+        </div>
+
+        <div class="calc-actions">
+          <button type="button" class="btn btn-ghost btn-sm" id="l-copy">Copy result</button>
+          <a class="btn btn-primary btn-sm" href="#models">Model table</a>
+        </div>
+        <pre id="l-summary" class="sr-only" aria-live="polite"></pre>
+      </form>
+
+      <div>
+        <div class="card result-card">
+          <div class="result-head">
+            <div>
+              <div class="rh-label">Lowest monthly cost</div>
+              <div class="rh-value num" id="l-head-value">—</div>
+              <div class="rh-sub" id="l-head-sub">—</div>
+            </div>
+            <span class="best-badge">✓ <span id="l-best-name">—</span></span>
+          </div>
+          <div class="result-body">
+            <dl class="kpis">
+              <div class="kpi"><dt>Total tokens</dt><dd id="l-kpi-total">—</dd></div>
+              <div class="kpi"><dt>Blended cost of the cheapest</dt><dd id="l-kpi-blend">—</dd></div>
+              <div class="kpi"><dt>Output : input ratio</dt><dd id="l-kpi-ratio">—</dd></div>
+            </dl>
+            <div id="l-vendor" class="seg" role="group" aria-label="Filter by vendor" style="margin:6px 0 8px">
+              <button type="button" data-val="all" aria-pressed="true">All</button>
+              <button type="button" data-val="OpenAI" aria-pressed="false">OpenAI</button>
+              <button type="button" data-val="Anthropic" aria-pressed="false">Anthropic</button>
+              <button type="button" data-val="Google" aria-pressed="false">Google</button>
+            </div>
+            <table class="result-tbl">
+              <thead><tr><th scope="col">Model</th><th scope="col" style="text-align:right">Monthly</th></tr></thead>
+              <tbody id="l-rows"></tbody>
+            </table>
+          </div>
+          <div class="result-foot">
+            <span id="l-footer-blend">—</span>
+            <span>Prices: official vendor pages, Nov 30 2026 · per 1M tokens</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="models">
+    <div class="section-head">
+      <h2>All 17 models, at today's list prices</h2>
+      <p>Per million tokens in USD. The cached column is the price of a cache read, which is what matters when a prompt prefix repeats.</p>
+    </div>
+    <div class="table-wrap">
+      <table class="data">
+        <caption>Checked November 30, 2026 · standard tier · before tax</caption>
+        <thead>
+          <tr><th scope="col">Vendor</th><th scope="col">Model</th><th class="n" scope="col">Input</th><th class="n" scope="col">Output</th><th class="n" scope="col">Cached read</th><th class="n" scope="col">Your bill</th><th scope="col">Notes</th></tr>
+        </thead>
+        <tbody id="l-vendor-body"></tbody>
+      </table>
+    </div>
+    <p class="field-note">This table shows the lowest-priced model for each vendor at your volume. The full 17-row list with every model's price is in the calculator above, where the vendor filter narrows the view.</p>
+  </section>
+
+  <section class="section">
+    <div class="table-wrap">
+      <table class="data">
+        <caption>Every model in the calculator · USD per 1M tokens</caption>
+        <thead>
+          <tr><th scope="col">Vendor</th><th scope="col">Model</th><th class="n" scope="col">Input</th><th class="n" scope="col">Output</th><th class="n" scope="col">Cached</th><th scope="col">Note</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>OpenAI</td><td class="rowlabel">gpt-6.2-sol</td><td class="n">$2.00</td><td class="n">$10.00</td><td class="n">$0.20</td><td><small>Long context $4 / $15</small></td></tr>
+          <tr><td>OpenAI</td><td class="rowlabel">gpt-6-luna</td><td class="n">$0.10</td><td class="n">$0.50</td><td class="n">$0.01</td><td><small>Cheapest frontier-lab tier</small></td></tr>
+          <tr><td>OpenAI</td><td class="rowlabel">gpt-5.6-terra</td><td class="n">$2.00</td><td class="n">$12.00</td><td class="n">$0.20</td><td><small></small></td></tr>
+          <tr><td>OpenAI</td><td class="rowlabel">gpt-5.1</td><td class="n">$1.25</td><td class="n">$10.00</td><td class="n">$0.125</td><td><small></small></td></tr>
+          <tr><td>OpenAI</td><td class="rowlabel">gpt-5-mini</td><td class="n">$0.25</td><td class="n">$2.00</td><td class="n">$0.025</td><td><small></small></td></tr>
+          <tr><td>OpenAI</td><td class="rowlabel">gpt-4o-mini</td><td class="n">$0.15</td><td class="n">$0.60</td><td class="n">$0.075</td><td><small>Still the cheapest GPT for text</small></td></tr>
+          <tr><td>Anthropic</td><td class="rowlabel">Claude Fable 5.2</td><td class="n">$8.00</td><td class="n">$40.00</td><td class="n">$0.20</td><td><small>Cache hits at 0.025× base input</small></td></tr>
+          <tr><td>Anthropic</td><td class="rowlabel">Claude Opus 5.5</td><td class="n">$4.00</td><td class="n">$20.00</td><td class="n">$0.20</td><td><small>Cache hits at 0.05× base input</small></td></tr>
+          <tr><td>Anthropic</td><td class="rowlabel">Claude Sonnet 5.5</td><td class="n">$2.00</td><td class="n">$10.00</td><td class="n">$0.10</td><td><small>Was introductory pricing; now standard</small></td></tr>
+          <tr><td>Anthropic</td><td class="rowlabel">Claude Sonnet 4.6</td><td class="n">$3.00</td><td class="n">$15.00</td><td class="n">$0.30</td><td><small></small></td></tr>
+          <tr><td>Anthropic</td><td class="rowlabel">Claude Haiku 5.5</td><td class="n">$0.10</td><td class="n">$0.50</td><td class="n">$0.01</td><td><small>Prompts up to 100K tokens; $0.50 / $2.50 above</small></td></tr>
+          <tr><td>Anthropic</td><td class="rowlabel">Claude Haiku 4.5</td><td class="n">$1.00</td><td class="n">$5.00</td><td class="n">$0.10</td><td><small></small></td></tr>
+          <tr><td>Google</td><td class="rowlabel">Gemini 4 Carbon</td><td class="n">$2.00</td><td class="n">$10.00</td><td class="n">$0.10</td><td><small>$4 / $20 from Dec 1, 2026</small></td></tr>
+          <tr><td>Google</td><td class="rowlabel">Gemini 4 Argon</td><td class="n">$2.00</td><td class="n">$10.00</td><td class="n">$0.10</td><td><small>$4 / $20 from Dec 1, 2026</small></td></tr>
+          <tr><td>Google</td><td class="rowlabel">Gemini 3.6 Flash</td><td class="n">$0.75</td><td class="n">$3.75</td><td class="n">$0.075</td><td><small>$1.50 / $7.50 from Jan 1, 2027</small></td></tr>
+          <tr><td>Google</td><td class="rowlabel">Gemini 3.5 Flash-Lite</td><td class="n">$0.30</td><td class="n">$2.50</td><td class="n">$0.03</td><td><small></small></td></tr>
+          <tr><td>Google</td><td class="rowlabel">Gemini 3.1 Flash-Lite</td><td class="n">$0.25</td><td class="n">$1.50</td><td class="n">$0.025</td><td><small></small></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="prose">
+      <h2>The frontier price has converged on $2 / $10</h2>
+      <p>Three vendors, three architectures, one price: GPT-6.2 Sol, Claude Sonnet 5.5 and Gemini 4 Carbon each list $2 per million input tokens and $10 per million output tokens. For a workload of 50 million input and 10 million output tokens, all three come to exactly $200 a month. Choosing between them at that volume is a quality and latency decision, not a cost decision — which is exactly why the budget tiers below them matter more than the flagships.</p>
+      <h3>Output is the expensive half</h3>
+      <p>Every model here charges about five times more for output than input, because output is generated token by token while input is processed in parallel. That makes the input-to-output ratio of your workload the single biggest lever on the bill. A summarisation job at 40:1 input-to-output spends most of its money on cheap tokens; a chat assistant that writes long answers can spend more on a tenth of the volume. The calculator shows your ratio in the third tile, and the chips change the input volume so you can watch both halves move.</p>
+      <h3>Caching and batch</h3>
+      <p>Caching only helps when a large prefix repeats. GPT-6.2 Sol's cached read is $0.20 against a $2.00 input price, a 90% cut; Anthropic's Sonnet 5.5 is $0.10 against $2.00, a 95% cut; Gemini 4 Carbon is $0.10 against $2.00. If 70% of your input is a fixed system prompt, the $200 example above falls to about $137. If every request carries fresh text, caching saves nothing and the cache-write surcharge can cost more than it saves.</p>
+      <p>Batch pricing is the other lever: a flat discount of roughly 50% in exchange for a slower, asynchronous turnaround. It is right for backfills, evaluations and nightly jobs, and wrong for anything a user waits on. The checkbox applies a flat 50% to every model, which matches the batch tiers OpenAI and Google publish and Anthropic's batch API; it does not apply to models without batch access.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><h2>LLM cost questions</h2></div>
+    <div class="faq">
+      <details open>
+        <summary>Why do output tokens cost more than input tokens?</summary>
+        <p>Input tokens are processed in parallel, while output tokens are generated one at a time, so the vendor pays for sequential compute. On the current flagships output costs five times input: GPT-6.2 Sol, Claude Sonnet 5.5 and Gemini 4 Carbon all list $2 per million input and $10 per million output.</p>
+      </details>
+      <details>
+        <summary>How much does 50M input and 10M output tokens cost per month?</summary>
+        <p>$200 on each of the three frontier flagships at list price: 50 × $2 plus 10 × $10. On budget tiers it falls sharply — gpt-6-luna at $0.10 / $0.50 costs $10, and Gemini 3.1 Flash-Lite at $0.25 / $1.50 costs $27.50 for the same volume.</p>
+      </details>
+      <details>
+        <summary>Does prompt caching really save money?</summary>
+        <p>Only when a large prefix repeats. If 70% of your input is a fixed system prompt, GPT-6.2 Sol's cached rate of $0.20 per million cuts a $200 bill to about $137, a 31% saving. If every request carries different text, caching saves nothing, and cache writes can cost slightly more than the uncached input price.</p>
+      </details>
+      <details>
+        <summary>Are prices changing soon?</summary>
+        <p>Yes. Google lists Gemini 4 Carbon and 4 Argon at $2 / $10 through November 30, 2026 and $4 / $20 from December 1, 2026 — a doubling. Gemini 3.6 Flash rises from $0.75 / $3.75 to $1.50 / $7.50 on January 1, 2027. OpenAI's GPT-6.2 Sol keeps a long-context tier at $4 / $15 above 272K tokens of context.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><h2>Sources for this page</h2></div>
+    <ul class="sources">
+      <li>OpenAI — developers.openai.com/api/docs/pricing: standard-tier table for gpt-6.2-sol, gpt-6-luna, gpt-5.6-terra, gpt-5.1, gpt-5-mini and gpt-4o-mini, including cached input rates and long-context pricing. Checked November 30, 2026.</li>
+      <li>Anthropic — platform.claude.com/docs/en/about-claude/pricing: model pricing table for Claude Fable 5.2, Opus 5.5, Sonnet 5.5, Sonnet 4.6, Haiku 5.5 and Haiku 4.5, with cache-hit multipliers. Checked November 30, 2026.</li>
+      <li>Google — ai.google.dev/gemini-api/docs/pricing: Gemini 4 Carbon, 4 Argon, 3.6 Flash, 3.5 Flash-Lite and 3.1 Flash-Lite, including the dated price changes for December 1, 2026 and January 1, 2027. Checked November 30, 2026.</li>
+    </ul>
+  </section>
+
+  <nav class="related" aria-label="Related calculators">
+    <h2>Next calculator</h2>
+    <div class="related-links">
+      <a href="ai-voice-cost-calculator.html">Voiceover &amp; dubbing: ElevenLabs vs Murf vs OpenAI</a>
+      <a href="ai-shorts-clipper-calculator.html">Shorts clipping: OpusClip vs Vizard vs Klap</a>
+      <a href="ai-video-gen-calculator.html">Video generation: Runway vs Kling vs Google</a>
+    </div>
+  </nav>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <strong style="color:var(--text)">AI Calc Lab</strong>
+      <p style="margin-top:6px">Independent cost calculators for AI tools. Prices are read from each vendor's own pricing page, dated, and linked. Last check: November 30, 2026.</p>
+    </div>
+    <div>
+      <h4>Calculators</h4>
+      <div class="footer-links">
+        <a href="ai-voice-cost-calculator.html">Voice &amp; dubbing</a>
+        <a href="ai-shorts-clipper-calculator.html">Shorts clipping</a>
+        <a href="ai-video-gen-calculator.html">Video generation</a>
+        <a href="llm-api-token-calculator.html">LLM API tokens</a>
+      </div>
+    </div>
+    <div>
+      <h4>About</h4>
+      <div class="footer-links">
+        <a href="privacy.html">Privacy</a>
+        <a href="index.html#method">Method &amp; sources</a>
+        <a href="index.html#disclosure">Affiliate disclosure</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-legal">© <span data-year>2026</span> AI Calc Lab. Product names and prices belong to their owners and change without notice.</div>
+</footer>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/engines.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

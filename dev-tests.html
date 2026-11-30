@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Engine tests · AI Calc Lab</title>
+<link rel="stylesheet" href="assets/css/style.css?v=1">
+<style>
+  .test-row { display: grid; grid-template-columns: 34px minmax(0,1fr) auto; gap: 10px; padding: 8px 4px; border-bottom: 1px solid var(--line); font-size: 14px; }
+  .test-row .st { font-weight: 800; }
+  .test-row .st.pass { color: var(--mint); }
+  .test-row .st.fail { color: var(--coral); }
+  .test-row .det { color: var(--muted); font-size: 12.5px; font-family: var(--mono); }
+  .summary-bar { display: flex; gap: 18px; flex-wrap: wrap; font-weight: 700; }
+</style>
+</head>
+<body data-page="tests">
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">Σ</span><span class="brand-name">AI Calc <span>Lab</span></span></a>
+    <nav class="nav" aria-label="Calculators">
+      <a href="index.html">Home</a>
+      <a href="ai-voice-cost-calculator.html">Voice</a>
+      <a href="ai-shorts-clipper-calculator.html">Clipping</a>
+      <a href="ai-video-gen-calculator.html">Video</a>
+      <a href="llm-api-token-calculator.html">LLM</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Switch to dark mode">☾</button>
+  </div>
+</header>
+
+<main class="page">
+  <section class="hero">
+    <span class="eyebrow">Internal</span>
+    <h1>Engine tests</h1>
+    <p class="hero-sub">Every calculation on this site goes through the functions below. These assertions check the arithmetic against figures worked out by hand from the vendors' published rates.</p>
+  </section>
+
+  <section class="section">
+    <div class="card">
+      <div class="summary-bar">
+        <span id="t-summary">Running…</span>
+        <span id="t-ver" class="muted small"></span>
+      </div>
+      <div id="t-results" style="margin-top:14px"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-legal">AI Calc Lab · internal test page · noindex</div>
+</footer>
+
+<script src="assets/js/data.js?v=1"></script>
+<script src="assets/js/engines.js?v=1"></script>
+<script>
+(function () {
+  "use strict";
+  var E = window.AICALC, D = window.AICALC_DATA;
+  var tests = [];
+  function t(name, fn) { tests.push({ name: name, fn: fn }); }
+  function eq(actual, expected, label) {
+    if (actual !== expected) {
+      throw new Error((label || "value") + ": expected " + expected + ", got " + actual);
+    }
+  }
+  function near(actual, expected, tol, label) {
+    if (Math.abs(actual - expected) > (tol == null ? 0.01 : tol)) {
+      throw new Error((label || "value") + ": expected ≈" + expected + ", got " + actual);
+    }
+  }
+
+  /* ---------- data sanity ---------- */
+  t("Data: 17 models across 3 vendors", function () {
+    eq(D.LLM_MODELS.length, 17);
+    var v = {};
+    D.LLM_MODELS.forEach(function (m) { v[m.vendor] = (v[m.vendor] || 0) + 1; });
+    eq(v.OpenAI, 6); eq(v.Anthropic, 6); eq(v.Google, 5);
+  });
+  t("Data: price check date", function () { eq(D.LAST_CHECKED, "2026-11-30"); });
+  t("Data: every vendor has a source URL", function () {
+    ["elevenlabs", "murf", "openaiPricing", "opusclip", "vizard", "klap", "runway", "kling", "gemini", "anthropic"].forEach(function (k) {
+      if (!/^https:\/\//.test(D.SOURCES[k])) throw new Error("missing source " + k);
+    });
+  });
+
+  /* ---------- choosePlan ---------- */
+  t("choosePlan: picks the smallest covering tier", function () {
+    var p = E.choosePlan([{ name: "A", credits: 10, monthly: 1 }, { name: "B", credits: 100, monthly: 5 }, { name: "C", credits: 1000, monthly: 20 }], 50, "credits");
+    eq(p.plan.name, "B"); eq(p.monthly, 5); eq(p.overflow, false);
+  });
+  t("choosePlan: flags overflow beyond the top tier", function () {
+    var p = E.choosePlan([{ name: "A", credits: 10, monthly: 1 }, { name: "B", credits: 100, monthly: 5 }], 150, "credits");
+    eq(p.plan.name, "B"); eq(p.extra, 50); eq(p.overflow, true);
+  });
+
+  /* ---------- voice ---------- */
+  t("Voice: 60 min converts to 57,000 characters at 950/min", function () {
+    var r = E.voiceEstimate({ minutes: 60 });
+    eq(r.characters, 57000); eq(r.minutes, 60);
+  });
+  t("Voice: 60 min picks ElevenLabs Creator ($22)", function () {
+    var r = E.voiceEstimate({ minutes: 60 });
+    eq(r.recommendedElevenPlan, "Creator");
+    var el = r.rows.filter(function (x) { return x.id === "eleven"; })[0];
+    eq(el.monthly, 22);
+  });
+  t("Voice: 60 min on Murf Studio is Creator ($29)", function () {
+    var r = E.voiceEstimate({ minutes: 60 });
+    var m = r.rows.filter(function (x) { return x.id === "murf"; })[0];
+    eq(m.planName, "Creator"); eq(m.monthly, 29);
+  });
+  t("Voice: Murf API charges $0.03 per 1,000 characters", function () {
+    var r = E.voiceEstimate({ minutes: 60 });
+    var a = r.rows.filter(function (x) { return x.id === "murf-api"; })[0];
+    near(a.monthly, 1.71);
+  });
+  t("Voice: OpenAI tts-1 and tts-1-hd rates", function () {
+    var r = E.voiceEstimate({ minutes: 60 });
+    near(r.rows.filter(function (x) { return x.id === "openai"; })[0].monthly, 0.86, 0.02);
+    near(r.rows.filter(function (x) { return x.id === "openai-hd"; })[0].monthly, 1.71);
+  });
+  t("Voice: cheapest for 60 min is OpenAI tts-1", function () {
+    var r = E.voiceEstimate({ minutes: 60 });
+    eq(r.cheapestId, "openai"); near(r.cheapestMonthly, 0.86, 0.02);
+  });
+  t("Voice: 600 min needs ElevenLabs Pro ($99) and Murf overflow", function () {
+    var r = E.voiceEstimate({ minutes: 600 });
+    eq(r.recommendedElevenPlan, "Pro");
+    var m = r.rows.filter(function (x) { return x.id === "murf"; })[0];
+    eq(m.overflow, true); near(m.monthly, 102.42);
+  });
+  t("Voice: 10 min stays on the free tiers", function () {
+    var r = E.voiceEstimate({ minutes: 10 });
+    var m = r.rows.filter(function (x) { return x.id === "murf"; })[0];
+    eq(m.planName, "Free"); eq(m.monthly, 0);
+  });
+  t("Voice: dubbing costs $0.33 per minute per language", function () {
+    var r = E.voiceEstimate({ minutes: 60, dubbingLanguages: 3 });
+    near(r.dubbingCost, 59.40); near(r.dubbingCostV2, 396);
+  });
+  t("Voice: character mode converts back to minutes", function () {
+    var r = E.voiceEstimate({ useCharacters: true, characters: 121000 });
+    near(r.minutes, 127.37);
+    eq(r.recommendedElevenPlan, "Creator");
+  });
+  t("Voice: pace is clamped to a sane range", function () {
+    var r = E.voiceEstimate({ minutes: 10, charsPerMinute: 100 });
+    eq(r.charsPerMinute, 400);
+    eq(r.characters, 4000);
+  });
+  t("Voice: per-video cost divides by video count", function () {
+    var r = E.voiceEstimate({ minutes: 60, videos: 4 });
+    var el = r.rows.filter(function (x) { return x.id === "eleven"; })[0];
+    near(el.perVideo, 5.50);
+  });
+
+  /* ---------- clipping ---------- */
+  t("Clip: 10 hours is 600 source minutes", function () {
+    var r = E.clipperEstimate({ hoursPerMonth: 10, videosPerMonth: 4, clipsPerVideo: 10 });
+    eq(r.minutes, 600); eq(r.clips, 40);
+  });
+  t("Clip: OpusClip needs Pro + one pack at 600 minutes ($58)", function () {
+    var r = E.clipperEstimate({ hoursPerMonth: 10, videosPerMonth: 4, clipsPerVideo: 10 });
+    var o = r.rows.filter(function (x) { return x.id === "opusclip"; })[0];
+    near(o.monthly, 58); eq(o.overflow, true);
+  });
+  t("Clip: Vizard Creator covers 600 minutes for $29", function () {
+    var r = E.clipperEstimate({ hoursPerMonth: 10, videosPerMonth: 4, clipsPerVideo: 10 });
+    var v = r.rows.filter(function (x) { return x.id === "vizard"; })[0];
+    eq(v.planName, "Creator"); eq(v.monthly, 29);
+  });
+  t("Clip: Klap bills 40 clips on Basic ($29)", function () {
+    var r = E.clipperEstimate({ hoursPerMonth: 10, videosPerMonth: 4, clipsPerVideo: 10 });
+    var k = r.rows.filter(function (x) { return x.id === "klap"; })[0];
+    eq(k.planName, "Basic"); eq(k.monthly, 29);
+  });
+  t("Clip: 2 hours fits OpusClip Starter", function () {
+    var r = E.clipperEstimate({ hoursPerMonth: 2, videosPerMonth: 1, clipsPerVideo: 10 });
+    var o = r.rows.filter(function (x) { return x.id === "opusclip"; })[0];
+    eq(o.planName, "Starter"); eq(o.monthly, 15);
+  });
+  t("Clip: free tiers cover a single hour", function () {
+    var r = E.clipperEstimate({ hoursPerMonth: 1, videosPerMonth: 1, clipsPerVideo: 3 });
+    var o = r.rows.filter(function (x) { return x.id === "opusclip"; })[0];
+    var v = r.rows.filter(function (x) { return x.id === "vizard"; })[0];
+    eq(o.monthly, 0); eq(v.monthly, 0);
+  });
+  t("Clip: 40 hours — Klap Pro $79 beats OpusClip $232", function () {
+    var r = E.clipperEstimate({ hoursPerMonth: 40, videosPerMonth: 16, clipsPerVideo: 10 });
+    var o = r.rows.filter(function (x) { return x.id === "opusclip"; })[0];
+    var k = r.rows.filter(function (x) { return x.id === "klap"; })[0];
+    near(o.monthly, 232); near(k.monthly, 79);
+    eq(r.cheapestId, "klap");
+  });
+  t("Clip: cost per clip and per source minute", function () {
+    var r = E.clipperEstimate({ hoursPerMonth: 10, videosPerMonth: 4, clipsPerVideo: 10 });
+    var v = r.rows.filter(function (x) { return x.id === "vizard"; })[0];
+    near(v.perSourceMinute, 0.05); near(v.perClip, 0.73);
+  });
+
+  /* ---------- video ---------- */
+  t("Video: 40 clips × 8 s = 320 seconds", function () {
+    var r = E.videoEstimate({ clips: 40, seconds: 8, resolution: "720", audio: false });
+    eq(r.totalSeconds, 320);
+  });
+  t("Video: Runway Gen-4.5 at 12 credits/s needs Max ($76)", function () {
+    var r = E.videoEstimate({ clips: 40, seconds: 8, resolution: "720", audio: false });
+    var w = r.rows.filter(function (x) { return x.id === "runway"; })[0];
+    eq(w.credits, 3840); eq(w.planName, "Max"); eq(w.monthly, 76);
+  });
+  t("Video: 20 clips on Gen-4.5 fits Pro ($28)", function () {
+    var r = E.videoEstimate({ clips: 20, seconds: 8, resolution: "720", audio: false });
+    var w = r.rows.filter(function (x) { return x.id === "runway"; })[0];
+    eq(w.credits, 1920); eq(w.planName, "Pro"); eq(w.monthly, 28);
+  });
+  t("Video: Kling 720p silent is 6 credits/s", function () {
+    var r = E.videoEstimate({ clips: 40, seconds: 8, resolution: "720", audio: false });
+    var k = r.rows.filter(function (x) { return x.id === "kling"; })[0];
+    eq(k.credits, 1920); eq(k.monthly, 32.56);
+  });
+  t("Video: Kling 1080p with audio doubles to 12 credits/s", function () {
+    var r = E.videoEstimate({ clips: 10, seconds: 10, resolution: "1080", audio: true });
+    var k = r.rows.filter(function (x) { return x.id === "kling"; })[0];
+    eq(k.credits, 1200);
+  });
+  t("Video: Google charges $0.07/s at 720p", function () {
+    var r = E.videoEstimate({ clips: 40, seconds: 8, resolution: "720", audio: false });
+    var g = r.rows.filter(function (x) { return x.id === "google"; })[0];
+    near(g.monthly, 22.40); near(g.perSecond, 0.07);
+  });
+  t("Video: Google 1080p is $0.104/s", function () {
+    var r = E.videoEstimate({ clips: 10, seconds: 10, resolution: "1080", audio: false });
+    var g = r.rows.filter(function (x) { return x.id === "google"; })[0];
+    near(g.monthly, 10.40);
+  });
+  t("Video: Sora row is retired and excluded from the best pick", function () {
+    var r = E.videoEstimate({ clips: 40, seconds: 8, resolution: "720", audio: false });
+    var s = r.rows.filter(function (x) { return x.id === "sora"; })[0];
+    eq(s.retired, true); near(s.monthly, 32);
+    if (r.cheapestId === "sora") throw new Error("retired model chosen as cheapest");
+    eq(r.cheapestId, "google");
+  });
+  t("Video: Aleph 2.0 costs more per second than Gen-4.5", function () {
+    var a = E.videoEstimate({ clips: 20, seconds: 8, runwayModel: "aleph" });
+    var w = a.rows.filter(function (x) { return x.id === "runway"; })[0];
+    eq(w.credits, 4480); eq(w.monthly, 76);
+  });
+
+  /* ---------- LLM ---------- */
+  t("LLM: 50M in + 10M out = $200 on gpt-6.2-sol", function () {
+    var r = E.llmEstimate({ inputM: 50, outputM: 10 });
+    var m = r.rows.filter(function (x) { return x.name === "gpt-6.2-sol"; })[0];
+    near(m.monthly, 200, 0.01);
+  });
+  t("LLM: the three flagships land on the same $200", function () {
+    var r = E.llmEstimate({ inputM: 50, outputM: 10 });
+    ["gpt-6.2-sol", "Claude Sonnet 5.5", "Gemini 4 Carbon"].forEach(function (n) {
+      var m = r.rows.filter(function (x) { return x.name === n; })[0];
+      near(m.monthly, 200, 0.01, n);
+    });
+  });
+  t("LLM: budget tiers — gpt-6-luna $10, Flash-Lite $27.50", function () {
+    var r = E.llmEstimate({ inputM: 50, outputM: 10 });
+    near(r.rows.filter(function (x) { return x.name === "gpt-6-luna"; })[0].monthly, 10);
+    near(r.rows.filter(function (x) { return x.name === "Gemini 3.1 Flash-Lite"; })[0].monthly, 27.50);
+  });
+  t("LLM: 70% cache drops gpt-6.2-sol to $137", function () {
+    var r = E.llmEstimate({ inputM: 50, outputM: 10, cachedPct: 70 });
+    var m = r.rows.filter(function (x) { return x.name === "gpt-6.2-sol"; })[0];
+    near(m.monthly, 137, 0.01);
+  });
+  t("LLM: batch halves the bill", function () {
+    var r = E.llmEstimate({ inputM: 50, outputM: 10, batch: true });
+    var m = r.rows.filter(function (x) { return x.name === "gpt-6.2-sol"; })[0];
+    near(m.monthly, 100, 0.01);
+  });
+  t("LLM: rows are sorted cheapest first", function () {
+    var r = E.llmEstimate({ inputM: 50, outputM: 10 });
+    for (var i = 1; i < r.rows.length; i++) {
+      if (r.rows[i].monthly < r.rows[i - 1].monthly) throw new Error("unsorted at row " + i);
+    }
+    eq(r.cheapest.name, r.rows[0].name);
+  });
+  t("LLM: each vendor's cheapest model is reported", function () {
+    var r = E.llmEstimate({ inputM: 50, outputM: 10 });
+    eq(r.byVendor.OpenAI.name, "gpt-6-luna");
+    eq(r.byVendor.Anthropic.name, "Claude Haiku 5.5");
+    eq(r.byVendor.Google.name, "Gemini 3.1 Flash-Lite");
+  });
+
+  /* ---------- formatting ---------- */
+  t("Format: money, integers and compact numbers", function () {
+    eq(E.fmtUSD(22), "$22.00");
+    eq(E.fmtUSD(1.5), "$1.50");
+    eq(E.fmtInt(121000), "121,000");
+    eq(E.fmtCompact(1500000), "1.5M");
+  });
+
+  /* ---------- run ---------- */
+  var pass = 0, fail = 0, html = "";
+  tests.forEach(function (test, i) {
+    var ok = true, msg = "ok";
+    try { test.fn(); } catch (e) { ok = false; msg = e.message; }
+    if (ok) pass++; else fail++;
+    html += '<div class="test-row"><span class="st ' + (ok ? "pass" : "fail") + '">' + (ok ? "✓" : "✗") + "</span>" +
+      "<span>" + (i + 1) + ". " + test.name + "</span>" +
+      '<span class="det">' + (ok ? "" : msg) + "</span></div>";
+  });
+  document.getElementById("t-results").innerHTML = html;
+  document.getElementById("t-summary").textContent = pass + " passed · " + fail + " failed · " + tests.length + " total";
+  document.getElementById("t-ver").textContent = "prices checked " + D.LAST_CHECKED;
+  document.title = (fail === 0 ? "PASS " : "FAIL ") + pass + "/" + tests.length + " · AI Calc Lab tests";
+})();
+</script>
+</body>
+</html>

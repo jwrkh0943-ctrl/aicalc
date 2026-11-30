@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI Video Generation Cost Calculator 2026 | Runway vs Kling vs Google (and Sora's last prices)</title>
+<meta name="description" content="Work out what AI video really costs per clip: Runway Gen-4.5 at 12 credits per second, Kling 3.0 per-second rates by resolution and audio, and Google's Gemini Omni 1.2 Flash at $0.07 per second. Sora 2's final prices are kept for reference — the API was shut down in September 2026.">
+<link rel="canonical" href="https://jwrkh0943-ctrl.github.io/aicalc/ai-video-gen-calculator.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#3355ff">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AI Calc Lab">
+<meta property="og:title" content="AI Video Generation Cost Calculator — Runway vs Kling vs Google">
+<meta property="og:description" content="Clips × seconds × credits, converted into a monthly bill across the three live AI video platforms.">
+<meta property="og:url" content="https://jwrkh0943-ctrl.github.io/aicalc/ai-video-gen-calculator.html">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css?v=1">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "AI Video Generation Cost Calculator",
+  "url": "https://jwrkh0943-ctrl.github.io/aicalc/ai-video-gen-calculator.html",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any browser",
+  "inLanguage": "en",
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+  "description": "Calculates monthly AI video generation cost and credit use for Runway, Kling AI and Google Gemini Omni from clip count, duration, resolution and audio."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "Is Sora still available?", "acceptedAnswer": {"@type": "Answer", "text": "No. OpenAI closed the Sora app on April 26, 2026, and shut down sora-2, sora-2-pro and the Videos API on September 24, 2026, with no one-to-one replacement. Its last list prices were $0.10 a second for sora-2 at 720p and $0.30 to $0.70 a second for sora-2-pro depending on resolution."}},
+    {"@type": "Question", "name": "How much is a 10-second clip on each platform?", "acceptedAnswer": {"@type": "Answer", "text": "On entry plans: Runway Gen-4.5 uses 120 credits, about $2.30 at Standard's $12 per 625 credits. Kling 3.0 at 720p without audio uses 60 credits, about $0.80 at Standard's $8.80 per 660 credits; 1080p with native audio uses 120 credits, about $1.60. Google's Gemini Omni 1.2 Flash charges about $0.70 for 10 seconds at 720p."}},
+    {"@type": "Question", "name": "Do AI video credits expire?", "acceptedAnswer": {"@type": "Answer", "text": "Runway's Standard and Pro credits reset each billing cycle and do not roll over; Max rolls up to one month, and any credits you buy separately never expire. Kling's monthly credits expire 31 days after they are issued."}},
+    {"@type": "Question", "name": "Why is the cheapest option not always the right one?", "acceptedAnswer": {"@type": "Answer", "text": "Because credits buy different things. Google's per-second price includes native audio and is the cheapest per second, but clips are capped at 15 seconds. Runway charges more per second but bundles an editing model (Aleph 2.0 at 140 credits per 5 seconds) and more control over shot continuity. Kling sits between the two and prices resolution and audio separately."}}
+  ]
+}
+</script>
+</head>
+<body data-page="video">
+<a class="skip-link" href="#calc">Skip to the calculator</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="AI Calc Lab home">
+      <span class="brand-mark" aria-hidden="true">Σ</span>
+      <span class="brand-name">AI Calc <span>Lab</span></span>
+    </a>
+    <nav class="nav" aria-label="Calculators">
+      <a href="ai-voice-cost-calculator.html">Voice &amp; dubbing</a>
+      <a href="ai-shorts-clipper-calculator.html">Shorts clipping</a>
+      <a href="ai-video-gen-calculator.html" aria-current="page">Video generation</a>
+      <a href="llm-api-token-calculator.html">LLM tokens</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Switch to dark mode">☾</button>
+  </div>
+</header>
+
+<main class="page">
+  <section class="hero">
+    <span class="eyebrow">Video generation · prices checked November 30, 2026</span>
+    <h1>AI Video Generation Cost Calculator</h1>
+    <p class="hero-sub">Video credits are spent by the second and the resolution, so the same "40 clips a month" habit costs wildly different amounts. Enter your clip count, length and settings to see the monthly bill, credits consumed and cost per clip on Runway, Kling and Google — with Sora 2's final prices kept in a greyed row for anyone closing out an old budget.</p>
+    <div class="hero-meta">
+      <span>Runway · Kling AI · Google</span>
+      <span>Sora 2 retired September 24, 2026</span>
+      <span>Per-second credit math</span>
+    </div>
+  </section>
+
+  <div class="banner">
+    <span class="pulse" aria-hidden="true"></span>
+    <span><strong>Read this first:</strong> Sora 2 is not a live option. OpenAI shut down the Sora app in April 2026 and the Sora 2 API in September 2026. The calculator keeps its last published rates for reference and excludes it from the recommendation.</span>
+  </div>
+
+  <section class="section" id="calc">
+    <div class="calc-wrap">
+      <form class="card calc-card" id="g-form" onsubmit="return false">
+        <h2>Your monthly generation</h2>
+        <p class="calc-sub">Defaults: 40 clips of 8 seconds at 720p, no native audio.</p>
+
+        <div class="field">
+          <label for="g-clips">Clips per month</label>
+          <div class="input-row">
+            <input id="g-clips" type="number" min="1" max="100000" step="1" value="40" inputmode="numeric" aria-label="Clips per month">
+            <span class="unit">clips / month</span>
+          </div>
+          <div class="chips" id="g-presets" role="group" aria-label="Clip presets">
+            <button type="button" class="chip" data-value="10">10</button>
+            <button type="button" class="chip" data-value="40" aria-pressed="true">40</button>
+            <button type="button" class="chip" data-value="120">120</button>
+            <button type="button" class="chip" data-value="400">400</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="g-seconds">Seconds per clip</label>
+          <div class="input-row">
+            <input id="g-seconds" type="number" min="2" max="20" step="1" value="8" inputmode="numeric" aria-label="Seconds per clip">
+            <span class="unit">seconds</span>
+          </div>
+          <p class="field-note">Kling 3.0 and Runway quote per 5 seconds; Google's Gemini Omni allows up to 15 seconds per generation.</p>
+        </div>
+
+        <div class="field">
+          <label>Resolution</label>
+          <div id="g-res" class="seg" role="group" aria-label="Resolution">
+            <button type="button" data-val="720" aria-pressed="true">720p</button>
+            <button type="button" data-val="1080" aria-pressed="false">1080p</button>
+            <button type="button" data-val="4k" aria-pressed="false">4K</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Native audio</label>
+          <div id="g-audio" class="seg" role="group" aria-label="Audio">
+            <button type="button" data-val="silent" aria-pressed="true">Silent</button>
+            <button type="button" data-val="audio" aria-pressed="false">With audio</button>
+          </div>
+          <p class="field-note">Kling's 3.0 guide adds 50% to the per-second credit rate when native audio is on: 6 → 9 credits at 720p, 8 → 12 at 1080p.</p>
+        </div>
+
+        <div class="field">
+          <label>Runway model</label>
+          <div id="g-model" class="seg" role="group" aria-label="Runway model">
+            <button type="button" data-val="gen45" aria-pressed="true">Gen-4.5</button>
+            <button type="button" data-val="aleph" aria-pressed="false">Aleph 2.0</button>
+          </div>
+          <p class="field-note">Aleph 2.0 is Runway's editing model at 140 credits per 5 seconds; Gen-4.5 generates at 60 credits per 5 seconds.</p>
+        </div>
+
+        <div class="calc-actions">
+          <button type="button" class="btn btn-ghost btn-sm" id="g-copy">Copy result</button>
+          <a class="btn btn-primary btn-sm" href="#plans">Plan tables</a>
+        </div>
+        <pre id="g-summary" class="sr-only" aria-live="polite"></pre>
+      </form>
+
+      <div>
+        <div class="card result-card">
+          <div class="result-head">
+            <div>
+              <div class="rh-label">Lowest monthly cost (live platforms)</div>
+              <div class="rh-value num" id="g-head-value">—</div>
+              <div class="rh-sub" id="g-head-sub">—</div>
+            </div>
+            <span class="best-badge">✓ <span id="g-best-name">—</span></span>
+          </div>
+          <div class="result-body">
+            <dl class="kpis">
+              <div class="kpi"><dt>Seconds generated</dt><dd id="g-kpi-seconds">—</dd></div>
+              <div class="kpi"><dt>Cost per clip</dt><dd id="g-kpi-perclip">—</dd></div>
+              <div class="kpi"><dt>Cost per second</dt><dd id="g-kpi-persec">—</dd></div>
+            </dl>
+            <table class="result-tbl">
+              <thead><tr><th scope="col">Platform and plan</th><th scope="col" style="text-align:right">Monthly</th></tr></thead>
+              <tbody id="g-rows"></tbody>
+            </table>
+          </div>
+          <div class="result-foot">
+            <span id="g-footer-res">—</span>
+            <span>Prices: official vendor pages, Nov 30 2026 · before tax</span>
+          </div>
+        </div>
+
+        <div class="callout info" style="margin-top:16px">
+          <span class="ci" aria-hidden="true">🕰</span>
+          <div>
+            <h3>Sora 2's last price, for reference</h3>
+            <p>The same volume would have cost <b id="g-kpi-sora">—</b> at Sora 2's final 720p rate of $0.10 a second, before it was removed from the API on September 24, 2026. Sora 2 Pro was $0.30 at 720p, $0.50 at 1024p and $0.70 at 1080p. Do not budget against these numbers.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="plans">
+    <div class="section-head">
+      <h2>Plans, credits and what a second costs</h2>
+      <p>The per-second column is worked out at each plan's monthly renewal price, not at a first-month promotion.</p>
+    </div>
+    <div class="table-wrap">
+      <table class="data">
+        <caption>USD before tax · checked November 30, 2026</caption>
+        <thead>
+          <tr><th scope="col">Platform</th><th scope="col">Plan</th><th class="n" scope="col">Monthly</th><th class="n" scope="col">Billed yearly</th><th class="n" scope="col">Credits / month</th><th class="n" scope="col">Cost per credit</th><th class="n" scope="col">720p silent / sec</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="rowlabel">Runway</td><td>Free</td><td class="n">$0</td><td class="n">—</td><td class="n">125 one-time</td><td class="n">—</td><td class="n">—</td></tr>
+          <tr><td class="rowlabel">Runway</td><td>Standard</td><td class="n">$12</td><td class="n">$8.40/mo</td><td class="n">625</td><td class="n">$0.0192</td><td class="n">$0.23</td></tr>
+          <tr><td class="rowlabel">Runway</td><td>Pro</td><td class="n">$28</td><td class="n">$19.60/mo</td><td class="n">2,250</td><td class="n">$0.0124</td><td class="n">$0.15</td></tr>
+          <tr><td class="rowlabel">Runway</td><td>Max</td><td class="n">$76</td><td class="n">$53.20/mo</td><td class="n">9,500</td><td class="n">$0.0080</td><td class="n">$0.10</td></tr>
+          <tr><td class="rowlabel">Kling AI</td><td>Standard</td><td class="n">$8.80</td><td class="n">$6.60/mo</td><td class="n">660</td><td class="n">$0.0133</td><td class="n">$0.08</td></tr>
+          <tr><td class="rowlabel">Kling AI</td><td>Pro</td><td class="n">$32.56</td><td class="n">$24.42/mo</td><td class="n">3,000</td><td class="n">$0.0109</td><td class="n">$0.07</td></tr>
+          <tr><td class="rowlabel">Kling AI</td><td>Premier 8K / 18K</td><td class="n">$80.96 / $181.99</td><td class="n">$60.72 / $136.67</td><td class="n">8,000 / 18,000</td><td class="n">$0.0101</td><td class="n">$0.06</td></tr>
+          <tr><td class="rowlabel">Kling AI</td><td>Ultra+</td><td class="n">$544.99</td><td class="n">$408.58/mo</td><td class="n">57,000</td><td class="n">$0.0096</td><td class="n">$0.06</td></tr>
+          <tr><td class="rowlabel">Google</td><td>Gemini Omni 1.2 Flash</td><td class="n">pay as you go</td><td class="n">—</td><td class="n">tokens</td><td class="n">—</td><td class="n">$0.07</td></tr>
+          <tr><td class="rowlabel">Sora 2 <span class="tag dead">retired</span></td><td>sora-2 / sora-2-pro</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">$0.10 / $0.30</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="field-note">Kling's monthly prices are the renewal price after any first-month discount; Kling also lists higher struck-through prices ($10, $37, $207) and a yearly option. Runway's per-second figure assumes Gen-4.5 at 12 credits per second, which is Runway's published rate (60 credits per 5 seconds).</p>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2>Credits per 5-second clip, side by side</h2>
+      <p>Kling publishes its per-second rates; Runway publishes credits per 5 seconds. Both are converted to the same shape here.</p>
+    </div>
+    <div class="table-wrap">
+      <table class="data">
+        <thead>
+          <tr><th scope="col">Model and setting</th><th class="n" scope="col">Credits / 5 s</th><th class="n" scope="col">Credits / s</th><th class="n" scope="col">$ on entry plan</th><th scope="col">Notes</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="rowlabel">Runway Gen-4.5</td><td class="n">60</td><td class="n">12</td><td class="n">$1.15</td><td><small>Standard $12 / 625 credits</small></td></tr>
+          <tr><td class="rowlabel">Runway Aleph 2.0</td><td class="n">140</td><td class="n">28</td><td class="n">$2.69</td><td><small>editing model, not generation</small></td></tr>
+          <tr><td class="rowlabel">Kling 3.0 · 720p, silent</td><td class="n">30</td><td class="n">6</td><td class="n">$0.40</td><td><small>Standard $8.80 / 660 credits</small></td></tr>
+          <tr><td class="rowlabel">Kling 3.0 · 720p, native audio</td><td class="n">45</td><td class="n">9</td><td class="n">$0.60</td><td><small>audio adds 50%</small></td></tr>
+          <tr><td class="rowlabel">Kling 3.0 · 1080p, silent</td><td class="n">40</td><td class="n">8</td><td class="n">$0.53</td><td><small></small></td></tr>
+          <tr><td class="rowlabel">Kling 3.0 · 1080p, native audio</td><td class="n">60</td><td class="n">12</td><td class="n">$0.80</td><td><small></small></td></tr>
+          <tr><td class="rowlabel">Kling 3.0 · 4K</td><td class="n">150</td><td class="n">30</td><td class="n">$2.00</td><td><small>30 credits a second per Kling's credit guide</small></td></tr>
+          <tr><td class="rowlabel">Google Gemini Omni 1.2 Flash · 720p</td><td class="n">—</td><td class="n">—</td><td class="n">$0.35</td><td><small>$0.07/s, up to 15 s, native audio included</small></td></tr>
+          <tr><td class="rowlabel">Sora 2 · 720p <span class="tag dead">retired</span></td><td class="n">—</td><td class="n">—</td><td class="n">$0.50</td><td><small>was $0.10/s</small></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="prose">
+      <h2>Why the same clip costs 3× more on one platform</h2>
+      <p>Runway's Gen-4.5 spends 60 credits for five seconds, or 12 credits a second, and credits cost $0.008 to $0.019 each depending on plan. The combination lands at roughly $0.10 to $0.23 per second. Kling 3.0 is cheaper per second at 6 credits for 720p without audio, and its credits cost about a cent each, so the same five seconds costs around $0.40 on Standard instead of $1.15 on Runway. Google does not sell credits at all: Gemini Omni 1.2 Flash bills $12 per million output video tokens at about 5,792 tokens per second of 720p, which works out to about $0.07 a second with native audio included.</p>
+      <p>Cheaper is not automatically better, and this calculator does not pretend to score quality. What it can tell you is the price of the settings you actually use: audio on or off, 720p or 1080p, generation or editing. On Kling those choices move the bill by up to 2.5 times; on Runway the model choice moves it by more than twofold between Gen-4.5 and Aleph 2.0.</p>
+      <h3>Monthly credits reset, so unused credits are wasted</h3>
+      <p>Runway's Standard and Pro credits reset within 24 hours of each billing date and do not roll over; only Max carries one month forward, and separately purchased credits never expire. Kling's monthly credits expire 31 days after issue. That is why the calculator recommends the smallest plan that covers your volume rather than the biggest you can afford: a plan you only half-use doubles your real per-second cost.</p>
+      <h3>What happened to Sora</h3>
+      <p>OpenAI closed the Sora app on April 26, 2026 and shut down sora-2, sora-2-pro and the Videos API on September 24, 2026, stating that no one-to-one replacement exists. At its last published rates, sora-2 cost $0.10 a second at 720p and sora-2-pro cost $0.30, $0.50 or $0.70 a second at 720p, 1024p and 1080p. Any guide still quoting Sora as a live option is out of date.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><h2>Video generation questions</h2></div>
+    <div class="faq">
+      <details open>
+        <summary>Is Sora still available?</summary>
+        <p>No. OpenAI closed the Sora app on April 26, 2026, and shut down sora-2, sora-2-pro and the Videos API on September 24, 2026, with no one-to-one replacement. Its last list prices were $0.10 a second for sora-2 at 720p and $0.30 to $0.70 a second for sora-2-pro depending on resolution.</p>
+      </details>
+      <details>
+        <summary>How much is a 10-second clip on each platform?</summary>
+        <p>On entry plans: Runway Gen-4.5 uses 120 credits, about $2.30 at Standard's $12 per 625 credits. Kling 3.0 at 720p without audio uses 60 credits, about $0.80 at $8.80 per 660 credits; 1080p with native audio uses 120 credits, about $1.60. Google's Gemini Omni 1.2 Flash charges about $0.70 for 10 seconds at 720p.</p>
+      </details>
+      <details>
+        <summary>Do AI video credits expire?</summary>
+        <p>Runway's Standard and Pro credits reset each billing cycle and do not roll over; Max rolls up to one month, and credits bought separately never expire. Kling's monthly credits expire 31 days after issue, and annual plans deliver the year's credits up front. Plan for the reset, not for a stockpile.</p>
+      </details>
+      <details>
+        <summary>Why is the cheapest option not always the right one?</summary>
+        <p>Because credits buy different things. Google's per-second price includes native audio and is the cheapest per second, but each generation is capped at 15 seconds. Runway charges more per second and bundles an editing model plus more shot control. Kling sits between the two and prices resolution and audio separately. Pick by what your edit needs, then use the calculator to see whether that choice fits the budget.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><h2>Sources for this page</h2></div>
+    <ul class="sources">
+      <li>Runway — runwayml.com/pricing: Standard $12 (625 credits), Pro $28 (2,250), Max $76 (9,500), Gen-4.5 at 60 credits per 5 seconds, Aleph 2.0 at 140 per 5 seconds, credit rollover rules. Checked November 30, 2026.</li>
+      <li>Kling AI — membership plans (Standard $8.80/660, Pro $32.56/3,000, Premier from $80.96, Ultra+ $544.99/57,000) and Kling's 3.0 guide for per-second credit rates (6/9 at 720p, 8/12 at 1080p, 30 at 4K). Checked November 30, 2026.</li>
+      <li>Google — ai.google.dev/gemini-api/docs/pricing: Gemini Omni 1.2 Flash video output $12 per 1M tokens, 5,792 tokens per second of 720p, approximately $0.07/s at 720p, $0.104/s at 1080p, $0.209/s at 4K. Checked November 30, 2026.</li>
+      <li>OpenAI — developers.openai.com/api/docs/guides/video-generation: "The Sora 2 models and Videos API were shut down on September 24, 2026 and are no longer available", with last prices of $0.10 a second for sora-2 and $0.30 to $0.70 for sora-2-pro. Checked November 30, 2026.</li>
+    </ul>
+  </section>
+
+  <nav class="related" aria-label="Related calculators">
+    <h2>Next calculator</h2>
+    <div class="related-links">
+      <a href="ai-voice-cost-calculator.html">Voiceover &amp; dubbing: ElevenLabs vs Murf vs OpenAI</a>
+      <a href="ai-shorts-clipper-calculator.html">Shorts clipping: OpusClip vs Vizard vs Klap</a>
+      <a href="llm-api-token-calculator.html">LLM API tokens: GPT vs Claude vs Gemini</a>
+    </div>
+  </nav>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <strong style="color:var(--text)">AI Calc Lab</strong>
+      <p style="margin-top:6px">Independent cost calculators for AI tools. Prices are read from each vendor's own pricing page, dated, and linked. Last check: November 30, 2026.</p>
+    </div>
+    <div>
+      <h4>Calculators</h4>
+      <div class="footer-links">
+        <a href="ai-voice-cost-calculator.html">Voice &amp; dubbing</a>
+        <a href="ai-shorts-clipper-calculator.html">Shorts clipping</a>
+        <a href="ai-video-gen-calculator.html">Video generation</a>
+        <a href="llm-api-token-calculator.html">LLM API tokens</a>
+      </div>
+    </div>
+    <div>
+      <h4>About</h4>
+      <div class="footer-links">
+        <a href="privacy.html">Privacy</a>
+        <a href="index.html#method">Method &amp; sources</a>
+        <a href="index.html#disclosure">Affiliate disclosure</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-legal">© <span data-year>2026</span> AI Calc Lab. Product names and prices belong to their owners and change without notice.</div>
+</footer>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/engines.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

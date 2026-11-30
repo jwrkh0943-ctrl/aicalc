@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy &amp; data handling | AI Calc Lab</title>
+<meta name="description" content="AI Calc Lab calculators run entirely in your browser. No accounts, no analytics, no input sent anywhere. What is stored and what is not.">
+<link rel="canonical" href="https://jwrkh0943-ctrl.github.io/aicalc/privacy.html">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#3355ff">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css?v=1">
+</head>
+<body data-page="privacy">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="AI Calc Lab home">
+      <span class="brand-mark" aria-hidden="true">Σ</span>
+      <span class="brand-name">AI Calc <span>Lab</span></span>
+    </a>
+    <nav class="nav" aria-label="Calculators">
+      <a href="ai-voice-cost-calculator.html">Voice &amp; dubbing</a>
+      <a href="ai-shorts-clipper-calculator.html">Shorts clipping</a>
+      <a href="ai-video-gen-calculator.html">Video generation</a>
+      <a href="llm-api-token-calculator.html">LLM tokens</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Switch to dark mode">☾</button>
+  </div>
+</header>
+
+<main class="page" id="main">
+  <section class="hero">
+    <span class="eyebrow">Privacy</span>
+    <h1>What this site does with your data</h1>
+    <p class="hero-sub">Short version: nothing leaves your browser. There is no account, no form submission, no analytics script and no cookie for advertising.</p>
+  </section>
+
+  <section class="section prose">
+    <h2>Your calculator inputs</h2>
+    <p>Minutes, characters, token volumes, clip counts and every other number you type are read by JavaScript running on the page and used only to draw the result you are looking at. They are never sent to a server, never stored, and disappear when you close the tab. This site has no backend to send them to: it is a set of static HTML files served from GitHub Pages.</p>
+
+    <h2>Storage in your browser</h2>
+    <p>One thing is stored: your light or dark theme choice, in <code>localStorage</code> under the key <code>aicalc-theme</code>. It exists so the page does not flash the wrong theme on your next visit. Delete it any time by clearing site data for this domain.</p>
+
+    <h2>No analytics, no advertising cookies</h2>
+    <p>There is no Google Analytics, no pixel, no heat-map script and no advertising network on this site. Pages load a stylesheet and three small JavaScript files from this domain, plus the system fonts already on your device. There are no third-party fonts or trackers to fetch.</p>
+
+    <h2>Links to vendors</h2>
+    <p>The voice page links to ElevenLabs and the clipping page links to OpusClip through affiliate links, marked <code>rel="sponsored"</code> and labelled on the page. If you click one, the vendor's own site sets its own cookies under its own privacy policy, and may record that the visit came from this site. Nothing about your calculator inputs is passed along. Other vendor links are plain links with no affiliate code.</p>
+
+    <h2>Hosting</h2>
+    <p>Pages are served by GitHub Pages, which keeps standard server logs (IP address, requested file, time) under GitHub's privacy statement. This site cannot read individual visitor logs.</p>
+
+    <h2>Contact</h2>
+    <p>Corrections and price updates are welcome through the repository that hosts this site: <a href="https://github.com/jwrkh0943-ctrl/aicalc" rel="noopener">github.com/jwrkh0943-ctrl/aicalc</a>.</p>
+
+    <p class="note">Last updated November 30, 2026.</p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <strong style="color:var(--text)">AI Calc Lab</strong>
+      <p style="margin-top:6px">Independent cost calculators for AI tools. Prices are read from each vendor's own pricing page, dated, and linked.</p>
+    </div>
+    <div>
+      <h4>Calculators</h4>
+      <div class="footer-links">
+        <a href="ai-voice-cost-calculator.html">Voice &amp; dubbing</a>
+        <a href="ai-shorts-clipper-calculator.html">Shorts clipping</a>
+        <a href="ai-video-gen-calculator.html">Video generation</a>
+        <a href="llm-api-token-calculator.html">LLM API tokens</a>
+      </div>
+    </div>
+    <div>
+      <h4>About</h4>
+      <div class="footer-links">
+        <a href="privacy.html">Privacy</a>
+        <a href="index.html#method">Method &amp; sources</a>
+        <a href="index.html#disclosure">Affiliate disclosure</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-legal">© <span data-year>2026</span> AI Calc Lab.</div>
+</footer>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/engines.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

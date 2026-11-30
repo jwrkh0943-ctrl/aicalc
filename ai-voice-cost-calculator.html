@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI Voiceover &amp; Dubbing Cost Calculator 2026 | ElevenLabs vs Murf vs OpenAI TTS</title>
+<meta name="description" content="Type your monthly voiceover minutes and see what ElevenLabs, Murf AI and OpenAI TTS actually cost: the plan that covers your volume, cost per finished minute, cost per video, and what dubbing into more languages adds. Official prices, checked November 30, 2026.">
+<link rel="canonical" href="https://jwrkh0943-ctrl.github.io/aicalc/ai-voice-cost-calculator.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#3355ff">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AI Calc Lab">
+<meta property="og:title" content="AI Voiceover &amp; Dubbing Cost Calculator — ElevenLabs vs Murf vs OpenAI TTS">
+<meta property="og:description" content="Enter your minutes, get the plan that covers them and the real cost per finished minute. Dubbing add-on included.">
+<meta property="og:url" content="https://jwrkh0943-ctrl.github.io/aicalc/ai-voice-cost-calculator.html">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css?v=1">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "AI Voiceover & Dubbing Cost Calculator",
+  "url": "https://jwrkh0943-ctrl.github.io/aicalc/ai-voice-cost-calculator.html",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any browser",
+  "inLanguage": "en",
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+  "description": "Calculates the monthly cost of AI voiceover and dubbing at ElevenLabs, Murf AI and OpenAI TTS from monthly minutes, characters and target languages."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "How many characters are in a minute of AI speech?", "acceptedAnswer": {"@type": "Answer", "text": "About 950 characters, or roughly 150 words, at a normal narration pace. ElevenLabs charges 1 credit per character, which is why its Creator plan lists 121,000 credits as about 121 minutes of speech."}},
+    {"@type": "Question", "name": "Is ElevenLabs cheaper than Murf AI?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on how you buy. On subscription plans, ElevenLabs Creator is $22 for about 121 minutes ($0.18/min) and Murf Creator is $29 for 120 minutes ($0.24/min monthly, $0.16/min billed yearly). Through the API, Murf's Gen2 voices are $0.03 per 1,000 characters against ElevenLabs v4 at $0.08, but the API route has no editor and no voice library."}},
+    {"@type": "Question", "name": "What does dubbing into another language add?", "acceptedAnswer": {"@type": "Answer", "text": "ElevenLabs bills dubbing per source minute, per target language: $0.33 a minute on the Dubbing v1 API and $2.20 on Dubbing v2, or 2,000 to 3,000 credits per minute for automatic dubbing inside the app. Dubbing 60 minutes into three languages is therefore 180 billed minutes, not 60."}},
+    {"@type": "Question", "name": "Do unused voice credits roll over?", "acceptedAnswer": {"@type": "Answer", "text": "At ElevenLabs, unused credits on paid plans roll over for up to two months, capped at three times your monthly quota, and are lost if you downgrade or cancel. Murf meters hours of generated speech; on annual billing the hours are pooled across the year, and regenerating an edited block counts the block again."}}
+  ]
+}
+</script>
+</head>
+<body data-page="voice">
+<a class="skip-link" href="#calc">Skip to the calculator</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="AI Calc Lab home">
+      <span class="brand-mark" aria-hidden="true">Σ</span>
+      <span class="brand-name">AI Calc <span>Lab</span></span>
+    </a>
+    <nav class="nav" aria-label="Calculators">
+      <a href="ai-voice-cost-calculator.html" aria-current="page">Voice &amp; dubbing</a>
+      <a href="ai-shorts-clipper-calculator.html">Shorts clipping</a>
+      <a href="ai-video-gen-calculator.html">Video generation</a>
+      <a href="llm-api-token-calculator.html">LLM tokens</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Switch to dark mode">☾</button>
+  </div>
+</header>
+
+<main class="page">
+  <section class="hero">
+    <span class="eyebrow">Voice &amp; dubbing · prices checked November 30, 2026</span>
+    <h1>AI Voiceover &amp; Dubbing Cost Calculator</h1>
+    <p class="hero-sub">Voice plans are sold in credits, characters and hours, which makes them almost impossible to compare at a glance. Enter the minutes you voice each month: this calculator converts them into each vendor's unit, finds the smallest plan that covers your volume, and shows the cost per finished minute and per video.</p>
+    <div class="hero-meta">
+      <span>ElevenLabs · Murf AI · OpenAI TTS</span>
+      <span>1 credit = 1 character at ElevenLabs</span>
+      <span>Dubbing priced per language</span>
+    </div>
+  </section>
+
+  <section class="section" id="calc">
+    <div class="calc-wrap">
+      <form class="card calc-card" id="v-form" onsubmit="return false">
+        <h2>Your monthly voice work</h2>
+        <p class="calc-sub">Defaults match a weekly 15-minute video. Change anything and the table updates.</p>
+
+        <div class="field">
+          <label for="v-minutes">Voiceover volume <span class="hint">per month</span></label>
+          <div id="v-unit" class="seg" role="group" aria-label="Volume unit">
+            <button type="button" data-val="minutes" aria-pressed="true">Minutes</button>
+            <button type="button" data-val="characters" aria-pressed="false">Characters</button>
+          </div>
+          <div id="v-minutes-wrap">
+            <div class="input-row">
+              <input id="v-minutes" type="number" min="1" max="100000" step="1" value="60" inputmode="numeric" aria-label="Voiceover minutes per month">
+              <span class="unit">min / month</span>
+            </div>
+            <input id="v-minutes-range" type="range" min="5" max="600" step="5" value="60" aria-label="Voiceover minutes per month slider">
+          </div>
+          <div id="v-characters-wrap" hidden>
+            <div class="input-row">
+              <input id="v-characters" type="number" min="100" max="100000000" step="100" value="57000" inputmode="numeric" aria-label="Characters per month">
+              <span class="unit">characters / month</span>
+            </div>
+          </div>
+          <div class="chips" id="v-presets" role="group" aria-label="Volume presets">
+            <button type="button" class="chip" data-value="15">15 min</button>
+            <button type="button" class="chip" data-value="60" aria-pressed="true">60 min</button>
+            <button type="button" class="chip" data-value="240">4 hours</button>
+            <button type="button" class="chip" data-value="600">10 hours</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="v-chars-per-minute">Speaking pace <span class="hint">characters per minute</span></label>
+          <div class="input-row">
+            <input id="v-chars-per-minute" type="number" min="400" max="1600" step="50" value="950" inputmode="numeric" aria-label="Characters per minute of speech">
+            <span class="unit">chars / min</span>
+          </div>
+          <p class="field-note">950 is a normal narration pace (about 150 words). Fast-paced shorts read closer to 1,150.</p>
+        </div>
+
+        <div class="field">
+          <label for="v-videos">Finished videos <span class="hint">for cost per video</span></label>
+          <div class="input-row">
+            <input id="v-videos" type="number" min="1" max="10000" step="1" value="4" inputmode="numeric" aria-label="Videos per month">
+            <span class="unit">videos / month</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="v-languages">Languages to dub into <span class="hint">0 = no dubbing</span></label>
+          <div class="input-row">
+            <input id="v-languages" type="number" min="0" max="40" step="1" value="0" inputmode="numeric" aria-label="Target languages to dub into">
+            <span class="unit">languages</span>
+          </div>
+          <p class="field-note">Dubbing is billed per source minute, per target language. The voiceover itself is not included in the dubbing rate.</p>
+        </div>
+
+        <div class="calc-actions">
+          <button type="button" class="btn btn-ghost btn-sm" id="v-copy">Copy result</button>
+          <a class="btn btn-primary btn-sm" href="#plans">Plan tables</a>
+        </div>
+        <pre id="v-summary" class="sr-only" aria-live="polite"></pre>
+      </form>
+
+      <div>
+        <div class="card result-card">
+          <div class="result-head">
+            <div>
+              <div class="rh-label">Lowest monthly cost</div>
+              <div class="rh-value num" id="v-head-value">—</div>
+              <div class="rh-sub" id="v-head-sub">—</div>
+            </div>
+            <span class="best-badge">✓ <span id="v-best-name">—</span></span>
+          </div>
+          <div class="result-body">
+            <dl class="kpis">
+              <div class="kpi"><dt>Characters per month</dt><dd id="v-kpi-chars">—</dd></div>
+              <div class="kpi"><dt>ElevenLabs plan for this volume</dt><dd id="v-kpi-eleven">—</dd></div>
+              <div class="kpi"><dt>Cost per finished minute</dt><dd id="v-kpi-permin">—</dd></div>
+            </dl>
+            <table class="result-tbl">
+              <thead><tr><th scope="col">Vendor and plan</th><th scope="col" style="text-align:right">Monthly</th></tr></thead>
+              <tbody id="v-rows"></tbody>
+            </table>
+            <p class="field-note" id="v-addon" hidden></p>
+          </div>
+          <div class="result-foot">
+            <span id="v-footer-chars">—</span>
+            <span>Prices: official vendor pages, Nov 30 2026 · before tax</span>
+          </div>
+        </div>
+
+        <div class="cta-card">
+          <div>
+            <h3>Need voice cloning and dubbing in one plan?</h3>
+            <p>ElevenLabs is the only vendor here that bundles instant voice cloning, 90+ languages and dubbing on the same credit balance. The calculator above already picked the plan that covers your volume.</p>
+            <p class="disclosure">Affiliate link: AI Calc Lab may earn a commission if you subscribe through it, at no extra cost to you. The price you pay is the same.</p>
+          </div>
+          <div class="cta-actions">
+            <a class="btn btn-primary" href="https://try.elevenlabs.io/t0wwjabuaaqx" rel="sponsored noopener" target="_blank">Check ElevenLabs pricing →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="plans">
+    <div class="section-head">
+      <h2>The plan ladders, as listed today</h2>
+      <p>Monthly price first, yearly price where the vendor publishes one, and the effective cost per minute if you use the whole allowance. Using less than the allowance makes the effective rate higher.</p>
+    </div>
+    <div class="table-wrap">
+      <table class="data">
+        <caption>ElevenLabs Creative plans and Murf Studio plans · USD before tax · checked November 30, 2026</caption>
+        <thead>
+          <tr><th scope="col">Vendor</th><th scope="col">Plan</th><th class="n" scope="col">Monthly</th><th class="n" scope="col">Billed yearly</th><th class="n" scope="col">Allowance</th><th class="n" scope="col">$ / minute at full use</th><th scope="col">Notes</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="rowlabel">ElevenLabs</td><td>Free</td><td class="n">$0</td><td class="n">—</td><td class="n">10,000 credits</td><td class="n">$0</td><td><small>No commercial licence</small></td></tr>
+          <tr><td class="rowlabel">ElevenLabs</td><td>Starter</td><td class="n">$6</td><td class="n">$5/mo ($60/yr)</td><td class="n">30,000 credits</td><td class="n">$0.20</td><td><small>Commercial licence, instant cloning</small></td></tr>
+          <tr><td class="rowlabel">ElevenLabs</td><td>Creator</td><td class="n">$22</td><td class="n">$18.33/mo ($220/yr)</td><td class="n">121,000 credits</td><td class="n">$0.18</td><td><small>First month $11 · Black Friday $99 first year until Dec 1</small></td></tr>
+          <tr><td class="rowlabel">ElevenLabs</td><td>Pro</td><td class="n">$99</td><td class="n">$82.50/mo ($990/yr)</td><td class="n">600,000 credits</td><td class="n">$0.17</td><td><small>44.1 kHz PCM via API</small></td></tr>
+          <tr><td class="rowlabel">ElevenLabs</td><td>Scale / Business</td><td class="n">$299 / $990</td><td class="n">$249.17 / $825</td><td class="n">1.8M / 6M credits</td><td class="n">$0.17</td><td><small>3 / 10 seats</small></td></tr>
+          <tr><td class="rowlabel">Murf AI</td><td>Free</td><td class="n">$0</td><td class="n">—</td><td class="n">10 minutes total</td><td class="n">$0</td><td><small>No downloads, no commercial rights</small></td></tr>
+          <tr><td class="rowlabel">Murf AI</td><td>Creator</td><td class="n">$29</td><td class="n">$19/mo ($228/yr)</td><td class="n">120 min / month</td><td class="n">$0.24 (yr $0.16)</td><td><small style="display:inline">200+ voices, 30+ languages, commercial rights</small></td></tr>
+          <tr><td class="rowlabel">Murf AI</td><td>Business</td><td class="n">$99</td><td class="n">$66/mo ($792/yr)</td><td class="n">480 min / month</td><td class="n">$0.21 (yr $0.14)</td><td><small>Business licence, 48 h transcription</small></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="field-note">ElevenLabs' $/minute column divides the monthly price by the credits at 1 credit per character and 950 characters per minute (121,000 ÷ 950 ≈ 127 minutes; the vendor quotes "≈121 min", so this column uses the vendor's own 1 credit = 1 minute equivalence). Murf's column divides the plan price by its included minutes.</p>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2>Which route wins at which volume</h2>
+      <p>Three worked examples with today's prices. They are the reason a single "cheapest" answer does not exist for voice.</p>
+    </div>
+    <div class="grid grid-3">
+      <div class="card">
+        <span class="tag">30 min / month</span>
+        <h3 style="margin-top:10px;font-size:16.5px">A weekly short</h3>
+        <ul class="small" style="margin-top:8px;color:var(--text-2)">
+          <li>OpenAI tts-1: <b>$0.43</b> (28,500 characters)</li>
+          <li>ElevenLabs Starter: <b>$6</b> (30k credits)</li>
+          <li>Murf Creator: <b>$29</b> (120 min)</li>
+        </ul>
+        <p class="field-note">Cheapest is OpenAI, but you trade away voice cloning and emotional control. If the voice is the product, Starter at $6 is the cheapest way to keep it.</p>
+      </div>
+      <div class="card">
+        <span class="tag">120 min / month</span>
+        <h3 style="margin-top:10px;font-size:16.5px">Daily uploads</h3>
+        <ul class="small" style="margin-top:8px;color:var(--text-2)">
+          <li>Murf API Gen2: <b>$3.42</b> (114,000 characters)</li>
+          <li>ElevenLabs Creator: <b>$22</b> (121k credits)</li>
+          <li>Murf Creator: <b>$29</b> (2 h allowance)</li>
+        </ul>
+        <p class="field-note">This is where the API route is 6× cheaper than a plan — if you can script it. Creator is the cheapest plan that stays inside an editor.</p>
+      </div>
+      <div class="card">
+        <span class="tag">600 min / month</span>
+        <h3 style="margin-top:10px;font-size:16.5px">Studio volume</h3>
+        <ul class="small" style="margin-top:8px;color:var(--text-2)">
+          <li>Murf API Gen2: <b>$17.10</b> (570,000 characters)</li>
+          <li>ElevenLabs Pro: <b>$99</b> (600k credits)</li>
+          <li>ElevenLabs API v4: <b>$45.60</b> (570k characters)</li>
+        </ul>
+        <p class="field-note">Past 10 hours a month, plans stop making sense and per-character API billing wins. That is when the editor stops paying for itself.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="prose">
+      <h2>How the calculator converts your volume</h2>
+      <p>Voice vendors do not share a unit, so the first job is conversion. ElevenLabs sells credits where 1 credit equals 1 character of text for its v4, v3 and Multilingual v2 models; its Turbo, Flash and v3 Conversational models cost 0.5 credits per character through the API. Murf sells hours of generated speech instead, and its own FAQ warns that time is consumed every time you render a block or change its text.</p>
+      <p>The calculator uses 950 characters per minute of speech. That figure matters: at 950 characters a minute, 121,000 credits is just over two hours of audio, which is why ElevenLabs labels its Creator plan "121k credits ≈ 121 min". If your voice speaks faster, raise the pace field and every estimate follows.</p>
+      <h3>What dubbing adds</h3>
+      <p>Dubbing is a second bill, not a feature toggle. ElevenLabs charges per source minute for each target language: $0.33 a minute on the Dubbing v1 API and $2.20 a minute on Dubbing v2, which preserves the original speaker's voice and emotion. Inside the app, automatic dubbing consumes 2,000 credits per minute with a watermark and 3,000 without. Dubbing a 60-minute series into English, Spanish and Japanese is 180 billed minutes, and the calculator shows that add-on separately so it never hides inside the voiceover total.</p>
+      <h3>Why the plan price and the per-minute cost disagree</h3>
+      <p>A plan is a fixed fee for an allowance. ElevenLabs Creator costs $22 whether you use 121,000 credits or 20,000, so the effective rate at low volume is much worse than $0.18 a minute. The table above shows the plan that fits your volume; the per-minute column shows what you are actually paying if you use it fully. Unused ElevenLabs credits roll over for up to two months, capped at three times your quota, which softens a quiet month but does not fix a permanently oversized plan.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><h2>Voice and dubbing questions</h2></div>
+    <div class="faq">
+      <details open>
+        <summary>How many characters are in a minute of AI speech?</summary>
+        <p>About 950 characters, or roughly 150 words, at a normal narration pace. ElevenLabs charges 1 credit per character, which is why its Creator plan lists 121,000 credits as about 121 minutes of speech. Fast-paced shorts read closer to 1,100 to 1,200 characters a minute; slow documentary narration sits nearer 800.</p>
+      </details>
+      <details>
+        <summary>Is ElevenLabs cheaper than Murf AI?</summary>
+        <p>It depends how you buy. On plans, ElevenLabs Creator is $22 for about 121 minutes ($0.18/min) and Murf Creator is $29 for 120 minutes ($0.24/min monthly, $0.16/min billed yearly). Through the API it flips on the rate but not on the product: Murf's Gen2 voices cost $0.03 per 1,000 characters against $0.08 for ElevenLabs v4, but the API has no editor, no voice library and no dubbing studio.</p>
+      </details>
+      <details>
+        <summary>What does dubbing into another language add?</summary>
+        <p>ElevenLabs bills dubbing per source minute, per target language: $0.33 a minute on the Dubbing v1 API, $2.20 on Dubbing v2, or 2,000 to 3,000 credits per minute for automatic dubbing in the app. Dubbing 60 minutes into three languages is 180 billed minutes. Murf prices dubbing separately on its Dub tab with its own credits, which this calculator does not model.</p>
+      </details>
+      <details>
+        <summary>Do unused voice credits roll over?</summary>
+        <p>At ElevenLabs, paid plans roll unused credits over for up to two months, capped at twice your monthly quota on top of the current month (a maximum of three times the quota), and you lose them if you downgrade or cancel. Annual plans receive the year's credits up front. At Murf, annual billing pools the hours across the year, so a launch month can use more than its monthly share.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><h2>Sources for this page</h2></div>
+    <ul class="sources">
+      <li>ElevenLabs pricing and credit rules — elevenlabs.io/pricing (plans, 1 credit per character, dubbing credit costs, rollover), elevenlabs.io/pricing/api (v4 $0.08 and Turbo $0.04 per 1,000 characters, Dubbing v1 $0.33/min, v2 $2.20/min). Checked November 30, 2026.</li>
+      <li>Murf AI — murf.ai/pricing, Studio tab (Creator $29/$19, Business $99/$66, hours per plan) and API tab (Gen2 $0.03, Falcon 2.1 $0.01 per 1,000 characters). Checked November 30, 2026.</li>
+      <li>OpenAI — developers.openai.com/api/docs/pricing: tts-1 $15 and tts-1-hd $30 per 1M characters, gpt-4o-mini-tts $0.60 per 1M input text tokens and $12 per 1M audio output tokens. Checked November 30, 2026.</li>
+    </ul>
+  </section>
+
+  <nav class="related" aria-label="Related calculators">
+    <h2>Next calculator</h2>
+    <div class="related-links">
+      <a href="ai-shorts-clipper-calculator.html">Shorts clipping: OpusClip vs Vizard vs Klap</a>
+      <a href="ai-video-gen-calculator.html">Video generation: Runway vs Kling vs Google</a>
+      <a href="llm-api-token-calculator.html">LLM API tokens: GPT vs Claude vs Gemini</a>
+    </div>
+  </nav>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <strong style="color:var(--text)">AI Calc Lab</strong>
+      <p style="margin-top:6px">Independent cost calculators for AI tools. Prices are read from each vendor's own pricing page, dated, and linked. Last check: November 30, 2026.</p>
+    </div>
+    <div>
+      <h4>Calculators</h4>
+      <div class="footer-links">
+        <a href="ai-voice-cost-calculator.html">Voice &amp; dubbing</a>
+        <a href="ai-shorts-clipper-calculator.html">Shorts clipping</a>
+        <a href="ai-video-gen-calculator.html">Video generation</a>
+        <a href="llm-api-token-calculator.html">LLM API tokens</a>
+      </div>
+    </div>
+    <div>
+      <h4>About</h4>
+      <div class="footer-links">
+        <a href="privacy.html">Privacy</a>
+        <a href="index.html#method">Method &amp; sources</a>
+        <a href="index.html#disclosure">Affiliate disclosure</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-legal">© <span data-year>2026</span> AI Calc Lab. Affiliate links are labelled on the page. Product names and prices belong to their owners and change without notice.</div>
+</footer>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/engines.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
