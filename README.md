@@ -1,6 +1,6 @@
 # AI Calc Lab (`aicalc`)
 
-Four browser-only calculators that turn AI subscription credits into money:
+Five browser-only calculators: four that turn AI subscription credits into money, and one that prices the manual work a workflow should be doing instead.
 
 | Page | Question it answers |
 | --- | --- |
@@ -9,14 +9,15 @@ Four browser-only calculators that turn AI subscription credits into money:
 | `ai-shorts-clipper-calculator.html` | OpusClip vs Vizard vs Klap at your long-form hours and clip count |
 | `ai-video-gen-calculator.html` | Runway vs Kling vs Google per generated second; Sora 2 kept as a retired reference |
 | `llm-api-token-calculator.html` | 17 models from OpenAI, Anthropic and Google on your input/output tokens, cache and batch |
+| `b2b-automation-roi.html` | Manual hours vs a Make workflow: credits, annual cost, net saving, payback and ROI |
 
 ## How it is built
 
 - Static HTML, one stylesheet, three scripts. No build step, no dependencies, no backend.
-- `assets/js/data.js` — every price with its vendor, unit and source URL, plus `LAST_CHECKED`.
-- `assets/js/engines.js` — pure functions (`voiceEstimate`, `clipperEstimate`, `videoEstimate`, `llmEstimate`, `choosePlan`). No DOM access, so the same code is testable.
+- `assets/js/data.js` — every price with its vendor, unit and source URL, plus `LAST_CHECKED`. The Make credit ladder (`MAKE`) and the task-time assumptions (`ROI_PROCESSES`) live here too.
+- `assets/js/engines.js` — pure functions (`voiceEstimate`, `clipperEstimate`, `videoEstimate`, `llmEstimate`, `roiEstimate`, `makePlanCost`, `choosePlan`). No DOM access, so the same code is testable.
 - `assets/js/app.js` — page controllers, theme toggle, copy-result.
-- `dev-tests.html` — 40 assertions against hand-computed figures. Open it after any price change.
+- `dev-tests.html` — 55 assertions against hand-computed figures. Open it after any price change.
 
 ## Updating prices
 
@@ -25,13 +26,16 @@ Four browser-only calculators that turn AI subscription credits into money:
 3. Open `dev-tests.html`, confirm 0 failures, then fix any test whose expected value legitimately changed.
 4. Bump the `?v=` query on the CSS/JS links if you need to defeat a cache.
 
+Make's ladder is read from its own product feed — `https://www.make.com/api/cashier/public/products?type=PLAN` — which returns the monthly and yearly price of every credit tier for Core, Pro and Teams. Yearly prices there are the amount billed once for twelve months.
+
 ## Deployment
 
-GitHub Pages, branch `main`, root. Pushing to `main` redeploys in about a minute.
+GitHub Pages, branch `main`, root. A commit to `main` redeploys in about a minute. Note: `git push` from the Pickle workspace returns 403 (the connection token is read-only), so deploys go through the GitHub web UI upload page, one commit per folder.
 
 ## Affiliate links
 
 - `https://try.elevenlabs.io/t0wwjabuaaqx` (voice page, `rel="sponsored"`)
 - `https://opus.pro/?via=kihyun` (clipping page, `rel="sponsored"`)
+- `https://www.make.com/en/register?pc=rkh0943` (workflow ROI page, `rel="sponsored"`; Make pays 35% of subscription payments for 12 months)
 
-Both are disclosed on the page and in `index.html#disclosure`. Do not add affiliate codes to vendors without a programme; the video and LLM pages deliberately link nowhere.
+All three are disclosed on the page and in `index.html#disclosure`. Do not add affiliate codes to vendors without a programme; the video and LLM pages deliberately link nowhere.
