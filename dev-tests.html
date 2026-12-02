@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Engine tests · AI Calc Lab</title>
-<link rel="stylesheet" href="assets/css/style.css?v=4">
+<link rel="stylesheet" href="assets/css/style.css?v=5">
 <style>
   .test-row { display: grid; grid-template-columns: 34px minmax(0,1fr) auto; gap: 10px; padding: 8px 4px; border-bottom: 1px solid var(--line); font-size: 14px; }
   .test-row .st { font-weight: 800; }
@@ -25,6 +25,7 @@
       <a href="ai-shorts-clipper-calculator.html">Clipping</a>
       <a href="ai-video-gen-calculator.html">Video</a>
       <a href="llm-api-token-calculator.html">LLM</a>
+      <a href="b2b-automation-roi.html">ROI</a>
     </nav>
     <button class="theme-toggle" type="button" aria-label="Switch to dark mode">☾</button>
   </div>
@@ -52,8 +53,8 @@
   <div class="footer-legal">AI Calc Lab · internal test page · noindex</div>
 </footer>
 
-<script src="assets/js/data.js?v=4"></script>
-<script src="assets/js/engines.js?v=4"></script>
+<script src="assets/js/data.js?v=5"></script>
+<script src="assets/js/engines.js?v=5"></script>
 <script>
 (function () {
   "use strict";
@@ -288,6 +289,73 @@
     eq(r.byVendor.OpenAI.name, "gpt-6-luna");
     eq(r.byVendor.Anthropic.name, "Claude Haiku 5.5");
     eq(r.byVendor.Google.name, "Gemini 3.1 Flash-Lite");
+  });
+
+  /* ---------- automation ROI ---------- */
+  t("ROI data: Make Core ladder, 10k monthly and yearly", function () {
+    var core = D.MAKE.plans.filter(function (p) { return p.id === "core"; })[0];
+    eq(core.tiers[0].monthly, 10.59); eq(core.tiers[0].yearly, 108);
+    eq(core.tiers[5].credits, 300000); eq(core.tiers[5].monthly, 214.31);
+  });
+  t("ROI: defaults are 624 hours and $21,840 a year", function () {
+    var r = E.roiEstimate({ people: 2, hoursPerWeek: 6, hourlyRate: 35, process: "support" });
+    eq(r.annualHours, 624); eq(r.manualAnnual, 21840); eq(r.weeklyHours, 12);
+  });
+  t("ROI: 520 support tasks need 2,080 credits, Core at $108 a year", function () {
+    var r = E.roiEstimate({ people: 2, hoursPerWeek: 6, hourlyRate: 35, process: "support", annualBilling: true });
+    eq(r.tasksPerMonth, 520); eq(r.creditsPerMonth, 2080);
+    eq(r.planName, "Core"); eq(r.planCredits, 10000); eq(r.makeAnnual, 108);
+    eq(r.chosen.monthly, 9);
+  });
+  t("ROI: net saving is absorbed labour minus the plan", function () {
+    var r = E.roiEstimate({ people: 2, hoursPerWeek: 6, hourlyRate: 35, process: "support", annualBilling: true });
+    eq(r.automatedValue, 13104); eq(r.netAnnual, 12996);
+    eq(r.automatedHours, 374.4);
+    near(r.savingsPct, 59.51, 0.01); near(r.roiMultiple, 120.33, 0.01);
+    eq(r.paybackDays, 3); near(r.costPerFreedHour, 0.29, 0.001);
+  });
+  t("ROI: monthly billing costs $127.08 instead of $108", function () {
+    var r = E.roiEstimate({ people: 2, hoursPerWeek: 6, hourlyRate: 35, process: "support", annualBilling: false });
+    eq(r.makeAnnual, 127.08); near(r.chosen.monthly, 10.59);
+    eq(r.netAnnual, 12976.92);
+  });
+  t("ROI: zero coverage leaves a negative saving", function () {
+    var r = E.roiEstimate({ people: 2, hoursPerWeek: 6, hourlyRate: 35, process: "support", coverage: 0, annualBilling: true });
+    eq(r.automatedValue, 0); eq(r.netAnnual, -108);
+  });
+  t("ROI: five people push the pick to Teams", function () {
+    var r = E.roiEstimate({ people: 5, hoursPerWeek: 6, hourlyRate: 35, process: "support", annualBilling: true });
+    eq(r.creditsPerMonth, 5200); eq(r.planName, "Teams"); eq(r.makeAnnual, 348);
+  });
+  t("ROI: a tiny workflow runs free", function () {
+    var r = E.roiEstimate({ people: 1, hoursPerWeek: 0.5, hourlyRate: 35, process: "support", annualBilling: true });
+    eq(r.creditsPerMonth, 88); eq(r.recommendedId, "free"); eq(r.makeAnnual, 0);
+    eq(r.netAnnual, 546);
+  });
+  t("ROI: 11,555 credits on a 10-person team lands on Teams 20,000 at $636", function () {
+    var r = E.roiEstimate({ people: 10, hoursPerWeek: 8, hourlyRate: 35, process: "leads", annualBilling: true });
+    eq(r.creditsPerMonth, 11555); eq(r.planName, "Teams"); eq(r.planCredits, 20000); eq(r.makeAnnual, 636);
+  });
+  t("ROI: marketing work is quoted on Pro at $192 a year", function () {
+    var r = E.roiEstimate({ people: 2, hoursPerWeek: 8, hourlyRate: 35, process: "marketing", annualBilling: true });
+    eq(r.creditsPerMonth, 1388); eq(r.planName, "Pro"); eq(r.makeAnnual, 192);
+  });
+  t("ROI: past 300,000 credits the top tier is scaled and flagged", function () {
+    var r = E.roiEstimate({ people: 500, hoursPerWeek: 80, hourlyRate: 35, process: "marketing" });
+    if (r.creditsPerMonth <= 300000) throw new Error("expected overflow, got " + r.creditsPerMonth);
+    eq(r.chosen.overflow, true);
+    if (!(r.makeAnnual > 2185.92)) throw new Error("overflow price not scaled: " + r.makeAnnual);
+  });
+  t("ROI: the coverage scenarios bracket the answer", function () {
+    var r = E.roiEstimate({ people: 2, hoursPerWeek: 6, hourlyRate: 35, process: "support" });
+    eq(r.scenarios.length, 3);
+    eq(r.scenarios[0].coverage, 45); eq(r.scenarios[1].coverage, 60); eq(r.scenarios[2].coverage, 75);
+    if (!(r.scenarios[0].net < r.scenarios[1].net && r.scenarios[1].net < r.scenarios[2].net)) throw new Error("scenarios not ordered");
+  });
+  t("ROI: hourly rate scales the manual bill linearly", function () {
+    var a = E.roiEstimate({ people: 2, hoursPerWeek: 6, hourlyRate: 35 });
+    var b = E.roiEstimate({ people: 2, hoursPerWeek: 6, hourlyRate: 70 });
+    eq(b.manualAnnual, a.manualAnnual * 2);
   });
 
   /* ---------- formatting ---------- */

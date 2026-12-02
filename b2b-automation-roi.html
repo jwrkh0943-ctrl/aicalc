@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Workflow Automation ROI Calculator 2026 | Manual Hours vs Make.com</title>
+<meta name="description" content="Price the repetitive work your team does by hand, then price a Make workflow that does it instead: credits, annual cost, net saving, payback and ROI. Make's own credit ladder, checked December 2, 2026.">
+<link rel="canonical" href="https://jwrkh0943-ctrl.github.io/aicalc/b2b-automation-roi.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#3355ff">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AI Calc Lab">
+<meta property="og:title" content="Workflow Automation ROI Calculator — manual hours vs a Make workflow">
+<meta property="og:description" content="Enter the hours your team loses to one repeating process. See the annual labour cost, the Make plan that covers it, and the net saving left over.">
+<meta property="og:url" content="https://jwrkh0943-ctrl.github.io/aicalc/b2b-automation-roi.html">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css?v=5">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Workflow Automation ROI Calculator",
+  "url": "https://jwrkh0943-ctrl.github.io/aicalc/b2b-automation-roi.html",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any browser",
+  "inLanguage": "en",
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+  "description": "Calculates the annual cost of a repetitive manual process against the cost of running it as a Make automation workflow, including credits, net savings, payback period and ROI."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "How is the manual labour cost calculated?", "acceptedAnswer": {"@type": "Answer", "text": "People × hours per week each × 52 weeks × hourly cost. Two people losing six hours a week each at $35 an hour is 624 hours a year, or $21,840. That is what the process costs before any tool, and it is the number automation is measured against. Loaded cost — salary plus employer taxes and benefits — is the honest figure to use, and it is usually 1.2 to 1.4 times the wage."}},
+    {"@type": "Question", "name": "How does the calculator choose a Make plan?", "acceptedAnswer": {"@type": "Answer", "text": "It converts your hours into tasks per month (one task takes the minutes shown for the process you picked), multiplies by the modules one run needs, and picks the smallest published Make credit tier that covers the result. Most module runs cost 1 credit, the trigger included, so a four-step scenario with 520 tasks a month needs about 2,080 credits — inside the 10,000-credit Core plan at $10.59 a month, or $9 billed yearly."}},
+    {"@type": "Question", "name": "Can a Make workflow really be built in 10 minutes?", "acceptedAnswer": {"@type": "Answer", "text": "A single-app template, yes: Make's library has thousands of them and the first one is usually running inside ten minutes. A custom five-step pipeline with error handling, deduplication and a CRM is an afternoon, and the honest ROI model should include that build time. The calculator leaves setup out because it is one-off; at 624 hours of manual work a year, even a full day of setup is paid back in weeks."}},
+    {"@type": "Question", "name": "Why price Make and not Zapier or n8n?", "acceptedAnswer": {"@type": "Answer", "text": "Because Make's credit model is legible: a fixed monthly allowance, one credit per module run, and a published ladder from 10,000 to 300,000 credits that anyone can check. Self-hosted n8n can be cheaper at high volume but needs someone to run a server, and per-task tools often cost more once a workflow passes a few thousand runs. This page prices Make's published figures only and does not claim Make is cheapest at every volume."}},
+    {"@type": "Question", "name": "Does the saving include tax, and what happens past the top tier?", "acceptedAnswer": {"@type": "Answer", "text": "No. Every figure is USD before sales tax or VAT. Past 300,000 credits a month the calculator scales the 300,000-credit rate, which is an estimate: Make sells larger tiers and quotes enterprise pricing, so confirm with Make before budgeting above that line."}}
+  ]
+}
+</script>
+</head>
+<body data-page="roi">
+<a class="skip-link" href="#calc">Skip to the calculator</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="AI Calc Lab home">
+      <span class="brand-mark" aria-hidden="true">Σ</span>
+      <span class="brand-name">AI Calc <span>Lab</span></span>
+    </a>
+    <nav class="nav" aria-label="Calculators">
+      <a href="ai-voice-cost-calculator.html">Voice &amp; dubbing</a>
+      <a href="ai-shorts-clipper-calculator.html">Shorts clipping</a>
+      <a href="ai-video-gen-calculator.html">Video generation</a>
+      <a href="llm-api-token-calculator.html">LLM tokens</a>
+      <a href="b2b-automation-roi.html" aria-current="page">Workflow ROI</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Switch to dark mode">☾</button>
+  </div>
+</header>
+
+<main class="page">
+  <section class="hero">
+    <span class="eyebrow">Business automation · Make prices checked December 2, 2026</span>
+    <h1>Workflow Automation <span class="hl">ROI</span> Calculator</h1>
+    <p class="hero-sub">Repetitive work has an hourly price; a Make scenario has a price per credit. Enter the time your team loses to one repeating process — support tickets, leads, data entry or publishing — and see the annual labour bill, the workflow that replaces it, and the gap that is left after you pay for the tool.</p>
+    <div class="hero-meta">
+      <span>4 process types</span>
+      <span>Loaded labour cost, not just wage</span>
+      <span>No sign-up · runs in your browser</span>
+    </div>
+  </section>
+
+  <div class="banner">
+    <span class="pulse" aria-hidden="true"></span>
+    <span><strong>How to read this page:</strong> every Make figure comes from Make's own product price feed, read on December 2, 2026 — Free is 1,000 credits a month, Core $10.59, Pro $18.82 and Teams $34.12 a month at 10,000 credits, or $9 / $16 / $29 billed yearly. Your task times are the only assumption here, and you can change them.</span>
+  </div>
+
+  <section class="section" id="calc">
+    <div class="calc-wrap">
+      <form class="card calc-card" id="r-form" onsubmit="return false">
+        <h2>The process you want to stop doing by hand</h2>
+        <p class="calc-sub">Defaults: two people, six hours a week each, $35 an hour, customer support.</p>
+
+        <div class="field">
+          <label for="r-people">People doing this work <span class="hint">headcount</span></label>
+          <div class="input-row">
+            <input id="r-people" type="number" min="0" max="500" step="1" value="2" inputmode="numeric" aria-label="Number of people doing the manual work">
+            <span class="unit">people</span>
+          </div>
+          <div class="chips" id="r-people-presets" role="group" aria-label="Headcount presets">
+            <button type="button" class="chip" data-value="1">Just me</button>
+            <button type="button" class="chip" data-value="2" aria-pressed="true">2</button>
+            <button type="button" class="chip" data-value="5">5</button>
+            <button type="button" class="chip" data-value="10">10</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="r-hours">Hours a week each <span class="hint">on this one process</span></label>
+          <div class="input-row">
+            <input id="r-hours" type="number" min="0" max="80" step="0.5" value="6" inputmode="decimal" aria-label="Hours per week per person on this process">
+            <span class="unit">h / week each</span>
+          </div>
+          <div class="chips" id="r-hours-presets" role="group" aria-label="Hours presets">
+            <button type="button" class="chip" data-value="2">2 h</button>
+            <button type="button" class="chip" data-value="6" aria-pressed="true">6 h</button>
+            <button type="button" class="chip" data-value="15">15 h</button>
+            <button type="button" class="chip" data-value="30">30 h</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="r-rate">Hourly cost of that work <span class="hint">loaded cost, not just wage</span></label>
+          <div class="input-row">
+            <input id="r-rate" type="number" min="0" max="2000" step="1" value="35" inputmode="numeric" aria-label="Hourly labour cost in US dollars">
+            <span class="unit">$ / hour</span>
+          </div>
+          <div class="chips" id="r-rate-presets" role="group" aria-label="Hourly cost presets">
+            <button type="button" class="chip" data-value="20">$20</button>
+            <button type="button" class="chip" data-value="35" aria-pressed="true">$35</button>
+            <button type="button" class="chip" data-value="50">$50</button>
+            <button type="button" class="chip" data-value="75">$75</button>
+          </div>
+          <p class="field-note">Salary plus employer taxes and benefits usually runs 1.2 to 1.4× the wage. A $25 wage is about $35 loaded.</p>
+        </div>
+
+        <div class="field">
+          <label for="r-process">What the work is <span class="hint">sets the task time</span></label>
+          <div class="input-row">
+            <select id="r-process" aria-label="Type of repetitive process">
+              <option value="support">Customer support &amp; inbox triage</option>
+              <option value="leads">Lead capture &amp; CRM follow-up</option>
+              <option value="data">Data entry &amp; system sync</option>
+              <option value="marketing">Marketing &amp; social publishing</option>
+            </select>
+          </div>
+          <p class="field-note" id="r-process-note"></p>
+        </div>
+
+        <div class="field">
+          <label for="r-coverage">Share a workflow realistically absorbs <span class="hint">percent</span></label>
+          <div class="input-row">
+            <input id="r-coverage" type="number" min="0" max="100" step="5" value="60" inputmode="numeric" aria-label="Percent of the manual work a workflow absorbs">
+            <span class="unit">% of the work</span>
+          </div>
+          <div class="range-row">
+            <input id="r-coverage-range" type="range" min="0" max="100" step="5" value="60" aria-label="Automation coverage slider">
+            <span class="range-val" id="r-coverage-val">60%</span>
+          </div>
+          <p class="field-note">This is the whole ballgame. The rest is arithmetic: exceptions, approvals and judgement stay with a person <em>and stay in the headcount</em>.</p>
+        </div>
+
+        <div class="field">
+          <label>Make billing</label>
+          <div class="seg" id="r-billing" role="group" aria-label="Make billing period">
+            <button type="button" data-val="monthly" aria-pressed="false">Monthly</button>
+            <button type="button" data-val="yearly" aria-pressed="true">Yearly · save 15%</button>
+          </div>
+        </div>
+
+        <div class="calc-actions">
+          <button type="button" class="btn btn-ghost btn-sm" id="r-copy">Copy result</button>
+          <a class="btn btn-primary btn-sm" href="#plans">Make price ladder</a>
+        </div>
+        <pre id="r-summary" class="sr-only" aria-live="polite"></pre>
+      </form>
+
+      <div>
+        <div class="card result-card">
+          <div class="result-head">
+            <div>
+              <div class="rh-label">Net saving per year</div>
+              <div class="rh-value num" id="r-head-value">—</div>
+              <div class="rh-sub" id="r-head-sub">—</div>
+            </div>
+            <span class="best-badge">✓ <span id="r-best-name">—</span></span>
+          </div>
+          <div class="result-body">
+            <dl class="kpis">
+              <div class="kpi"><dt>Manual cost per year</dt><dd id="r-kpi-manual">—</dd></div>
+              <div class="kpi"><dt>Make cost per year</dt><dd id="r-kpi-make">—</dd></div>
+              <div class="kpi"><dt>Hours freed per year</dt><dd id="r-kpi-hours">—</dd></div>
+            </dl>
+
+            <table class="result-tbl" style="margin-top:16px">
+              <thead><tr><th scope="col">Line by line</th><th scope="col" style="text-align:right">Per year</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td><div class="v-name">Repetitive work as it stands</div><small id="r-h-manual-hours">—</small></td>
+                  <td class="v-cost" id="r-h-manual-cost">—</td>
+                </tr>
+                <tr>
+                  <td><div class="v-name">Work the workflow absorbs</div><small id="r-h-auto-hours">—</small></td>
+                  <td class="v-cost" id="r-h-auto-cost">—</td>
+                </tr>
+                <tr>
+                  <td><div class="v-name">Make subscription</div><small id="r-h-plan">—</small></td>
+                  <td class="v-cost" id="r-h-plan-cost">—</td>
+                </tr>
+                <tr class="is-best">
+                  <td><div class="v-name">Net saving</div><small>Absorbed labour minus the subscription</small></td>
+                  <td class="v-cost" id="r-h-net">—</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <dl class="kpis" style="margin-top:14px">
+              <div class="kpi"><dt>The subscription pays for itself in</dt><dd id="r-payback">—</dd></div>
+              <div class="kpi"><dt>Return on the subscription</dt><dd id="r-roi">—</dd></div>
+              <div class="kpi"><dt>Share of the manual bill saved</dt><dd id="r-savings-pct">—</dd></div>
+            </dl>
+            <p class="field-note">Your volume works out to roughly <b id="r-tasks">—</b> a month, or <b id="r-credits">—</b> of Make credits.</p>
+            <p class="field-note" id="r-coverage-note">The subscription is billed regionally by Make; the figures here are the USD list prices before tax.</p>
+          </div>
+          <div class="result-foot">
+            <span>Estimates, not quotes · task times are assumptions you can change</span>
+            <span>Prices: make.com/pricing, Dec 2 2026</span>
+          </div>
+        </div>
+
+        <div class="cta-card">
+          <div>
+            <h3>Run this workflow on Make instead</h3>
+            <p id="r-cta-sub">Build the first scenario from a template, connect the apps, and let the credits do the copying.</p>
+            <p class="cta-badge">✓ Start free — 1,000 credits a month · no credit card required</p>
+            <p class="disclosure">Affiliate link: AI Calc Lab may earn a commission if you subscribe through it, at no extra cost to you, and the price you pay is the same. Make calls its billing unit a credit; before August 2026 the same unit was called an operation.</p>
+          </div>
+          <div class="cta-actions">
+            <a class="btn btn-primary" href="https://www.make.com/en/register?pc=rkh0943" rel="sponsored noopener" target="_blank">Automate this workflow with Make in 10 minutes →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="sensitivity">
+    <div class="section-head">
+      <h2>The answer has to survive a bad month</h2>
+      <p>Every ROI estimate is a promise about the future. Move the coverage assumption 15 points either way and see whether the tool still pays for itself — if it does not, the process is not worth automating yet.</p>
+    </div>
+    <dl class="kpis" id="r-scenarios"></dl>
+    <p class="field-note">Coverage is the share of the manual work the workflow takes over on day one. It is deliberately not 100%: someone still handles the refund, the mismatch, the angry customer and the final approval, and those cases are why the headcount does not disappear.</p>
+  </section>
+
+  <section class="section" id="assumptions">
+    <div class="section-head">
+      <h2>What one task costs in minutes and credits</h2>
+      <p>Four process types, each with the time one item takes by hand and the Make modules one run needs. The minutes are planning figures drawn from typical office workflows, not vendor claims; if your tickets are shorter, lower the hours instead of arguing with the table.</p>
+    </div>
+    <div class="table-wrap">
+      <table class="data">
+        <caption>Assumptions used by the calculator · editable only through the inputs above</caption>
+        <thead>
+          <tr><th scope="col">Process</th><th scope="col">One task</th><th class="n" scope="col">Minutes by hand</th><th class="n" scope="col">Modules per run</th><th class="n" scope="col">Day-one coverage</th><th scope="col">What stays human</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="rowlabel">Customer support</td>
+            <td>Inbound email or chat read, answered from a template, logged</td>
+            <td class="n">6</td><td class="n">4</td><td class="n">60%</td>
+            <td><small>Refunds, complaints, anything needing judgement</small></td>
+          </tr>
+          <tr>
+            <td class="rowlabel">Lead capture</td>
+            <td>Form fill or DM turned into a CRM record with owner and follow-up</td>
+            <td class="n">9</td><td class="n">5</td><td class="n">70%</td>
+            <td><small>Qualifying calls and negotiation</small></td>
+          </tr>
+          <tr>
+            <td class="rowlabel">Data &amp; system sync</td>
+            <td>Record copied, matched or reconciled between two systems</td>
+            <td class="n">4</td><td class="n">3</td><td class="n">85%</td>
+            <td><small>Records that fail to match and need a decision</small></td>
+          </tr>
+          <tr>
+            <td class="rowlabel">Marketing &amp; social</td>
+            <td>Post or asset prepared, scheduled across channels, logged</td>
+            <td class="n">12</td><td class="n">4</td><td class="n">60%</td>
+            <td><small>Strategy, offers, final approval</small></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="field-note">Modules per run includes the trigger, because Make counts it as a credit. Loops, routers and AI modules consumed through Make's own AI provider cost more than one credit per step; a branching workflow can double the credit figure.</p>
+  </section>
+
+  <section class="section" id="plans">
+    <div class="section-head">
+      <h2>What each Make plan would cost at your volume</h2>
+      <p>The calculator recommends the cheapest plan that fits, but the choice is not only about credits: Teams buys shared scenarios and roles, Pro buys priority execution and AI steps. Here is what each one would charge for the volume you entered.</p>
+    </div>
+    <div class="table-wrap" style="margin-bottom:22px">
+      <table class="data">
+        <caption>Your volume, priced on every plan · recalculates with the calculator above</caption>
+        <thead><tr><th scope="col">Plan</th><th class="n" scope="col">Monthly</th><th class="n" scope="col">Yearly</th></tr></thead>
+        <tbody id="r-options"></tbody>
+      </table>
+    </div>
+    <div class="section-head">
+      <h2>The Make ladder, as published today</h2>
+      <p>Every plan starts at 10,000 credits a month and scales in the steps below. Yearly billing is about 15% cheaper and buys twelve months of credits up front. The calculator picks the smallest step that covers your volume on the plan it recommends.</p>
+    </div>
+    <div class="table-wrap">
+      <table class="data">
+        <caption>USD, before tax · checked December 2, 2026 · source: Make's own product price feed</caption>
+        <thead>
+          <tr><th scope="col">Credits / month</th><th class="n" scope="col">Core monthly</th><th class="n" scope="col">Core yearly</th><th class="n" scope="col">Pro monthly</th><th class="n" scope="col">Pro yearly</th><th class="n" scope="col">Teams monthly</th><th class="n" scope="col">Teams yearly</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="rowlabel">10,000</td><td class="n">$10.59</td><td class="n">$108</td><td class="n">$18.82</td><td class="n">$192</td><td class="n">$34.12</td><td class="n">$348</td></tr>
+          <tr><td class="rowlabel">20,000</td><td class="n">$18.82</td><td class="n">$192</td><td class="n">$34.12</td><td class="n">$348</td><td class="n">$62.35</td><td class="n">$636</td></tr>
+          <tr><td class="rowlabel">40,000</td><td class="n">$34.12</td><td class="n">$348</td><td class="n">$62.35</td><td class="n">$636</td><td class="n">$116.47</td><td class="n">$1,188</td></tr>
+          <tr><td class="rowlabel">80,000</td><td class="n">$64.71</td><td class="n">$660</td><td class="n">$107.06</td><td class="n">$1,092</td><td class="n">$203.41</td><td class="n">$2,074.80</td></tr>
+          <tr><td class="rowlabel">150,000</td><td class="n">$116.47</td><td class="n">$1,188</td><td class="n">$180.53</td><td class="n">$1,841.40</td><td class="n">$343.01</td><td class="n">$3,498.72</td></tr>
+          <tr><td class="rowlabel">300,000</td><td class="n">$214.31</td><td class="n">$2,185.92</td><td class="n">$315.93</td><td class="n">$3,222.45</td><td class="n">$600.26</td><td class="n">$6,122.64</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="two-col" style="margin-top:16px">
+      <div class="callout info">
+        <span class="ci" aria-hidden="true">🧾</span>
+        <div>
+          <h3>Which plan the calculator picks, and why</h3>
+          <p>Free while the volume fits in 1,000 credits. Teams once four or more people share the workflow, because shared scenarios and roles are what the extra money buys. Pro when a run needs five or more modules or an AI step. Core for everything else: it runs scenarios on a one-minute schedule, which is what most small-business workflows need.</p>
+        </div>
+      </div>
+      <div class="callout watch">
+        <span class="ci" aria-hidden="true">⚖️</span>
+        <div>
+          <h3>What is not in the net saving</h3>
+          <p>Setup time, the other subscriptions the workflow touches, and maintenance after an app changes its API. It also leaves out the cost of the person who now reviews the automation output — someone has to read what the workflow did. Those costs are real, and at the volumes on this page they are still small next to the labour bill.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="prose">
+      <h2>Why the gap is this large</h2>
+      <p>The arithmetic is almost unfair. An hour of office work at $35 costs $1,820 a year per weekly hour; the same hour run as a workflow costs a fraction of a credit, and a credit costs between $0.0007 and $0.0011 depending on the tier. That is why a process worth six hours a week per person clears its subscription in days, and why the interesting question is never "is automation cheaper?" but "how much of this process can a workflow actually take?"</p>
+
+      <h3>The build is the bottleneck, not the price</h3>
+      <p>The 10-minute promise is true for a template that already exists: Make's library covers lead forms, invoice parsing, social posting and hundreds of other shapes, and connecting two apps is drag-and-drop. A custom pipeline that touches a CRM, cleans records, handles failures and notifies a human is an afternoon of work. That build is one-off, and at 624 hours of manual work a year it is paid back in the first month — but it is the reason a pilot should start with one process instead of five.</p>
+
+      <h3>Coverage is the number to argue about</h3>
+      <p>A support inbox is never 100% automatable. The template replies, the tags, the routing and the logging go; the refund, the escalation and the customer who writes in capitals stay. Sixty percent is a fair day-one figure for a small team, and the three boxes above show what happens at forty-five and seventy-five. If the process still pays for itself at forty-five, the decision is easy. If it only pays at eighty, wait until the workflow has proven itself on a smaller slice.</p>
+
+      <h3>Where this calculator stops</h3>
+      <p>It prices one process. A real operation has five, and they share a subscription: the second workflow on the same Make plan costs credits, not another $108. Treat the first result as the unit price of automation, then add workflows to the same plan until the credit tier runs out — that is when the ladder above matters, and when the effective cost per freed hour falls again.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><h2>Automation ROI questions</h2></div>
+    <div class="faq">
+      <details open>
+        <summary>How is the manual labour cost calculated?</summary>
+        <p>People × hours per week each × 52 weeks × hourly cost. Two people losing six hours a week each at $35 is 624 hours a year, or $21,840. Use loaded cost — salary plus employer taxes and benefits, usually 1.2 to 1.4× the wage — because that is what an hour of your team actually costs.</p>
+      </details>
+      <details>
+        <summary>How does the calculator choose a Make plan?</summary>
+        <p>It turns your hours into tasks per month, using the minutes one task takes for the process you picked, then multiplies by the modules one run needs. Most module runs cost one credit, the trigger included. 520 support tickets × 4 modules is about 2,080 credits a month — inside Core's 10,000-credit tier at $10.59 monthly or $9 billed yearly.</p>
+      </details>
+      <details>
+        <summary>Can a workflow really be built in ten minutes?</summary>
+        <p>A single-app template, yes: pick it, connect the account and switch it on. A custom five-step pipeline with deduplication, error handling and a CRM is an afternoon. The calculator leaves build time out because it is one-off, and because at these volumes it is recovered in the first month of saved hours.</p>
+      </details>
+      <details>
+        <summary>Why Make and not Zapier or n8n?</summary>
+        <p>Because the credit model is what makes the maths legible: a fixed monthly allowance priced per credit, and a published ladder you can check line by line. Self-hosted n8n can be cheaper at high volume but needs someone to run a server; per-task tools often cost more once a workflow passes a few thousand runs. This page is priced against Make's published figures only — it does not model the alternatives, and it should not be read as claiming Make is cheapest for every volume.</p>
+      </details>
+      <details>
+        <summary>Does the saving include tax, and what happens past the top tier?</summary>
+        <p>No. Every figure is USD before sales tax or VAT. Past 300,000 credits a month the calculator scales the 300,000-credit rate, which is an estimate: Make sells larger tiers and quotes enterprise pricing, so confirm with Make before budgeting above that line.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><h2>Sources for this page</h2></div>
+    <ul class="sources">
+      <li>Make — <a href="https://www.make.com/pricing" rel="noopener" target="_blank">make.com/pricing</a>: Free 1,000 credits a month; Core, Pro and Teams at 10,000 credits shown at $10.59 / $18.82 / $34.12 monthly and $9 / $16 / $29 billed yearly. Checked December 2, 2026.</li>
+      <li>Make — <a href="https://www.make.com/api/cashier/public/products?type=PLAN" rel="noopener" target="_blank">public product price feed</a>: the full credit ladder for Core, Pro and Teams from 10,000 to 300,000 credits, monthly and yearly, used for the plan table. Read December 2, 2026.</li>
+      <li>Make — <a href="https://help.make.com/operations" rel="noopener" target="_blank">help.make.com/operations</a>: credits as the billing unit since August 27, 2026, one credit per module run with routers and error handlers free, and how extra credits are sold.</li>
+      <li>Make — <a href="https://www.make.com/en/affiliate" rel="noopener" target="_blank">affiliate programme</a>: 35% of a referral's subscription payments for 12 months, 30-day cookie. Disclosed above because the button on this page is an affiliate link.</li>
+      <li>Task times and coverage shares are AI Calc Lab planning assumptions, not vendor figures. They are shown in full in the table above so you can replace them with your own stopwatch numbers.</li>
+    </ul>
+  </section>
+
+  <nav class="related" aria-label="Related calculators">
+    <h2>Next calculator</h2>
+    <div class="related-links">
+      <a href="ai-voice-cost-calculator.html">Voiceover &amp; dubbing: ElevenLabs vs Murf vs OpenAI</a>
+      <a href="ai-shorts-clipper-calculator.html">Shorts clipping: OpusClip vs Vizard vs Klap</a>
+      <a href="ai-video-gen-calculator.html">Video generation: Runway vs Kling vs Google</a>
+      <a href="llm-api-token-calculator.html">LLM API tokens: GPT vs Claude vs Gemini</a>
+    </div>
+  </nav>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="more-tools">
+      <h4>More free tools &amp; creator kits</h4>
+      <div class="mt-links">
+        <a href="https://jwrkh0943-ctrl.github.io/microcalc/youtube-rpm-calculator.html" target="_blank" rel="noopener">YouTube RPM calculator</a>
+        <a href="https://jwrkh0943-ctrl.github.io/voiceready/" target="_blank" rel="noopener">VoiceReady script doctor</a>
+        <a href="https://jwrkh0943-ctrl.github.io/shortsafe/" target="_blank" rel="noopener">ShortSafe safe-zone checker</a>
+        <a class="mt-kit" href="https://7118239603124.gumroad.com/l/faceless-ai-os" target="_blank" rel="noopener">Faceless AI Production OS — $18 with LAUNCH20</a>
+        <a class="mt-book" href="https://www.amazon.com/dp/B0GZLZG91H" target="_blank" rel="noopener">Kindle · The Solopreneur AI Workflow Recipe Book</a>
+        <a href="https://www.youtube.com/@1min_finds_lab" target="_blank" rel="noopener">YouTube · 1Min Finds Lab</a>
+        <a href="https://7118239603124.gumroad.com/l/printable-logic-puzzles" target="_blank" rel="noopener">Printable Logic Puzzles (PDF) — $4.99</a>
+        <a href="https://jwrkh0943-ctrl.github.io/" target="_blank" rel="noopener">All free tools</a>
+      </div>
+    </div>
+
+    <div>
+      <strong style="color:var(--text)">AI Calc Lab</strong>
+      <p style="margin-top:6px">Independent cost calculators for AI tools. Prices are read from each vendor's own pricing page, dated, and linked. Last check: December 2, 2026.</p>
+    </div>
+    <div>
+      <h4>Calculators</h4>
+      <div class="footer-links">
+        <a href="ai-voice-cost-calculator.html">Voice &amp; dubbing</a>
+        <a href="ai-shorts-clipper-calculator.html">Shorts clipping</a>
+        <a href="ai-video-gen-calculator.html">Video generation</a>
+        <a href="llm-api-token-calculator.html">LLM API tokens</a>
+        <a href="b2b-automation-roi.html">Workflow automation ROI</a>
+      </div>
+    </div>
+    <div>
+      <h4>About</h4>
+      <div class="footer-links">
+        <a href="privacy.html">Privacy</a>
+        <a href="index.html#method">Method &amp; sources</a>
+        <a href="index.html#disclosure">Affiliate disclosure</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-legal">© <span data-year>2026</span> AI Calc Lab. Not affiliated with Make. Product names and prices belong to their owners and change without notice.</div>
+</footer>
+
+<script src="assets/js/data.js?v=5"></script>
+<script src="assets/js/engines.js?v=5"></script>
+<script src="assets/js/app.js?v=5"></script>
+</body>
+</html>
