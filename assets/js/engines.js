@@ -374,6 +374,146 @@
   }
 
   /* ------------------------------------------------------------
+     WORKFLOW AUTOMATION ROI (Make credits vs manual labour)
+     ------------------------------------------------------------ */
+  function makePlanById(id) {
+    for (var i = 0; i < D.MAKE.plans.length; i++) {
+      if (D.MAKE.plans[i].id === id) return D.MAKE.plans[i];
+    }
+    return D.MAKE.plans[0];
+  }
+
+  /* Price one Make plan at a monthly credit need.
+     Picks the smallest published credit tier that covers the need;
+     beyond the top published tier it scales that tier's rate and
+     flags the row so the page can call it an estimate. */
+  function makePlanCost(plan, credits, annualBilling) {
+    var need = Math.max(0, Number(credits) || 0);
+    var tiers = plan.tiers;
+    for (var i = 0; i < tiers.length; i++) {
+      var t = tiers[i];
+      if (need <= t.credits) {
+        return {
+          planId: plan.id, planName: plan.name,
+          credits: t.credits, need: need,
+          monthly: annualBilling ? round2(t.yearly / 12) : t.monthly,
+          billed: annualBilling ? t.yearly : round2(t.monthly * 12),
+          billing: annualBilling ? "yearly" : "monthly",
+          overflow: false
+        };
+      }
+    }
+    var top = tiers[tiers.length - 1];
+    var scale = need / top.credits;
+    return {
+      planId: plan.id, planName: plan.name,
+      credits: Math.ceil(need), need: need,
+      monthly: round2((annualBilling ? top.yearly / 12 : top.monthly) * scale),
+      billed: round2((annualBilling ? top.yearly : top.monthly * 12) * scale),
+      billing: annualBilling ? "yearly" : "monthly",
+      overflow: true, topTier: top.credits
+    };
+  }
+
+  function roiEstimate(o) {
+    var opts = o || {};
+    var proc = D.ROI_PROCESSES[0];
+    for (var i = 0; i < D.ROI_PROCESSES.length; i++) {
+      if (D.ROI_PROCESSES[i].id === opts.process) proc = D.ROI_PROCESSES[i];
+    }
+
+    var people = clamp(opts.people, 0, 500);
+    var hoursPerWeek = clamp(opts.hoursPerWeek, 0, 80);
+    var hourlyRate = clamp(opts.hourlyRate, 0, 2000);
+    var coveragePct = clamp(opts.coverage == null ? proc.coverage : opts.coverage, 0, 100);
+    var coverage = coveragePct / 100;
+    var annualBilling = !!opts.annualBilling;
+
+    var weeklyHours = people * hoursPerWeek;
+    var annualHours = weeklyHours * 52;
+    var manualAnnual = annualHours * hourlyRate;
+
+    var rawTasks = proc.minutesPerTask > 0
+      ? (weeklyHours * 52 / 12 * 60) / proc.minutesPerTask
+      : 0;
+    var tasksPerMonth = Math.round(rawTasks);
+    var creditsPerMonth = tasksPerMonth * proc.modulesPerTask;
+
+    /* Recommendation: Free if it fits, Teams when several people share
+       the workflow, Pro when the workflow itself is complex, else Core. */
+    var recommendedId;
+    if (creditsPerMonth <= D.MAKE.freeCredits) recommendedId = "free";
+    else if (people >= 4) recommendedId = "teams";
+    else if (proc.modulesPerTask >= 5 || proc.id === "marketing") recommendedId = "pro";
+    else recommendedId = "core";
+
+    var options = D.MAKE.plans.map(function (p) {
+      var c = makePlanCost(p, creditsPerMonth, annualBilling);
+      c.note = p.note;
+      c.recommended = p.id === recommendedId;
+      return c;
+    });
+
+    var chosen = recommendedId === "free"
+      ? { planId: "free", planName: "Free", credits: D.MAKE.freeCredits, need: creditsPerMonth, monthly: 0, billed: 0, billing: annualBilling ? "yearly" : "monthly", overflow: false, note: "1,000 credits a month, no card" }
+      : options.filter(function (x) { return x.planId === recommendedId; })[0];
+
+    var makeAnnual = chosen.billed;
+    var automatedHours = annualHours * coverage;
+    var automatedValue = manualAnnual * coverage;
+    var netAnnual = automatedValue - makeAnnual;
+    var savingsPct = manualAnnual > 0 ? (netAnnual / manualAnnual) * 100 : 0;
+    var roiMultiple = makeAnnual > 0 ? netAnnual / makeAnnual : null;
+    var paybackDays = automatedValue > 0 ? (makeAnnual / (automatedValue / 365)) : null;
+    var costPerFreedHour = automatedHours > 0 ? makeAnnual / automatedHours : null;
+
+    /* What the same plan does at lower and higher automation coverage */
+    var scenarios = [-15, 0, 15].map(function (delta) {
+      var c = clamp(coveragePct + delta, 0, 100);
+      var value = manualAnnual * (c / 100);
+      return {
+        coverage: c, delta: delta,
+        net: round2(value - makeAnnual),
+        value: round2(value),
+        hours: round2(annualHours * (c / 100))
+      };
+    });
+
+    return {
+      process: proc,
+      people: people,
+      hoursPerWeek: hoursPerWeek,
+      hourlyRate: hourlyRate,
+      coverage: coveragePct,
+      annualBilling: annualBilling,
+      weeklyHours: weeklyHours,
+      annualHours: round2(annualHours),
+      manualAnnual: round2(manualAnnual),
+      manualMonthly: round2(manualAnnual / 12),
+      tasksPerMonth: Math.round(tasksPerMonth),      minutesPerTask: proc.minutesPerTask,
+      modulesPerTask: proc.modulesPerTask,
+      creditsPerMonth: creditsPerMonth,
+      recommendedId: recommendedId,
+      chosen: chosen,
+      planName: chosen.planName,
+      planMonthly: chosen.monthly,
+      planAnnual: round2(makeAnnual),
+      planCredits: chosen.credits,
+      makeAnnual: round2(makeAnnual),
+      automatedHours: round2(automatedHours),
+      automatedValue: round2(automatedValue),
+      netAnnual: round2(netAnnual),
+      netMonthly: round2(netAnnual / 12),
+      savingsPct: round2(savingsPct),
+      roiMultiple: roiMultiple == null ? null : round2(roiMultiple),
+      paybackDays: paybackDays == null ? null : Math.max(0, Math.round(paybackDays)),
+      costPerFreedHour: costPerFreedHour == null ? null : round2(costPerFreedHour),
+      options: options,
+      scenarios: scenarios
+    };
+  }
+
+  /* ------------------------------------------------------------
      formatting helpers (shared with UI)
      ------------------------------------------------------------ */
   function fmtInt(n) {
@@ -402,6 +542,8 @@
     clipperEstimate: clipperEstimate,
     videoEstimate: videoEstimate,
     llmEstimate: llmEstimate,
+    makePlanCost: makePlanCost,
+    roiEstimate: roiEstimate,
     fmtInt: fmtInt,
     fmtUSD: fmtUSD,
     fmtCompact: fmtCompact

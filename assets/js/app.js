@@ -433,6 +433,162 @@
     render();
   }
 
+  /* ============================================================
+     AUTOMATION ROI
+     ============================================================ */
+  function initRoi() {
+    if (!document.body.matches('[data-page="roi"]')) return;
+    var peopleEl = $("#r-people"), hoursEl = $("#r-hours"), rateEl = $("#r-rate");
+    var processEl = $("#r-process"), coverageEl = $("#r-coverage"), coverageRange = $("#r-coverage-range");
+    var processNote = $("#r-process-note");
+    var billing = "yearly";
+    function moneyY(n) {
+      var a = Math.abs(n);
+      return E.fmtUSD(n, a >= 100 ? 0 : 2);
+    }
+    function moneyNegY(n) { return n < 0 ? "−" + moneyY(Math.abs(n)) : moneyY(n); }
+
+    function currentProcess() {
+      var id = processEl ? processEl.value : "support";
+      for (var i = 0; i < D.ROI_PROCESSES.length; i++) {
+        if (D.ROI_PROCESSES[i].id === id) return D.ROI_PROCESSES[i];
+      }
+      return D.ROI_PROCESSES[0];
+    }
+
+    function setProcessNote() {
+      var p = currentProcess();
+      if (processNote) {
+        processNote.innerHTML = "<b>" + esc(p.task) + "</b> About " + p.minutesPerTask +
+          " minutes by hand and " + p.modulesPerTask + " Make modules per run. " + esc(p.keeps);
+      }
+    }
+
+    function read() {
+      return {
+        process: processEl ? processEl.value : "support",
+        people: num(peopleEl, 2),
+        hoursPerWeek: num(hoursEl, 6),
+        hourlyRate: num(rateEl, 35),
+        coverage: num(coverageEl, 60),
+        annualBilling: billing === "yearly"
+      };
+    }
+
+    function render() {
+      var r = E.roiEstimate(read());         
+      setText("#r-coverage-val", r.coverage + "%");
+      setText("#r-head-value", moneyNegY(r.netAnnual) + "/yr");
+      setText("#r-head-sub", "Net of " + moneyY(r.makeAnnual) + " a year in Make credits, after " +
+        r.coverage + "% of " + E.fmtInt(r.annualHours) + " manual hours is absorbed");
+      var badge = $("#r-best-name");
+      if (badge) {
+        badge.textContent = r.recommendedId === "free"
+          ? "Make Free covers it"
+          : "Make " + r.planName + " · " + E.fmtCompact(r.planCredits) + " credits";
+      }
+
+      setText("#r-kpi-manual", moneyY(r.manualAnnual));
+      setText("#r-kpi-automated", moneyY(r.automatedValue));
+      setText("#r-kpi-make", moneyY(r.makeAnnual));
+      setText("#r-kpi-hours", E.fmtInt(r.automatedHours) + " h");
+
+      setText("#r-h-manual-hours", E.fmtInt(r.annualHours) + " h");
+      setText("#r-h-manual-cost", moneyY(r.manualAnnual));
+      setText("#r-h-auto-hours", E.fmtInt(r.automatedHours) + " h");
+      setText("#r-h-auto-cost", moneyY(r.automatedValue));
+      setText("#r-h-plan", r.recommendedId === "free"
+        ? "Make Free · 1,000 credits/month"
+        : "Make " + r.planName + " · " + E.fmtCompact(r.planCredits) + " credits/month · billed " + r.chosen.billing);
+      setText("#r-h-plan-cost", r.makeAnnual === 0 ? "$0" : "−" + moneyY(r.makeAnnual));
+      setText("#r-h-net", moneyNegY(r.netAnnual));
+
+      setText("#r-payback", r.paybackDays == null ? "—" : (r.paybackDays <= 1 ? "Same day" : r.paybackDays + " days"));
+      setText("#r-roi", r.roiMultiple == null ? "—" : r.roiMultiple.toFixed(1) + "×");
+      setText("#r-savings-pct", r.savingsPct.toFixed(1) + "%");
+      setText("#r-credits", E.fmtInt(r.creditsPerMonth) + " credits");
+      setText("#r-tasks", E.fmtInt(r.tasksPerMonth) + " tasks");
+
+      var opt = $("#r-options");
+      if (opt) {
+        var rows = [{
+          planId: "free", planName: "Free", monthly: 0, billed: 0, credits: D.MAKE.freeCredits,
+          note: "1,000 credits a month, 2 active scenarios", recommended: r.recommendedId === "free"
+        }].concat(r.options);
+        opt.innerHTML = rows.map(function (x) {
+          return '<tr class="' + (x.recommended ? "is-best" : "") + '">' +
+            '<td class="rowlabel">Make ' + esc(x.planName) +
+              (x.recommended ? ' <span class="tag best">recommended</span>' : "") +
+              '<div><small>' + esc(x.note) + (x.planId === "free" ? "" : " · " + E.fmtCompact(x.credits) + " credits") + "</small></div></td>" +
+            '<td class="n">' + money(x.monthly) + '</td>' +
+            '<td class="n">' + moneyY(x.billed) + "</td></tr>";
+        }).join("");
+      }
+
+      var sc = $("#r-scenarios");
+      if (sc) {
+        sc.innerHTML = r.scenarios.map(function (s) {
+          var label = s.delta === 0 ? "At your estimate · " + s.coverage + "%"
+            : (s.delta < 0 ? "If it underdelivers · " : "If it overdelivers · ") + s.coverage + "%";
+          return '<div class="kpi"><dt>' + label + '</dt><dd>' + moneyNegY(s.net) +
+            '<small> a year · ' + E.fmtInt(s.hours) + ' h</small></dd></div>';
+        }).join("");
+      }
+
+      var ctaSub = $("#r-cta-sub");
+      if (ctaSub) {
+        ctaSub.textContent = r.recommendedId === "free"
+          ? "Your volume fits Make's free plan: 1,000 credits a month, no card. Build the first workflow and watch the saved hours before you pay for anything."
+          : "At " + E.fmtInt(r.creditsPerMonth) + " credits a month, Make " + r.planName +
+            " covers this workflow for " + money(r.planMonthly) + " a month" +
+            (billing === "yearly" ? " (billed yearly)" : " (billed monthly)") +
+            " — about " + (r.costPerFreedHour == null ? "—" : money(r.costPerFreedHour)) + " per freed hour.";
+      }
+
+      var summary = $("#r-summary");
+      if (summary) {
+        summary.textContent = [
+          "Workflow automation ROI — " + r.process.label,
+          r.people + " people × " + r.hoursPerWeek + " h/week at $" + r.hourlyRate + "/h = $" + Math.round(r.manualAnnual) + " a year of manual work",
+          "Automation covers " + r.coverage + "% = " + Math.round(r.automatedHours) + " h and $" + Math.round(r.automatedValue) + " a year",
+          "Make " + r.planName + ": $" + Math.round(r.makeAnnual) + " a year",
+          "Net saving: $" + Math.round(r.netAnnual) + " a year (" + r.savingsPct.toFixed(1) + "% of the manual cost)",
+          "Prices: make.com/pricing, checked December 2, 2026 · aicalc"
+        ].join("\n");
+      }
+    }
+
+    [peopleEl, hoursEl, rateEl, coverageEl].forEach(function (el) {
+      if (!el) return;
+      el.addEventListener("input", function () {
+        if (el === coverageEl && coverageRange) coverageRange.value = coverageEl.value;
+        render();
+      });
+    });
+    if (coverageRange) {
+      coverageRange.addEventListener("input", function () {
+        if (coverageEl) coverageEl.value = coverageRange.value;
+        render();
+      });
+    }
+    if (processEl) {
+      processEl.addEventListener("change", function () {
+        var p = currentProcess();
+        if (coverageEl) coverageEl.value = p.coverage;
+        if (coverageRange) coverageRange.value = p.coverage;
+        setProcessNote();
+        render();
+      });
+    }
+    wireSeg("#r-billing", function (v) { billing = v; render(); });
+    wireChips("#r-people-presets", function (v) { if (peopleEl) peopleEl.value = v; render(); });
+    wireChips("#r-hours-presets", function (v) { if (hoursEl) hoursEl.value = v; render(); });
+    wireChips("#r-rate-presets", function (v) { if (rateEl) rateEl.value = v; render(); });
+    copyButton("#r-copy", function () { var s = $("#r-summary"); return s ? s.textContent : ""; });
+    setProcessNote();
+    render();
+  }
+
   /* ---------- footer year ---------- */
   $$("[data-year]").forEach(function (el) { el.textContent = String(new Date().getFullYear()); });
 
@@ -444,6 +600,7 @@
     initClipper();
     initVideo();
     initLLM();
+    initRoi();
   }
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", start);

@@ -1,8 +1,9 @@
 /* ============================================================
    AI Calc Lab — pricing data
    Every figure below was read from the vendor's own pricing page
-   on 2026-11-30 (Asia/Seoul). Prices change; the calculators
-   stay honest only while these constants are re-checked.
+   on 2026-11-30 (Asia/Seoul), except the Make ladder, which comes
+   from Make's own price feed read on 2026-12-02. Prices change; the
+   calculators stay honest only while these constants are re-checked.
    ============================================================ */
 (function (root) {
   "use strict";
@@ -178,6 +179,82 @@
     { vendor: "Google", name: "Gemini 3.1 Flash-Lite", input: 0.25, output: 1.50, cached: 0.025 }
   ];
 
+  /* ---------- Workflow automation ROI (Make) ----------
+     Make's price ladder comes from its own product feed
+     (make.com/api/cashier/public/products?type=PLAN) read on
+     2026-12-02, and matches the cards on make.com/pricing.
+     Yearly figures are the amount billed once for 12 months. */
+  var MAKE_PLAN_TIERS = {
+    core: [
+      { credits: 10000, monthly: 10.59, yearly: 108 },
+      { credits: 20000, monthly: 18.82, yearly: 192 },
+      { credits: 40000, monthly: 34.12, yearly: 348 },
+      { credits: 80000, monthly: 64.71, yearly: 660 },
+      { credits: 150000, monthly: 116.47, yearly: 1188 },
+      { credits: 300000, monthly: 214.31, yearly: 2185.92 }
+    ],
+    pro: [
+      { credits: 10000, monthly: 18.82, yearly: 192 },
+      { credits: 20000, monthly: 34.12, yearly: 348 },
+      { credits: 40000, monthly: 62.35, yearly: 636 },
+      { credits: 80000, monthly: 107.06, yearly: 1092 },
+      { credits: 150000, monthly: 180.53, yearly: 1841.40 },
+      { credits: 300000, monthly: 315.93, yearly: 3222.45 }
+    ],
+    teams: [
+      { credits: 10000, monthly: 34.12, yearly: 348 },
+      { credits: 20000, monthly: 62.35, yearly: 636 },
+      { credits: 40000, monthly: 116.47, yearly: 1188 },
+      { credits: 80000, monthly: 203.41, yearly: 2074.80 },
+      { credits: 150000, monthly: 343.01, yearly: 3498.72 },
+      { credits: 300000, monthly: 600.26, yearly: 6122.64 }
+    ]
+  };
+
+  var MAKE = {
+    label: "Make",
+    source: "https://www.make.com/pricing",
+    feed: "https://www.make.com/api/cashier/public/products?type=PLAN",
+    affiliate: "https://www.make.com/en/register?pc=rkh0943",
+    freeCredits: 1000,
+    plans: [
+      { id: "core", name: "Core", note: "Two- to four-step workflows, one owner", tiers: MAKE_PLAN_TIERS.core },
+      { id: "pro", name: "Pro", note: "Multi-step workflows with AI steps and branching", tiers: MAKE_PLAN_TIERS.pro },
+      { id: "teams", name: "Teams", note: "Shared scenarios, roles and templates across a team", tiers: MAKE_PLAN_TIERS.teams }
+    ]
+  };
+
+  /* minutesPerTask and modulesPerTask are planning assumptions, not
+     vendor figures: how long one item takes by hand, and how many
+     Make modules a run of it needs (trigger included). coverage is the
+     share of that work a workflow realistically absorbs on day one. */
+  var ROI_PROCESSES = [
+    {
+      id: "support", label: "Customer support & inbox triage",
+      minutesPerTask: 6, modulesPerTask: 4, coverage: 60,
+      task: "One inbound email or chat ticket read, answered from a template and logged",
+      keeps: "Refunds, angry customers and anything needing judgement still reach a person."
+    },
+    {
+      id: "leads", label: "Lead capture & CRM follow-up",
+      minutesPerTask: 9, modulesPerTask: 5, coverage: 70,
+      task: "One form fill or DM turned into a CRM record with an owner and a follow-up",
+      keeps: "Qualifying calls and negotiation stay with sales."
+    },
+    {
+      id: "data", label: "Data entry & system sync",
+      minutesPerTask: 4, modulesPerTask: 3, coverage: 85,
+      task: "One record copied, matched or reconciled between two systems",
+      keeps: "Records that fail to match need someone to decide which side is right."
+    },
+    {
+      id: "marketing", label: "Marketing & social publishing",
+      minutesPerTask: 12, modulesPerTask: 4, coverage: 60,
+      task: "One post or campaign asset prepared, scheduled across channels and logged",
+      keeps: "Strategy, offers and the final approval stay human."
+    }
+  ];
+
   /* ---------- price watch (hub) ---------- */
   var PRICE_WATCH = [
     {
@@ -214,6 +291,8 @@
     CLIPPERS: CLIPPERS,
     VIDEO: VIDEO,
     LLM_MODELS: LLM_MODELS,
+    MAKE: MAKE,
+    ROI_PROCESSES: ROI_PROCESSES,
     PRICE_WATCH: PRICE_WATCH
   };
 
