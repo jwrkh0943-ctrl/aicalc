@@ -4,12 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy &amp; data handling | AI Calc Lab</title>
-<meta name="description" content="AI Calc Lab calculators run entirely in your browser. No accounts, no analytics, no input sent anywhere. What is stored and what is not.">
+<meta name="description" content="AI Calc Lab calculators run entirely in your browser. No accounts, no input sent anywhere. What the page counter records, and what it does not.">
 <link rel="canonical" href="https://jwrkh0943-ctrl.github.io/aicalc/privacy.html">
 <meta name="robots" content="index,follow">
 <meta name="theme-color" content="#3355ff">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/css/style.css?v=5">
+  <script async src="https://jwrkh0943-ctrl.github.io/ga4.js"></script>
 </head>
 <body data-page="privacy">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -34,7 +35,7 @@
   <section class="hero">
     <span class="eyebrow">Privacy</span>
     <h1>What this site does with your data</h1>
-    <p class="hero-sub">Short version: nothing leaves your browser. There is no account, no form submission, no analytics script and no cookie for advertising.</p>
+    <p class="hero-sub">Short version: your calculator inputs never leave your browser. There is no account and no form submission; the only thing measured is which page was opened, in aggregate.</p>
   </section>
 
   <section class="section prose">
@@ -44,8 +45,8 @@
     <h2>Storage in your browser</h2>
     <p>One thing is stored: your light or dark theme choice, in <code>localStorage</code> under the key <code>aicalc-theme</code>. It exists so the page does not flash the wrong theme on your next visit. Delete it any time by clearing site data for this domain.</p>
 
-    <h2>No analytics, no advertising cookies</h2>
-    <p>There is no Google Analytics, no pixel, no heat-map script and no advertising network on this site. Pages load a stylesheet and three small JavaScript files from this domain, plus the system fonts already on your device. There are no third-party fonts or trackers to fetch.</p>
+    <h2>Analytics: page views only</h2>
+    <p>One third-party request is made: Google Analytics 4, loaded from <code>/ga4.js</code>, counts which page was opened, roughly where from and on what kind of device, with the IP address anonymised. It sets the usual <code>_ga</code> cookie. It receives nothing you type into a calculator &mdash; the numbers never leave the page. Block it with any content blocker or the <a href="https://tools.google.com/dlpage/gaoptout" rel="noopener nofollow">Google Analytics opt-out add-on</a>; the calculators keep working. There is no advertising network and no heat-map script on this site.</p>
 
     <h2>Links to vendors</h2>
     <p>The voice page links to ElevenLabs, the clipping page links to OpusClip and the workflow page links to Make through affiliate links, marked <code>rel="sponsored"</code> and labelled on the page. If you click one, the vendor's own site sets its own cookies under its own privacy policy, and may record that the visit came from this site. Nothing about your calculator inputs is passed along. Other vendor links are plain links with no affiliate code.</p>
