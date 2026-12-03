@@ -1,6 +1,6 @@
 # AI Calc Lab (`aicalc`)
 
-Seven browser-only calculators: six that turn AI subscription credits into money, and one that prices the manual work a workflow should be doing instead.
+Six browser-only calculators that turn AI subscription credits into money, one that prices the manual work a workflow should be doing instead, and a GEO toolkit for AI search.
 
 | Page | Question it answers |
 | --- | --- |
@@ -12,6 +12,7 @@ Seven browser-only calculators: six that turn AI subscription credits into money
 | `heygen-vs-did-cost-calculator.html` | HeyGen credits vs D-ID minutes for your monthly avatar video volume, with the 15-second rounding and the cheapest plan on each |
 | `elevenlabs-character-cost-calculator.html` | Characters per video into ElevenLabs credits, the plan that covers the month, and cost per finished minute including dubbing |
 | `b2b-automation-roi.html` | Manual hours vs a Make workflow: credits, annual cost, net saving, payback and ROI |
+| `llms-txt-generator.html` | llms.txt generator (llmstxt.org v2.1), an auditor scored 0–100, and a robots.txt check for 15 AI crawlers |
 
 ## How it is built
 
