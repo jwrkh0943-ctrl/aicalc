@@ -297,13 +297,13 @@ For licence questions use sales@acme.example.com. For security reports use secur
             <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between">
               <div>
                 <h2 style="font-size:17px">llms.txt preview</h2>
-                <p class="calc-sub" id="gen-stat">—</p>
+                <p class="calc-sub" id="gen-stat" aria-live="polite">—</p>
               </div>
               <div class="score">
                 <div class="ring" id="gen-ring" style="--p:0%"><span id="gen-score">0</span></div>
               </div>
             </div>
-            <pre class="code" id="gen-code" aria-live="polite" style="margin-top:14px">—</pre>
+            <pre class="code" id="gen-code" style="margin-top:14px">—</pre>
             <div class="code-bar">
               <span class="code-meta" id="gen-meta">—</span>
               <span style="display:flex;gap:8px;flex-wrap:wrap">
@@ -328,7 +328,7 @@ For licence questions use sales@acme.example.com. For security reports use secur
         <div class="card">
           <h2>Paste your llms.txt</h2>
           <p class="calc-sub">The whole file, exactly as served. Nothing is uploaded.</p>
-          <textarea class="inp ta ta-lg" id="a-text" spellcheck="false" placeholder="# My site&#10;&#10;&gt; One line about it.&#10;&#10;## Docs&#10;&#10;- [Getting started](https://example.com/start.md): Install in 5 minutes"></textarea>
+          <textarea class="inp ta ta-lg" id="a-text" aria-label="Your llms.txt file" spellcheck="false" placeholder="# My site&#10;&#10;&gt; One line about it.&#10;&#10;## Docs&#10;&#10;- [Getting started](https://example.com/start.md): Install in 5 minutes"></textarea>
           <div class="chips-sm">
             <button type="button" class="chip-sm" id="a-sample-good">Load a passing file</button>
             <button type="button" class="chip-sm" id="a-sample-bad">Load a broken file</button>
@@ -363,7 +363,7 @@ For licence questions use sales@acme.example.com. For security reports use secur
         <div class="card">
           <h2>Paste your robots.txt</h2>
           <p class="calc-sub">Text only — the parser applies the RFC 9309 matching rules, not a grep for the word “Disallow”.</p>
-          <textarea class="inp ta ta-lg" id="r-text" spellcheck="false" placeholder="User-agent: *&#10;Disallow: /admin/&#10;&#10;User-agent: GPTBot&#10;Disallow: /"></textarea>
+          <textarea class="inp ta ta-lg" id="r-text" aria-label="Your robots.txt file" spellcheck="false" placeholder="User-agent: *&#10;Disallow: /admin/&#10;&#10;User-agent: GPTBot&#10;Disallow: /"></textarea>
           <div class="chips-sm">
             <button type="button" class="chip-sm" id="r-load-ours">Load this site’s robots.txt</button>
             <button type="button" class="chip-sm" id="r-sample-shop">Blocked shop example</button>
