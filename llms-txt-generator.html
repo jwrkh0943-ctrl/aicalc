@@ -1,0 +1,1668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>llms.txt Generator &amp; AI Crawler robots.txt Checker (2026) | AI Calc Lab</title>
+<meta name="description" content="Free llms.txt generator for the llmstxt.org v2.1 spec, an auditor for the llms.txt you already have, and a robots.txt checker that shows in one second whether GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot or Google-Extended is blocked. Copy or download the file, get a paste-ready robots.txt snippet. Runs in your browser.">
+<link rel="canonical" href="https://jwrkh0943-ctrl.github.io/aicalc/llms-txt-generator.html">
+<link rel="describedby" href="https://jwrkh0943-ctrl.github.io/llms.txt" type="text/plain">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#3355ff">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AI Calc Lab">
+<meta property="og:title" content="llms.txt Generator &amp; AI Crawler robots.txt Checker">
+<meta property="og:description" content="Write a spec-compliant llms.txt, audit the one you have, and see whether ChatGPT, Claude, Perplexity and Gemini are allowed to read your site.">
+<meta property="og:url" content="https://jwrkh0943-ctrl.github.io/aicalc/llms-txt-generator.html">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css?v=5">
+<style>
+/* ---------- GEO toolkit page ---------- */
+.tabs{display:flex;gap:6px;padding:6px;background:var(--bg-soft);border:1px solid var(--line);border-radius:14px;margin:0 0 18px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:1 0 auto;border:0;background:transparent;color:var(--text-2);font-weight:700;font-size:14px;padding:10px 14px;border-radius:10px;cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected="true"]{background:var(--card);color:var(--brand);box-shadow:var(--shadow)}
+.tabs button:hover{color:var(--brand)}
+.geo-grid{display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:18px;align-items:start}
+.geo-grid>.card,.stack{min-width:0}
+.brand{flex:0 0 auto}
+.brand-name{white-space:nowrap}
+.inp{width:100%;border:1px solid var(--line-strong);background:var(--card-2);color:var(--text);border-radius:10px;padding:10px 12px;font-size:14.5px;font-family:inherit;line-height:1.5}
+.inp:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 18%,transparent)}
+.ta{font-family:var(--mono);font-size:13px;line-height:1.55;resize:vertical;min-height:74px}
+.ta-lg{min-height:190px}
+.sec-block{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--card-2);margin-top:10px}
+.sec-head{display:flex;gap:8px;align-items:center}
+.sec-head .inp{flex:1;min-width:0}
+.icon-btn{flex:0 0 auto;width:34px;height:38px;border-radius:9px;border:1px solid var(--line-strong);background:var(--card);color:var(--muted);cursor:pointer;font-size:14px;line-height:1}
+.icon-btn:hover{color:var(--coral);border-color:var(--coral)}
+.sec-block .inp+.inp{margin-top:8px}
+.code{position:relative;background:#0b1220;color:#e8eefb;border:1px solid #1d2a44;border-radius:14px;padding:16px;font-family:var(--mono);font-size:12.6px;line-height:1.62;overflow:auto;max-height:520px;white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
+.code .c-h{color:#8fb0ff}
+.code .c-q{color:#7ee0c0}
+.code .c-l{color:#ffd479}
+html[data-theme="dark"] .code{background:#05080f;border-color:#1a253c}
+.code-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-top:12px}
+.code-meta{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.checks{display:grid;gap:6px;margin:0;padding:0;list-style:none;font-size:13.5px}
+.checks li{display:flex;gap:9px;align-items:flex-start;padding:8px 11px;border-radius:9px;background:var(--card-2);border:1px solid var(--line);color:var(--text-2)}
+.checks .ic{font-weight:800;flex:0 0 auto;line-height:1.45}
+.checks li.pass .ic{color:var(--mint)}
+.checks li.warn .ic{color:var(--amber)}
+.checks li.fail .ic{color:var(--coral)}
+.checks li.info .ic{color:var(--brand)}
+.score{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.ring{width:78px;height:78px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:21px;position:relative;background:conic-gradient(var(--brand) 0 var(--p,0%),var(--bg-soft) var(--p,0%));flex:0 0 auto}
+.ring::after{content:"";position:absolute;inset:7px;border-radius:50%;background:var(--card)}
+.ring span{position:relative;z-index:1;font-variant-numeric:tabular-nums}
+.ring.low{background:conic-gradient(var(--coral) 0 var(--p,0%),var(--bg-soft) var(--p,0%))}
+.ring.mid{background:conic-gradient(var(--amber) 0 var(--p,0%),var(--bg-soft) var(--p,0%))}
+.verdict-line{font-size:14.5px;color:var(--text-2);max-width:520px}
+.verdict-line b{color:var(--text)}
+.bot-list{display:grid;gap:8px;margin-top:4px}
+.bot-row{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.8fr) minmax(0,1fr);gap:10px;align-items:center;padding:11px 13px;border:1px solid var(--line);border-radius:11px;background:var(--card-2);font-size:13.5px}
+.bot-row .bn{font-weight:700;color:var(--text);min-width:0;overflow-wrap:anywhere}
+.bot-row .bn small{display:block;font-weight:500;color:var(--muted);font-size:11.5px;margin-top:2px}
+.bot-row .bc{font-size:12px;color:var(--muted);min-width:0}
+.bot-row .bc-via{display:inline}
+.bot-row .bc-rule{display:block;font-family:var(--mono);font-size:11.5px;color:var(--text-2);margin-top:2px;overflow-wrap:anywhere}
+.st{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:750;padding:4px 10px;border-radius:999px;border:1px solid transparent;white-space:nowrap}
+.st.ok{background:var(--mint-soft);color:var(--mint);border-color:color-mix(in srgb,var(--mint) 30%,transparent)}
+.st.no{background:var(--coral-soft);color:var(--coral);border-color:color-mix(in srgb,var(--coral) 30%,transparent)}
+.st.na{background:var(--bg-soft);color:var(--muted);border-color:var(--line)}
+.summary-band{border-radius:var(--radius);padding:16px 18px;border:1px solid var(--line);display:flex;gap:12px;align-items:flex-start;margin-top:16px;font-size:14px}
+.summary-band.bad{border-color:color-mix(in srgb,var(--coral) 38%,var(--line));background:color-mix(in srgb,var(--coral-soft) 55%,var(--card))}
+.summary-band.good{border-color:color-mix(in srgb,var(--mint) 34%,var(--line));background:color-mix(in srgb,var(--mint-soft) 55%,var(--card))}
+.summary-band.warnb{border-color:color-mix(in srgb,var(--amber) 38%,var(--line));background:color-mix(in srgb,var(--amber-soft) 55%,var(--card))}
+.summary-band .si{font-size:18px;line-height:1.4}
+.summary-band h4{font-size:15px;margin-bottom:3px}
+.summary-band p{color:var(--text-2);font-size:13.5px}
+.rowline{display:flex;justify-content:space-between;gap:10px;padding:9px 2px;border-bottom:1px dashed var(--line);font-size:14px}
+.rowline:last-child{border-bottom:0}
+.rowline b{font-variant-numeric:tabular-nums}
+.chips-sm{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip-sm{border:1px solid var(--line-strong);background:var(--card);color:var(--text-2);font-size:12.5px;font-weight:650;padding:6px 11px;border-radius:999px;cursor:pointer}
+.chip-sm:hover{border-color:var(--brand);color:var(--brand)}
+.mini-tbl{width:100%;border-collapse:collapse;font-size:13.5px}
+.mini-tbl th{text-align:left;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:750;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+.mini-tbl td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+.mini-tbl tr:last-child td{border-bottom:0}
+.mini-tbl code{font-family:var(--mono);font-size:12.3px;background:var(--bg-soft);padding:1px 5px;border-radius:5px;white-space:nowrap}
+.annot{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--card)}
+.annot .code{border:0;border-radius:0;max-height:none}
+.annot .annot-notes{padding:16px 18px;border-top:1px solid var(--line);background:var(--card-2);font-size:13.5px;color:var(--text-2)}
+.annot .annot-notes ol{margin:6px 0 0}
+.mist{display:grid;gap:10px}
+.mist details{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-sm);padding:0 18px;box-shadow:var(--shadow)}
+.mist summary{cursor:pointer;padding:14px 0;font-weight:700;font-size:15px;list-style:none;display:flex;gap:10px;align-items:baseline}
+.mist summary::-webkit-details-marker{display:none}
+.mist summary .n{color:var(--coral);font-variant-numeric:tabular-nums;font-weight:800;font-size:13px}
+.mist summary::after{content:"+";margin-left:auto;color:var(--muted);font-weight:700;font-size:18px;line-height:1}
+.mist details[open] summary::after{content:"−"}
+.mist details p{padding:0 0 14px;color:var(--text-2);font-size:14.5px;margin:0}
+.mist details p+p{padding-top:0}
+.seg-toggle{display:flex;gap:4px;margin-top:7px;padding:4px;background:var(--bg-soft);border-radius:11px;border:1px solid var(--line);flex-wrap:wrap}
+.seg-toggle button{flex:1 1 auto;border:0;background:transparent;color:var(--text-2);font-weight:650;font-size:12.5px;padding:8px 8px;border-radius:8px;cursor:pointer;min-width:0;white-space:normal;line-height:1.35}
+.seg-toggle button[aria-pressed="true"]{background:var(--card);color:var(--brand);box-shadow:var(--shadow)}
+@media (max-width:980px){
+  .geo-grid{grid-template-columns:1fr}
+  .bot-row{grid-template-columns:minmax(0,1fr) auto;row-gap:6px}
+  .bot-row .bc{grid-column:1/-1}
+}
+@media (max-width:720px){
+  .site-header .nav{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .site-header .nav a{flex:0 0 auto}
+  .site-header .theme-toggle{margin-left:auto}
+  .code{font-size:11.6px;padding:13px}
+  .bot-row{grid-template-columns:1fr;gap:6px}
+  .ring{width:66px;height:66px;font-size:19px}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "llms.txt Generator & AI Crawler robots.txt Checker",
+  "url": "https://jwrkh0943-ctrl.github.io/aicalc/llms-txt-generator.html",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Any browser",
+  "browserRequirements": "JavaScript enabled",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "description": "Generates a spec-compliant llms.txt file for the llmstxt.org v2.1 proposal, audits an existing llms.txt against that spec, and checks a robots.txt file for blocks on 15 AI crawlers including GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot and Google-Extended.",
+  "featureList": [
+    "llms.txt generator with live spec validation",
+    "llms.txt auditor with a 0-100 score",
+    "robots.txt parser with longest-match rule evaluation for 15 AI crawlers",
+    "Copy-ready robots.txt snippet for three AI access strategies"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "What is an llms.txt file?", "acceptedAnswer": {"@type": "Answer", "text": "llms.txt is a markdown file published at a site root (or any subpath) that gives AI agents a short, curated map of the site: a title, a one-line summary, and sections of links to the pages an agent should read. It was proposed by Jeremy Howard in September 2024 and is at version 2.1 as of November 2026. It is not a ranking factor and not a replacement for robots.txt or sitemap.xml."}},
+    {"@type": "Question", "name": "Does adding llms.txt make ChatGPT or Perplexity cite my site?", "acceptedAnswer": {"@type": "Answer", "text": "No, not by itself. No AI vendor has published llms.txt as a ranking or citation signal. What it does is make your content cheaper and safer for an agent to read: instead of crawling pages wrapped in navigation and scripts, the agent gets a curated list of clean links in a few kilobytes. The thing that actually removes you from AI answers is a robots.txt rule blocking the search crawler, which the checker on this page finds in one second."}},
+    {"@type": "Question", "name": "Should I block GPTBot but allow OAI-SearchBot?", "acceptedAnswer": {"@type": "Answer", "text": "That is the usual choice for a publisher who wants citations but not training. OpenAI states that the two settings are independent, and that sites opted out of OAI-SearchBot will not be shown in ChatGPT search answers. Blocking GPTBot only opts out of training data. The same split exists at Anthropic (ClaudeBot for training, Claude-SearchBot for search) and at Meta (meta-externalagent for training, meta-webindexer for search)."}},
+    {"@type": "Question", "name": "Where does the llms.txt file go?", "acceptedAnswer": {"@type": "Answer", "text": "At the root of the site as /llms.txt, or at any path such as /docs/llms.txt to cover only the pages under that path. When more than one file applies, agents should use the most specific one. A GitHub Pages project site can only control its own folder, which is why a subpath file counts."}},
+    {"@type": "Question", "name": "Can llms.txt links be relative?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, since version 2.1 (November 2026). Add an optional standalone line such as 'Base URL: https://example.com/docs/' in the top section, and relative links resolve against it. Without that line, relative links resolve against the URL the file was fetched from, which breaks when the file is read from disk or a mirror."}},
+    {"@type": "Question", "name": "What is the difference between llms.txt and robots.txt?", "acceptedAnswer": {"@type": "Answer", "text": "robots.txt is an access-control file: it tells crawlers what they may fetch. llms.txt is a content map: it tells an agent what is worth reading and where the machine-friendly version lives. Both can live at the same root and they do not override each other. Blocking a crawler in robots.txt also stops it from reading your llms.txt."}},
+    {"@type": "Question", "name": "Do I need a markdown version of every page?", "acceptedAnswer": {"@type": "Answer", "text": "It is recommended, not required. The v2 proposal expects llms.txt links to point at LLM-friendly content, so a page.md next to page.html is the ideal target, advertised with a rel=\"alternate\" type=\"text/markdown\" link. Linking normal HTML pages still works; the agent just pays more tokens to read them."}}
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "All free tools", "item": "https://jwrkh0943-ctrl.github.io/"},
+    {"@type": "ListItem", "position": 2, "name": "AI Calc Lab", "item": "https://jwrkh0943-ctrl.github.io/aicalc/"},
+    {"@type": "ListItem", "position": 3, "name": "llms.txt Generator", "item": "https://jwrkh0943-ctrl.github.io/aicalc/llms-txt-generator.html"}
+  ]
+}
+</script>
+  <script async src="https://jwrkh0943-ctrl.github.io/ga4.js"></script>
+</head>
+<body data-page="geo">
+<a class="skip-link" href="#tool">Skip to the tool</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="AI Calc Lab home">
+      <span class="brand-mark" aria-hidden="true">Σ</span>
+      <span class="brand-name">AI Calc <span>Lab</span></span>
+    </a>
+    <nav class="nav" aria-label="Calculators">
+      <a href="llms-txt-generator.html" aria-current="page">GEO / llms.txt</a>
+      <a href="heygen-vs-did-cost-calculator.html">Avatar video</a>
+      <a href="elevenlabs-character-cost-calculator.html">Voice credits</a>
+      <a href="ai-shorts-clipper-calculator.html">Shorts clipping</a>
+      <a href="ai-video-gen-calculator.html">Video generation</a>
+      <a href="llm-api-token-calculator.html">LLM tokens</a>
+      <a href="b2b-automation-roi.html">Workflow ROI</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Switch to dark mode">☾</button>
+  </div>
+</header>
+
+<main class="page" id="main">
+  <section class="hero">
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow">GEO toolkit &middot; llms.txt v2.1 &middot; December 3, 2026</span>
+        <h1>A <span class="hl">llms.txt</span> your AI crawlers can actually read</h1>
+        <p class="hero-sub">Write a spec-compliant <code>/llms.txt</code> in a minute, audit the one you already published, and check in one second whether GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot or Google-Extended is blocked in your robots.txt. Three tools, one page, no upload: the file never leaves your browser.</p>
+        <div class="hero-meta">
+          <span><span class="dot-live" aria-hidden="true"></span>llmstxt.org v2.1 (Nov 2026)</span>
+          <span>robots.txt longest-match rules</span>
+          <span>15 AI crawlers checked</span>
+          <span>Nothing uploaded</span>
+        </div>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#tool">Generate my llms.txt →</a>
+          <a class="btn btn-ghost" href="#tool" data-open="tab-bots">Am I blocking ChatGPT?</a>
+        </div>
+      </div>
+      <aside class="hero-panel" aria-label="What the three tools check">
+        <h2>What gets checked</h2>
+        <div class="price-rows">
+          <div class="price-row">
+            <span class="pr-name">Generate<br><small class="muted">One H1, blockquote, Base URL, H2 link lists</small></span>
+            <span class="pr-val">v2.1<small>spec shape</small></span>
+          </div>
+          <div class="price-row">
+            <span class="pr-name">Audit<br><small class="muted">Structure, links, duplicates, reserved headings</small></span>
+            <span class="pr-val">0–100<small>score</small></span>
+          </div>
+          <div class="price-row">
+            <span class="pr-name">Robots.txt<br><small class="muted">GPTBot, OAI-SearchBot, ClaudeBot, Perplexity, Gemini</small></span>
+            <span class="pr-val">15<small>crawlers</small></span>
+          </div>
+          <div class="price-row">
+            <span class="pr-name">Matching rules<br><small class="muted">Most specific group, longest path, <code>*</code> and <code>$</code></small></span>
+            <span class="pr-val">RFC 9309</span>
+          </div>
+        </div>
+        <p class="panel-note">Nothing is uploaded and there is no account. The robots.txt parser follows the published matching rules rather than searching for the word “Disallow”.</p>
+      </aside>
+    </div>
+  </section>
+
+  <div class="banner">
+    <span class="pulse" aria-hidden="true"></span>
+    <span><strong>Spec change:</strong> llms.txt v2.1 (November 2026) dropped the <code>## Optional</code> convention, added an optional <code>Base URL:</code> line for relative links, and allows <code>###</code> subheadings in the details block. Files written to the 2024 draft still parse — this generator writes the current shape.</span>
+  </div>
+
+  <section class="section" id="tool">
+    <div class="tabs" role="tablist" aria-label="Choose a tool">
+      <button role="tab" id="tab-gen" aria-controls="panel-gen" aria-selected="true">1 &middot; Generate llms.txt</button>
+      <button role="tab" id="tab-audit" aria-controls="panel-audit" aria-selected="false">2 &middot; Audit my llms.txt</button>
+      <button role="tab" id="tab-bots" aria-controls="panel-bots" aria-selected="false">3 &middot; Check robots.txt</button>
+    </div>
+
+    <!-- ============ GENERATOR ============ -->
+    <div id="panel-gen" role="tabpanel" aria-labelledby="tab-gen">
+      <div class="geo-grid">
+        <form class="card calc-card" id="gen-form" onsubmit="return false" autocomplete="off">
+          <h2>Build the file</h2>
+          <p class="calc-sub">Four fields and your page list. Everything below updates as you type.</p>
+          <div class="chips-sm" role="group" aria-label="Start from an example">
+            <button type="button" class="chip-sm" data-preset="saas">SaaS docs</button>
+            <button type="button" class="chip-sm" data-preset="tools">Free tool site</button>
+            <button type="button" class="chip-sm" data-preset="local">Local service</button>
+            <button type="button" class="chip-sm" data-preset="blog">Blog / newsletter</button>
+            <button type="button" class="chip-sm" data-preset="clear">Clear</button>
+          </div>
+
+          <div class="field">
+            <label for="g-name">Project or site name <span class="hint">required · H1</span></label>
+            <input class="inp" id="g-name" type="text" value="Acme Analytics" placeholder="Acme Analytics">
+          </div>
+
+          <div class="field">
+            <label for="g-summary">One-line summary <span class="hint">blockquote</span></label>
+            <input class="inp" id="g-summary" type="text" value="Self-hosted web analytics that stores no cookies and reports in plain language." placeholder="What the site is, in one sentence">
+            <p class="field-note">The line an agent reads first. Say what you are and who you are for, not a slogan.</p>
+          </div>
+
+          <div class="field">
+            <label for="g-base">Base URL <span class="hint">optional</span></label>
+            <input class="inp" id="g-base" type="text" value="https://acme.example.com/" placeholder="https://example.com/">
+            <p class="field-note">Lets every link be written relative and short. Leave it empty to use absolute URLs only.</p>
+          </div>
+
+          <div class="field">
+            <label for="g-details">Details for agents <span class="hint">optional · free text</span></label>
+            <textarea class="inp ta" id="g-details" rows="4" placeholder="Anything an agent should know before reading: what you sell, which pages are canonical, how to contact you.&#10;&#10;Start a line with ### to add a subheading (allowed since v2.1).">Acme Analytics is a self-hosted analytics server. The canonical documentation lives under /docs and is mirrored as markdown at the same paths with a .md extension.
+
+### Contact
+
+For licence questions use sales@acme.example.com. For security reports use security@acme.example.com.</textarea>
+          </div>
+
+          <div class="field">
+            <label>Sections <span class="hint">each one becomes an H2 list</span></label>
+            <div id="sec-list"></div>
+            <button type="button" class="btn btn-ghost btn-sm" id="add-sec" style="margin-top:10px">+ Add a section</button>
+            <p class="field-note">One link per line: <code>Title | URL | optional note</code>. A bare URL also works (the title is taken from the path). Pasted markdown links are understood too.</p>
+          </div>
+        </form>
+
+        <div class="stack">
+          <div class="card" id="gen-out-card">
+            <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between">
+              <div>
+                <h2 style="font-size:17px">llms.txt preview</h2>
+                <p class="calc-sub" id="gen-stat">—</p>
+              </div>
+              <div class="score">
+                <div class="ring" id="gen-ring" style="--p:0%"><span id="gen-score">0</span></div>
+              </div>
+            </div>
+            <pre class="code" id="gen-code" aria-live="polite" style="margin-top:14px">—</pre>
+            <div class="code-bar">
+              <span class="code-meta" id="gen-meta">—</span>
+              <span style="display:flex;gap:8px;flex-wrap:wrap">
+                <button type="button" class="btn btn-ghost btn-sm" id="gen-copy">Copy</button>
+                <button type="button" class="btn btn-primary btn-sm" id="gen-download">Download llms.txt</button>
+              </span>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2 style="font-size:17px">Spec check</h2>
+            <p class="calc-sub">Every rule this generator enforces, applied to the file above.</p>
+            <ul class="checks" id="gen-checks" style="margin-top:12px"></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ AUDITOR ============ -->
+    <div id="panel-audit" role="tabpanel" aria-labelledby="tab-audit" hidden>
+      <div class="geo-grid">
+        <div class="card">
+          <h2>Paste your llms.txt</h2>
+          <p class="calc-sub">The whole file, exactly as served. Nothing is uploaded.</p>
+          <textarea class="inp ta ta-lg" id="a-text" spellcheck="false" placeholder="# My site&#10;&#10;&gt; One line about it.&#10;&#10;## Docs&#10;&#10;- [Getting started](https://example.com/start.md): Install in 5 minutes"></textarea>
+          <div class="chips-sm">
+            <button type="button" class="chip-sm" id="a-sample-good">Load a passing file</button>
+            <button type="button" class="chip-sm" id="a-sample-bad">Load a broken file</button>
+            <button type="button" class="chip-sm" id="a-clear">Clear</button>
+          </div>
+          <button type="button" class="btn btn-primary" id="a-run" style="margin-top:14px;width:100%">Audit this file</button>
+          <p class="field-note" style="margin-top:10px">Checked against the llmstxt.org v2.1 format: one H1, a blockquote summary, optional <code>Base URL:</code>, H2 sections with markdown link lists, no invented syntax.</p>
+        </div>
+        <div class="stack">
+          <div class="card">
+            <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between">
+              <div>
+                <h2 style="font-size:17px">Audit result</h2>
+                <p class="calc-sub" id="a-stat">Paste a file and press Audit.</p>
+              </div>
+              <div class="ring" id="a-ring" style="--p:0%"><span id="a-score">–</span></div>
+            </div>
+            <ul class="checks" id="a-checks" style="margin-top:14px"></ul>
+          </div>
+          <div class="card">
+            <h2 style="font-size:17px">Parsed structure</h2>
+            <p class="calc-sub">What an agent would actually see.</p>
+            <div id="a-struct" style="margin-top:10px;font-size:13.5px;color:var(--text-2)">—</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ ROBOTS ============ -->
+    <div id="panel-bots" role="tabpanel" aria-labelledby="tab-bots" hidden>
+      <div class="geo-grid">
+        <div class="card">
+          <h2>Paste your robots.txt</h2>
+          <p class="calc-sub">Text only — the parser applies the RFC 9309 matching rules, not a grep for the word “Disallow”.</p>
+          <textarea class="inp ta ta-lg" id="r-text" spellcheck="false" placeholder="User-agent: *&#10;Disallow: /admin/&#10;&#10;User-agent: GPTBot&#10;Disallow: /"></textarea>
+          <div class="chips-sm">
+            <button type="button" class="chip-sm" id="r-load-ours">Load this site’s robots.txt</button>
+            <button type="button" class="chip-sm" id="r-sample-shop">Blocked shop example</button>
+            <button type="button" class="chip-sm" id="r-sample-wall">Blanket block example</button>
+          </div>
+          <div class="field" style="margin-top:14px">
+            <label for="r-path">Test path <span class="hint">what a crawler asks for</span></label>
+            <input class="inp" id="r-path" type="text" value="/" placeholder="/">
+            <p class="field-note">Try <code>/blog/post-1</code> or <code>/pricing</code> to see a per-path verdict.</p>
+          </div>
+          <button type="button" class="btn btn-primary" id="r-run" style="margin-top:14px;width:100%">Check AI crawler access</button>
+        </div>
+        <div class="stack">
+          <div class="card">
+            <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between">
+              <div>
+                <h2 style="font-size:17px">AI crawler verdict</h2>
+                <p class="calc-sub" id="r-stat">Paste a file and press Check.</p>
+              </div>
+              <div class="ring" id="r-ring" style="--p:0%"><span id="r-score">–</span></div>
+            </div>
+            <div id="r-band"></div>
+            <div class="bot-list" id="r-bots" style="margin-top:14px"></div>
+            <p class="field-note" style="margin-top:12px">“Allowed” means the rule set that applies to that crawler does not block the test path. A crawler with no group of its own inherits <code>User-agent: *</code>. Only the most specific matching group is used, exactly as Google documents it.</p>
+          </div>
+
+          <div class="card">
+            <h2 style="font-size:17px">Paste-ready robots.txt</h2>
+            <p class="calc-sub">Pick the outcome you want. The snippet is complete on its own.</p>
+            <div class="seg-toggle" role="group" aria-label="AI access strategy">
+              <button type="button" data-intent="max" aria-pressed="true">Cited everywhere</button>
+              <button type="button" data-intent="split" aria-pressed="false">Cited, not trained</button>
+              <button type="button" data-intent="none" aria-pressed="false">No AI at all</button>
+            </div>
+            <p class="field-note" id="r-intent-note">Every crawler allowed. Keeps your existing private paths — add them under the <code>*</code> group.</p>
+            <pre class="code" id="r-snippet" style="margin-top:12px;max-height:340px"></pre>
+            <div class="code-bar">
+              <span class="code-meta" id="r-snippet-note"></span>
+              <button type="button" class="btn btn-ghost btn-sm" id="r-copy">Copy snippet</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section" id="summary-wrap" style="margin-top:18px">
+      <div class="card" data-report id="summary-card">
+        <h2 style="font-size:16px">Your result, in four numbers</h2>
+        <p class="calc-sub">Updates with whichever tool is open. Use “Copy report” to keep it or send it to whoever owns the site.</p>
+        <div style="margin-top:12px">
+          <div class="rowline"><span>llms.txt spec score</span><b id="sum-score">–</b></div>
+          <div class="rowline"><span>Links an agent can follow</span><b id="sum-links">–</b></div>
+          <div class="rowline"><span>AI search crawlers blocked</span><b id="sum-blocked">–</b></div>
+          <div class="rowline"><span>Verdict</span><b id="sum-verdict">–</b></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="why">
+    <div class="section-head">
+      <h2>Why AI search needs its own file</h2>
+      <p>An answer engine does not read your site the way a person does. It fetches a handful of pages, converts them to text, and decides what to quote. The file you publish decides how expensive that is.</p>
+    </div>
+    <div class="grid grid-3">
+      <div class="card">
+        <h3 style="font-size:16px">Context is the budget</h3>
+        <p class="small" style="margin-top:8px;color:var(--text-2)">A page of HTML with navigation, cookie banners and inline scripts spends most of its tokens on furniture. A curated link list of a few kilobytes tells the agent which five pages matter, so it reads those instead of guessing.</p>
+      </div>
+      <div class="card">
+        <h3 style="font-size:16px">Robots decides whether you exist</h3>
+        <p class="small" style="margin-top:8px;color:var(--text-2)">OpenAI states plainly that sites opted out of <code>OAI-SearchBot</code> will not be shown in ChatGPT search answers. A plugin that blocks “all AI bots” to protect content usually blocks the citation crawlers too — and the training crawlers already have the pages.</p>
+      </div>
+      <div class="card">
+        <h3 style="font-size:16px">Lighthouse now looks for it</h3>
+        <p class="small" style="margin-top:8px;color:var(--text-2)">Chrome’s Lighthouse audits for the file as part of its agentic browsing checks. A 404 is marked “not applicable”, so you are not penalised for having none — but a 500 or a broken file is flagged, and a good one is the difference between an agent reading your docs and giving up.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="classes">
+    <div class="section-head">
+      <h2>Three kinds of crawler, three opposite consequences</h2>
+      <p>This is the mistake that costs the most: “AI crawler” is not one decision. The tokens serve different jobs, and a rule aimed at one never covers another.</p>
+    </div>
+    <div class="table-wrap">
+      <table class="data">
+        <caption>Tokens as documented by the operators, checked December 2026. Case does not matter in robots.txt; the token does.</caption>
+        <thead>
+          <tr><th>Kind</th><th>What it does</th><th>Tokens</th><th>If you block it</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="rowlabel">Training</td>
+            <td>Collects pages for a vendor’s future models.</td>
+            <td><code>GPTBot</code>, <code>ClaudeBot</code>, <code>Google-Extended</code>, <code>Applebot-Extended</code>, <code>meta-externalagent</code>, <code>Amazonbot</code>, <code>CCBot</code></td>
+            <td>You opt out of training data. Google says <code>Google-Extended</code> does not affect Search inclusion or ranking.</td>
+          </tr>
+          <tr>
+            <td class="rowlabel">AI search index</td>
+            <td>Builds the index an answer engine cites from.</td>
+            <td><code>OAI-SearchBot</code>, <code>Claude-SearchBot</code>, <code>PerplexityBot</code>, <code>meta-webindexer</code></td>
+            <td>You disappear from that engine’s answers. At OpenAI this is explicit: opted-out sites are not shown in ChatGPT search.</td>
+          </tr>
+          <tr>
+            <td class="rowlabel">User-triggered fetch</td>
+            <td>Fetches one page because a person asked right now.</td>
+            <td><code>ChatGPT-User</code>, <code>Claude-User</code>, <code>Perplexity-User</code>, <code>MistralAI-User</code></td>
+            <td>Mixed. Anthropic honours robots.txt here; Perplexity documents that <code>Perplexity-User</code> generally ignores it because a human initiated the fetch.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout info" style="margin-top:14px">
+      <span class="ci" aria-hidden="true">🧭</span>
+      <div>
+        <h3>The useful default: allow search, decide separately on training</h3>
+        <p>If you publish content and want to be quoted, keep the search tokens open and block only the training ones that you object to. If you sell a product, allow all of them — a support question answered by an assistant is a support ticket you did not pay for.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="anatomy">
+    <div class="section-head">
+      <h2>Anatomy of a compliant llms.txt</h2>
+      <p>Version 2.1 keeps the format small on purpose. The whole grammar is: an H1, a blockquote, an optional base URL, free text, then H2 sections of link lists.</p>
+    </div>
+    <div class="annot">
+      <pre class="code"># Acme Analytics
+
+&gt; Self-hosted web analytics that stores no cookies.
+
+Base URL: https://acme.example.com/docs/
+
+Acme Analytics runs on your own server. Canonical documentation is under /docs.
+
+### Contact
+
+Sales: sales@acme.example.com
+
+## Documentation
+
+Every guide has a markdown version at the same path with .md.
+
+- [Getting started](getting-started.md): Install in five minutes on any VPS.
+- [API reference](api.md): REST endpoints, authentication and rate limits.
+
+## Policies
+
+- [Privacy](privacy.md): What the server stores, and what it never stores.</pre>
+      <div class="annot-notes">
+        <strong>Line by line</strong>
+        <ol>
+          <li><b>H1</b> — the only required element. One per file.</li>
+          <li><b>Blockquote</b> — one or two sentences an agent can quote as the site summary.</li>
+          <li><b><code>Base URL:</code></b> — optional since v2.1. Parsers append the trailing slash; relative links resolve against it.</li>
+          <li><b>Details</b> — plain paragraphs, lists or <code>###</code> subheadings. H1 and H2 are reserved, so never use them here.</li>
+          <li><b>H2 sections</b> — a short summary paragraph, then a markdown list of <code>[name](url)</code> with optional notes after a colon.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="mistakes">
+    <div class="section-head">
+      <h2>Seven mistakes that make an llms.txt useless</h2>
+      <p>Each one is checked by the auditor above, so you can see whether your file has it.</p>
+    </div>
+    <div class="mist">
+      <details open>
+        <summary><span class="n">01</span> Treating it as a sitemap</summary>
+        <p>A 4,000-URL dump is not a map, it is a second sitemap. The spec exists because agents cannot read everything. Keep it to the pages that answer the questions people actually ask, and let the links carry the detail.</p>
+      </details>
+      <details>
+        <summary><span class="n">02</span> Relative links with no base URL</summary>
+        <p>Before v2.1, relative links broke the moment the file was pasted into a prompt or read from a mirror. Either write absolute URLs, or add the <code>Base URL:</code> line — that is exactly the problem version 2.1 solves.</p>
+      </details>
+      <details>
+        <summary><span class="n">03</span> Using <code>## Optional</code> as a magic section</summary>
+        <p>The old convention told context-expansion tools what they could drop. v2.1 removed it; the section has no mechanical meaning now. Use an ordinary descriptive heading, such as <code>## Contact</code> or <code>## Policies</code>.</p>
+      </details>
+      <details>
+        <summary><span class="n">04</span> A second H1, or an H2 in the details</summary>
+        <p>Parsers split the file on H2. A stray <code>##</code> inside your introduction silently turns half the preamble into a link section with no links in it. Use <code>###</code> for subheadings in the details.</p>
+      </details>
+      <details>
+        <summary><span class="n">05</span> Linking the HTML page instead of the markdown</summary>
+        <p>It works, but it wastes the tokens the file exists to save. Publish <code>page.md</code> next to <code>page.html</code> and advertise it with <code>rel="alternate" type="text/markdown"</code>, then link the .md from llms.txt.</p>
+      </details>
+      <details>
+        <summary><span class="n">06</span> Blocking the crawler that would read it</summary>
+        <p>A perfect llms.txt behind <code>User-agent: * Disallow: /</code> is unreadable. Check robots.txt after you publish, not before you forget.</p>
+      </details>
+      <details>
+        <summary><span class="n">07</span> Publishing it once and never again</summary>
+        <p>Prices, plan names and page paths change. A file that links a 404 is worse than no file: the agent spends its fetch budget on a dead end. Regenerate it when the site map changes, and treat the audit as a release step.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="section-head"><h2>Questions people ask first</h2></div>
+    <div class="faq">
+      <details open>
+        <summary>What is an llms.txt file?</summary>
+        <p>A markdown file at a site root, or any subpath, that gives AI agents a short curated map of the site: a title, a one-line summary and sections of links. It was proposed by Jeremy Howard in September 2024 and reached version 2.1 in November 2026. It is not a ranking factor and it does not replace robots.txt or sitemap.xml.</p>
+      </details>
+      <details>
+        <summary>Does it make ChatGPT or Perplexity cite my site?</summary>
+        <p>Not by itself. No vendor lists llms.txt as a ranking or citation signal. What it does is make your content cheaper and safer to read, which matters when an agent has a fetch budget. What actually removes you from answers is a robots.txt rule blocking the search crawler — that is the check in tab 3.</p>
+      </details>
+      <details>
+        <summary>Should I block GPTBot but allow OAI-SearchBot?</summary>
+        <p>Yes, if you want citations but not training. OpenAI documents the two settings as independent and says opted-out sites will not appear in ChatGPT search answers. Anthropic and Meta have the same split: <code>ClaudeBot</code> vs <code>Claude-SearchBot</code>, <code>meta-externalagent</code> vs <code>meta-webindexer</code>.</p>
+      </details>
+      <details>
+        <summary>Where does the file go?</summary>
+        <p>At <code>/llms.txt</code> for the whole site, or at any path such as <code>/docs/llms.txt</code> to cover only that subtree. When several apply, agents should use the most specific one — which is how a GitHub Pages project site can participate at all.</p>
+      </details>
+      <details>
+        <summary>Can the links be relative?</summary>
+        <p>Since v2.1, yes — with a standalone <code>Base URL: https://example.com/docs/</code> line in the top section. Without that line they resolve against wherever the file was fetched from, which breaks for a file read from disk.</p>
+      </details>
+      <details>
+        <summary>llms.txt or robots.txt — which one wins?</summary>
+        <p>Neither overrides the other. robots.txt is access control: what a crawler may fetch. llms.txt is a content map: what is worth reading. A crawler blocked in robots.txt never gets to the map.</p>
+      </details>
+      <details>
+        <summary>Is this page’s own file an example?</summary>
+        <p>Yes. This site publishes <code>/llms.txt</code> for the whole tool network — the <a href="https://jwrkh0943-ctrl.github.io/llms.txt" target="_blank" rel="noopener">live file is here</a> — and it is written with the generator on this page.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="section" id="disclosure">
+    <div class="cta-card">
+      <div>
+        <h3>Keep the file current without remembering</h3>
+        <p>llms.txt rots the moment you add a page. Point a Make scenario at your page list — a Google Sheet, a CMS export or a GitHub file — and have it rebuild the markdown and commit it on a schedule, so the file your agents read matches the site you actually have.</p>
+        <p class="disclosure">Affiliate link: if you subscribe to Make through this link, AI Calc Lab may earn a commission at no extra cost to you. The tool above is free and works without it.</p>
+      </div>
+      <div class="cta-actions">
+        <a class="btn btn-primary" href="https://www.make.com/en/register?pc=rkh0943" rel="sponsored noopener" target="_blank" data-aff="make">Automate it with Make →</a>
+        <a class="btn btn-ghost" href="#tool">Back to the generator</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><h2>Sources, checked December 3, 2026</h2></div>
+    <ul class="sources">
+      <li>llmstxt.org — <a href="https://llmstxt.org/" target="_blank" rel="noopener">the /llms.txt proposal, v2.1</a> and <a href="https://llmstxt.org/changes.html" target="_blank" rel="noopener">the v2.1 change log (November 2026)</a></li>
+      <li>OpenAI — <a href="https://developers.openai.com/api/docs/bots" target="_blank" rel="noopener">overview of OpenAI crawlers</a> (GPTBot, OAI-SearchBot, ChatGPT-User)</li>
+      <li>Anthropic — <a href="https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler" target="_blank" rel="noopener">crawler documentation</a> (ClaudeBot, Claude-SearchBot, Claude-User)</li>
+      <li>Cloudflare — <a href="https://developers.cloudflare.com/ai-crawl-control/reference/bots/" target="_blank" rel="noopener">AI crawler reference</a> (operators and user agents)</li>
+      <li>Google — <a href="https://developers.google.com/search/docs/crawling-indexing/robots/intro" target="_blank" rel="noopener">robots.txt specification</a> (group selection and longest-match rules applied by the checker)</li>
+      <li>Chrome — <a href="https://developer.chrome.com/docs/lighthouse/agentic-browsing/llms-txt" target="_blank" rel="noopener">Lighthouse agentic browsing: llms.txt audit</a></li>
+      <li>Perplexity — <a href="https://docs.perplexity.ai/guides/bots" target="_blank" rel="noopener">Perplexity bots</a> (PerplexityBot, Perplexity-User)</li>
+    </ul>
+  </section>
+
+  <section class="related">
+    <h2>More free tools</h2>
+    <div class="related-links">
+      <a href="llm-api-token-calculator.html">LLM API token cost calculator</a>
+      <a href="b2b-automation-roi.html">Workflow automation ROI</a>
+      <a href="https://jwrkh0943-ctrl.github.io/b2b-calc/eu-ai-act-checker.html">EU AI Act Article 50 checker</a>
+      <a href="https://jwrkh0943-ctrl.github.io/b2b-calc/">B2B calculators</a>
+      <a href="https://jwrkh0943-ctrl.github.io/shortsafe/">ShortSafe safe-zone checker</a>
+      <a href="https://jwrkh0943-ctrl.github.io/voiceready/">VoiceReady script doctor</a>
+      <a href="https://jwrkh0943-ctrl.github.io/">All free tools</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="more-tools">
+      <h4>More free tools &amp; creator kits</h4>
+      <div class="mt-links">
+        <a href="https://jwrkh0943-ctrl.github.io/microcalc/youtube-rpm-calculator.html" target="_blank" rel="noopener">YouTube RPM calculator</a>
+        <a href="https://jwrkh0943-ctrl.github.io/voiceready/" target="_blank" rel="noopener">VoiceReady script doctor</a>
+        <a href="https://jwrkh0943-ctrl.github.io/shortsafe/" target="_blank" rel="noopener">ShortSafe safe-zone checker</a>
+        <a href="https://jwrkh0943-ctrl.github.io/b2b-calc/" target="_blank" rel="noopener">B2B calculators — payroll, global hiring, field-service margin</a>
+        <a href="https://jwrkh0943-ctrl.github.io/b2b-calc/eu-ai-act-checker.html" target="_blank" rel="noopener">EU AI Act Article 50 checker</a>
+        <a href="https://jwrkh0943-ctrl.github.io/eu-trade-calc/" target="_blank" rel="noopener">EU CBAM &amp; EUDR tools</a>
+        <a class="mt-kit" href="https://7118239603124.gumroad.com/l/faceless-ai-os" target="_blank" rel="noopener">Faceless AI Production OS — $18 with LAUNCH20</a>
+        <a class="mt-book" href="https://www.amazon.com/dp/B0GZLZG91H" target="_blank" rel="noopener">Kindle · The Solopreneur AI Workflow Recipe Book</a>
+        <a href="https://www.youtube.com/@1min_finds_lab" target="_blank" rel="noopener">YouTube · 1Min Finds Lab</a>
+        <a href="https://jwrkh0943-ctrl.github.io/" target="_blank" rel="noopener">All free tools</a>
+      </div>
+    </div>
+
+    <div>
+      <strong style="color:var(--text)">AI Calc Lab</strong>
+      <p style="margin-top:6px">Independent calculators for AI tools, and a small GEO toolkit. Spec references are dated and linked. Last check: December 3, 2026.</p>
+    </div>
+    <div>
+      <h4>GEO toolkit</h4>
+      <div class="footer-links">
+        <a href="#tool">llms.txt generator</a>
+        <a href="#tool">llms.txt auditor</a>
+        <a href="#tool" data-open="tab-bots">robots.txt AI crawler check</a>
+        <a href="#classes">Crawler classes</a>
+        <a href="#mistakes">Common mistakes</a>
+        <a href="https://jwrkh0943-ctrl.github.io/llms.txt" target="_blank" rel="noopener">This site’s llms.txt</a>
+      </div>
+    </div>
+    <div>
+      <h4>About</h4>
+      <div class="footer-links">
+        <a href="privacy.html">Privacy</a>
+        <a href="index.html#method">Method &amp; sources</a>
+        <a href="#disclosure">Affiliate disclosure</a>
+        <a href="https://jwrkh0943-ctrl.github.io/aicalc/ja/" hreflang="ja" lang="ja">日本語版</a>
+        <a href="https://jwrkh0943-ctrl.github.io/aicalc/de/" hreflang="de" lang="de">Deutsche Version</a>
+        <a href="https://jwrkh0943-ctrl.github.io/aicalc/es/" hreflang="es" lang="es">Versión en español</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-legal">© <span data-year>2026</span> AI Calc Lab. Not affiliated with OpenAI, Anthropic, Google, Perplexity, Meta, Apple, Amazon or Common Crawl. Product names and crawler tokens belong to their owners and change without notice. Spec quotes are linked; the checker applies published rules, it does not perform a live crawl of your server.</div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var ALL = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
+
+  /* ---------------- tabs ---------------- */
+  var TABS = [
+    { tab: 'tab-gen', panel: 'panel-gen' },
+    { tab: 'tab-audit', panel: 'panel-audit' },
+    { tab: 'tab-bots', panel: 'panel-bots' }
+  ];
+  var currentTab = 'panel-gen';
+  TABS.forEach(function (t) {
+    $(t.tab).addEventListener('click', function () {
+      TABS.forEach(function (o) {
+        $(o.tab).setAttribute('aria-selected', String(o.tab === t.tab));
+        $(o.panel).hidden = (o.panel !== t.panel);
+      });
+      currentTab = t.panel;
+      refreshSummary();
+    });
+  });
+
+  ALL('[data-open]').forEach(function (a) {
+    a.addEventListener('click', function (ev) {
+      ev.preventDefault();
+      var t = $(a.getAttribute('data-open'));
+      if (t) { t.click(); }
+      var target = document.getElementById('tool');
+      if (target) { target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    });
+  });
+
+  /* ---------------- theme toggle (same behaviour as the rest of the site) ---------------- */
+  (function () {
+    var btn = document.querySelector('.theme-toggle');
+    if (!btn) return;
+    var KEY = 'aicalc-theme';
+    function apply(mode) {
+      if (mode === 'dark') { document.documentElement.setAttribute('data-theme', 'dark'); btn.textContent = '☀'; btn.setAttribute('aria-label', 'Switch to light mode'); }
+      else { document.documentElement.removeAttribute('data-theme'); btn.textContent = '☾'; btn.setAttribute('aria-label', 'Switch to dark mode'); }
+    }
+    var saved = null;
+    try { saved = localStorage.getItem(KEY); } catch (e) {}
+    if (saved) { apply(saved); }
+    else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) { apply('dark'); }
+    btn.addEventListener('click', function () {
+      var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      apply(next);
+      try { localStorage.setItem(KEY, next); } catch (e) {}
+    });
+  })();
+
+  /* =====================================================================
+     SHARED HELPERS
+     ===================================================================== */
+  function escRe(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+  function mdEscape(s) { return String(s).replace(/([\[\]\\])/g, '\\$1'); }
+  function tidy(s) { return String(s || '').replace(/\s+/g, ' ').trim(); }
+  function bytes(s) {
+    var n = 0;
+    for (var i = 0; i < s.length; i++) {
+      var c = s.charCodeAt(i);
+      n += c < 0x80 ? 1 : c < 0x800 ? 2 : 3;
+    }
+    return n;
+  }
+  function fmtBytes(n) { return n < 1024 ? n + ' B' : (n / 1024).toFixed(1) + ' KB'; }
+
+  function checksHTML(list, ulEl) {
+    var html = '';
+    list.forEach(function (c) {
+      var ic = c.state === 'pass' ? '✓' : c.state === 'warn' ? '!' : c.state === 'fail' ? '✕' : 'i';
+      html += '<li class="' + c.state + '"><span class="ic" aria-hidden="true">' + ic + '</span><span>' + c.text + '</span></li>';
+    });
+    ulEl.innerHTML = html || '<li class="info"><span class="ic">i</span><span>Nothing to check yet.</span></li>';
+  }
+
+  function scoreOf(list) {
+    var s = 100;
+    list.forEach(function (c) {
+      if (c.state === 'fail') s -= 24;
+      else if (c.state === 'warn') s -= 8;
+      else if (c.state === 'info') s -= 2;
+    });
+    return Math.max(0, Math.min(100, Math.round(s)));
+  }
+
+  function paintRing(ringEl, numEl, score) {
+    ringEl.classList.remove('low', 'mid');
+    if (score < 60) ringEl.classList.add('low');
+    else if (score < 85) ringEl.classList.add('mid');
+    ringEl.style.setProperty('--p', score + '%');
+    numEl.textContent = String(score);
+  }
+
+  function copyText(text, btn, doneLabel) {
+    var orig = btn.textContent;
+    function ok() { btn.textContent = doneLabel || 'Copied'; setTimeout(function () { btn.textContent = orig; }, 1500); }
+    function fail() { btn.textContent = 'Press Ctrl+C'; setTimeout(function () { btn.textContent = orig; }, 2000); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(ok, function () { legacy(); });
+    } else { legacy(); }
+    function legacy() {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        var r = document.execCommand('copy');
+        document.body.removeChild(ta);
+        r ? ok() : fail();
+      } catch (e) { fail(); }
+    }
+  }
+
+  /* =====================================================================
+     1 · GENERATOR
+     ===================================================================== */
+  var PRESETS = {
+    saas: {
+      name: 'Acme Analytics',
+      summary: 'Self-hosted web analytics that stores no cookies and reports in plain language.',
+      base: 'https://acme.example.com/',
+      details: 'Acme Analytics is a self-hosted analytics server. The canonical documentation lives under /docs and is mirrored as markdown at the same paths with a .md extension.\n\n### Contact\n\nFor licence questions use sales@acme.example.com. For security reports use security@acme.example.com.',
+      sections: [
+        { heading: 'Documentation', summary: 'Every guide has a markdown version at the same path with a .md extension.', items: 'Getting started | https://acme.example.com/docs/getting-started.md | Install in five minutes on any VPS.\nAPI reference | https://acme.example.com/docs/api.md | REST endpoints, authentication and rate limits.\nSelf-hosting guide | https://acme.example.com/docs/self-hosting.md | Docker, backups and upgrades.' },
+        { heading: 'Product & pricing', summary: '', items: 'Pricing | https://acme.example.com/pricing.md | Licence tiers, what each includes, renewal terms.\nChangelog | https://acme.example.com/changelog.md | Every release since 1.0.' }
+      ]
+    },
+    tools: {
+      name: 'Tools Lab',
+      summary: 'Free browser-only calculators and checkers for sellers, freelancers and small teams; no accounts, nothing uploaded.',
+      base: 'https://example.com/',
+      details: 'Every tool on this site runs entirely in the browser. No input is transmitted to a server, and there is no sign-up.\n\n### Reading the numbers\n\nPages state the date their prices or rules were checked. Where a figure is an estimate, the page says so in the same paragraph.',
+      sections: [
+        { heading: 'Tax and money', summary: '', items: 'Refund estimator | https://example.com/tax/ | Year-end refund and extra-payment estimate.\nInvoicing checker | https://example.com/invoice-checker/ | Validates e-invoice XML in the browser.' },
+        { heading: 'Content and creators', summary: '', items: 'Safe-zone checker | https://example.com/shortsafe/ | Overlay platform UI on a 9:16 video.\nScript doctor | https://example.com/voiceready/ | Flags numbers and acronyms before a TTS read.' },
+        { heading: 'Policies', summary: '', items: 'Privacy | https://example.com/privacy.html | What the browser stores (theme choice only).' }
+      ]
+    },
+    local: {
+      name: 'Northside Dental Studio',
+      summary: 'Family dental practice in Northside: checkups, emergency appointments and clear aligners.',
+      base: 'https://northside-dental.example/',
+      details: 'Opening hours are Monday to Friday 8:00-18:00 and Saturday 9:00-13:00. Emergency slots are held back each morning.\n\n### Address\n\n14 Harbour Road, Northside. Free parking behind the building.',
+      sections: [
+        { heading: 'Appointments & services', summary: '', items: 'Book an appointment | https://northside-dental.example/booking | Online booking, 60-second form.\nServices and prices | https://northside-dental.example/services | Checkups, fillings, whitening, aligners.\nEmergency care | https://northside-dental.example/emergency | Same-day slots and what to do out of hours.' },
+        { heading: 'Practical information', summary: '', items: 'Insurance and payment | https://northside-dental.example/insurance | Accepted insurers and instalment plans.\nContact | https://northside-dental.example/contact | Phone, email and directions.' }
+      ]
+    },
+    blog: {
+      name: 'The Quiet Ledger',
+      summary: 'A newsletter about running a one-person business without borrowing money.',
+      base: 'https://quiet-ledger.example/',
+      details: 'New essays publish on Tuesdays. Archive essays are free; the full archive with spreadsheets is paid.',
+      sections: [
+        { heading: 'Start here', summary: 'The three essays that explain the newsletter’s argument.', items: 'Why I stopped taking loans | https://quiet-ledger.example/essays/no-loans.md\nThe 90-day cash buffer | https://quiet-ledger.example/essays/buffer.md\nPricing a retainer | https://quiet-ledger.example/essays/retainers.md' },
+        { heading: 'About', summary: '', items: 'About the author | https://quiet-ledger.example/about.md | Who writes this and what they do for money.' }
+      ]
+    }
+  };
+
+  function sectionTemplate(s) {
+    var wrap = document.createElement('div');
+    wrap.className = 'sec-block';
+    wrap.setAttribute('data-sec', '');
+    wrap.innerHTML =
+      '<div class="sec-head">' +
+        '<input class="inp" data-k="heading" type="text" placeholder="Section heading (H2), e.g. Documentation" value="">' +
+        '<button type="button" class="icon-btn" data-del aria-label="Remove this section">✕</button>' +
+      '</div>' +
+      '<input class="inp" data-k="summary" type="text" placeholder="Optional one-line summary for this section" value="">' +
+      '<textarea class="inp ta" data-k="items" rows="3" spellcheck="false" placeholder="Getting started | https://example.com/docs/start.md | Install in 5 minutes"></textarea>';
+    if (s) {
+      wrap.querySelector('[data-k="heading"]').value = s.heading || '';
+      wrap.querySelector('[data-k="summary"]').value = s.summary || '';
+      wrap.querySelector('[data-k="items"]').value = s.items || '';
+    }
+    return wrap;
+  }
+
+  function renderSections(list) {
+    var host = $('sec-list');
+    host.innerHTML = '';
+    (list || []).forEach(function (s) { host.appendChild(sectionTemplate(s)); });
+  }
+
+  function readSections() {
+    return ALL('[data-sec]', $('sec-list')).map(function (el) {
+      return {
+        heading: el.querySelector('[data-k="heading"]').value,
+        summary: el.querySelector('[data-k="summary"]').value,
+        items: el.querySelector('[data-k="items"]').value
+      };
+    });
+  }
+
+  function titleFromUrl(u) {
+    var clean = String(u).split('#')[0].split('?')[0].replace(/\/+$/, '');
+    var last = clean.split('/').pop() || clean;
+    last = last.replace(/\.(md|html?|txt|pdf)$/i, '').replace(/[-_]+/g, ' ');
+    if (!last) return 'Home';
+    return last.charAt(0).toUpperCase() + last.slice(1);
+  }
+
+  function parseItems(text) {
+    var out = [];
+    String(text || '').split('\n').forEach(function (line) {
+      var l = line.trim();
+      if (!l) return;
+      var md = l.match(/^[-*]?\s*\[([^\]]*)\]\(([^)\s]+)\)\s*:?\s*(.*)$/);
+      if (md) { out.push({ title: md[1].trim(), url: md[2].trim(), note: md[3].trim() }); return; }
+      l = l.replace(/^[-*]\s*/, '');
+      var parts = l.split('|').map(function (s) { return s.trim(); });
+      if (parts.length >= 2 && /^(https?:\/\/|\/|\.\/)/i.test(parts[1])) {
+        out.push({ title: parts[0], url: parts[1], note: parts[2] || '' });
+      } else if (/^(https?:\/\/|\/|\.\/)/i.test(parts[0])) {
+        out.push({ title: titleFromUrl(parts[0]), url: parts[0], note: parts[1] || '' });
+      } else {
+        out.push({ title: parts[0], url: '', note: parts.slice(1).join(' '), bad: true });
+      }
+    });
+    return out;
+  }
+
+  function normBase(v) {
+    var b = tidy(v);
+    if (!b) return { value: '', fixed: false };
+    var fixed = false;
+    if (!/^https?:\/\//i.test(b)) { b = 'https://' + b; fixed = true; }
+    if (!/\/$/.test(b)) { b = b + '/'; fixed = true; }
+    return { value: b, fixed: fixed };
+  }
+
+  function buildLLMS(model) {
+    var out = [];
+    out.push('# ' + (model.name || 'Your project name'));
+    out.push('');
+    if (model.summary) out.push('> ' + model.summary);
+    if (model.summary) out.push('');
+    if (model.base) out.push('Base URL: ' + model.base);
+    if (model.base) out.push('');
+    if (model.details) {
+      model.details.split(/\n{2,}/).forEach(function (par) {
+        var p = par.replace(/\s+$/, '');
+        if (!p.trim()) return;
+        out.push(p);
+        out.push('');
+      });
+    }
+    model.sections.forEach(function (s) {
+      if (!tidy(s.heading)) return;
+      out.push('## ' + tidy(s.heading));
+      out.push('');
+      if (tidy(s.summary)) { out.push(tidy(s.summary)); out.push(''); }
+      var lines = parseItems(s.items).filter(function (i) { return i.url; }).map(function (i) {
+        var url = i.url;
+        if (model.base && url.indexOf(model.base) === 0) {
+          url = url.slice(model.base.length) || './';
+        }
+        var line = '- [' + mdEscape(i.title || titleFromUrl(i.url)) + '](' + url + ')';
+        if (i.note) line += ': ' + tidy(i.note);
+        return line;
+      });
+      if (!lines.length) return;
+      out.push(lines.join('\n'));
+      out.push('');
+    });
+    return out.join('\n').replace(/\n{3,}/g, '\n\n').trim() + '\n';
+  }
+
+  var GEN = { score: null, links: 0, text: '' };
+
+  function genRun() {
+    var baseRaw = $('g-base').value;
+    var base = normBase(baseRaw);
+    var model = {
+      name: tidy($('g-name').value),
+      summary: tidy($('g-summary').value),
+      base: base.value,
+      details: $('g-details').value.replace(/\r/g, ''),
+      sections: readSections()
+    };
+    var text = buildLLMS(model);
+    GEN.text = text;
+    $('gen-code').textContent = text;
+
+    var links = 0, badLines = 0, emptySecs = 0, htmlLinks = 0, dupes = 0, seen = {};
+    var sectionNames = {};
+    model.sections.forEach(function (s) {
+      var items = parseItems(s.items);
+      var good = 0;
+      items.forEach(function (i) {
+        if (i.bad || !i.url) { badLines++; return; }
+        good++;
+        if (seen[i.url]) dupes++; else seen[i.url] = 1;
+        if (/\.html?$/i.test(i.url)) htmlLinks++;
+      });
+      links += good;
+      if (!good && tidy(s.heading)) emptySecs++;
+      var key = tidy(s.heading).toLowerCase();
+      if (key) { sectionNames[key] = (sectionNames[key] || 0) + 1; }
+    });
+
+    var list = [];
+    if (!model.name) list.push({ state: 'fail', text: 'No project name. The <b>H1</b> is the only required element in the spec.' });
+    else list.push({ state: 'pass', text: 'H1 present: <b>' + model.name.replace(/[<>&]/g, '') + '</b> — one title, as the spec requires.' });
+
+    if (model.summary) list.push({ state: 'pass', text: 'Blockquote summary present. An agent can quote this line as the site description.' });
+    else list.push({ state: 'warn', text: 'No blockquote summary. The spec lists it as essential context for everything else in the file.' });
+
+    if (!baseRaw.trim()) list.push({ state: 'info', text: 'No <b>Base URL</b> line — links must stay absolute. Fine, just longer.' });
+    else if (base.fixed) list.push({ state: 'warn', text: 'Base URL was missing a scheme or a trailing slash. Fixed to <b>' + base.value + '</b> in the output.' });
+    else list.push({ state: 'pass', text: 'Base URL valid, so relative links resolve for a file read from disk or a mirror.' });
+
+    if (/^https?:\/\//i.test(base.value) && !/^https:/i.test(base.value)) list.push({ state: 'warn', text: 'Base URL is plain http. Publish over https or agents may drop the links as mixed content.' });
+
+    if (/^#{1,2}\s/m.test(model.details)) list.push({ state: 'fail', text: 'Details contain an <b>H1 or H2</b>. Parsers split on H2, so a stray heading turns half your introduction into a broken section. Use <b>###</b>.' });
+    else if (/^###\s/m.test(model.details)) list.push({ state: 'pass', text: 'Details use <b>###</b> subheadings — allowed since v2.1 and kept in the preamble.' });
+
+    if (links === 0) list.push({ state: 'fail', text: 'Not a single link. Without at least one list of links the file gives an agent nothing to fetch.' });
+    else if (links < 3) list.push({ state: 'warn', text: 'Only ' + links + ' link' + (links === 1 ? '' : 's') + '. Three to twelve well-chosen pages is the useful range.' });
+    else list.push({ state: 'pass', text: '<b>' + links + '</b> links across ' + model.sections.filter(function (s) { return tidy(s.heading); }).length + ' sections — an agent can follow them.' });
+
+    if (badLines) list.push({ state: 'fail', text: badLines + ' line' + (badLines === 1 ? '' : 's') + ' in the item lists could not be read. Each line needs a URL: <code>Title | URL | note</code>.' });
+    if (emptySecs) list.push({ state: 'warn', text: emptySecs + ' section' + (emptySecs === 1 ? ' has' : 's have') + ' a heading but no usable links. An empty H2 is dropped from the output.' });
+    if (dupes) list.push({ state: 'warn', text: dupes + ' duplicate URL' + (dupes === 1 ? '' : 's') + '. Agents may fetch the same page twice.' });
+    if (htmlLinks) list.push({ state: 'info', text: htmlLinks + ' link' + (htmlLinks === 1 ? '' : 's') + ' point at .html. A .md twin is cheaper to read and is what the spec expects.' });
+
+    var lower = model.sections.map(function (s) { return tidy(s.heading).toLowerCase(); });
+    if (lower.indexOf('optional') > -1) list.push({ state: 'warn', text: 'A section is named <b>Optional</b>. v2.1 dropped that convention — give it a descriptive heading.' });
+
+    var dupSec = Object.keys(sectionNames).filter(function (k) { return sectionNames[k] > 1; });
+    if (dupSec.length) list.push({ state: 'warn', text: 'Duplicate section heading: <b>' + dupSec[0] + '</b>. Merge them so the map stays predictable.' });
+
+    if (/example\.(com|org|net)/i.test(text)) list.push({ state: 'info', text: 'The output still contains <b>example.com</b>. Replace the placeholder host before you publish.' });
+
+    var b = bytes(text);
+    if (b > 12000) list.push({ state: 'warn', text: 'The file is ' + fmtBytes(b) + '. Over roughly 10 KB you are writing a sitemap, not a map of what matters.' });
+    else list.push({ state: 'pass', text: 'Size: <b>' + fmtBytes(b) + '</b>, about ' + Math.round(text.length / 4) + ' tokens — comfortably inside one fetch.' });
+
+    var score = scoreOf(list);
+    GEN.score = score;
+    GEN.links = links;
+    checksHTML(list, $('gen-checks'));
+    paintRing($('gen-ring'), $('gen-score'), score);
+    $('gen-meta').textContent = fmtBytes(b) + ' · ' + links + ' links · ' + text.split('\n').filter(Boolean).length + ' lines';
+    $('gen-stat').textContent = score >= 85 ? 'Ready to publish.' : score >= 60 ? 'Publishable, with fixes worth making.' : 'Fix the failures first.';
+    refreshSummary();
+  }
+
+  function fillForm(p) {
+    $('g-name').value = p.name || '';
+    $('g-summary').value = p.summary || '';
+    $('g-base').value = p.base || '';
+    $('g-details').value = p.details || '';
+    renderSections(p.sections || []);
+    genRun();
+  }
+
+  ALL('[data-preset]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var k = btn.getAttribute('data-preset');
+      if (k === 'clear') { fillForm({ name: '', summary: '', base: '', details: '', sections: [{ heading: '', summary: '', items: '' }] }); return; }
+      fillForm(PRESETS[k]);
+    });
+  });
+
+  $('add-sec').addEventListener('click', function () {
+    $('sec-list').appendChild(sectionTemplate({ heading: '', summary: '', items: '' }));
+    genRun();
+  });
+
+  $('sec-list').addEventListener('click', function (e) {
+    var del = e.target.closest('[data-del]');
+    if (!del) return;
+    var blocks = ALL('[data-sec]', $('sec-list'));
+    if (blocks.length <= 1) {
+      blocks[0].querySelector('[data-k="heading"]').value = '';
+      blocks[0].querySelector('[data-k="summary"]').value = '';
+      blocks[0].querySelector('[data-k="items"]').value = '';
+    } else {
+      del.closest('[data-sec]').remove();
+    }
+    genRun();
+  });
+
+  $('gen-form').addEventListener('input', function () { genRun(); });
+  $('gen-form').addEventListener('change', function () { genRun(); });
+
+  $('gen-copy').addEventListener('click', function () { copyText(GEN.text, this); });
+
+  $('gen-download').addEventListener('click', function () {
+    try {
+      var blob = new Blob([GEN.text], { type: 'text/plain;charset=utf-8' });
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'llms.txt';
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 800);
+    } catch (e) {
+      alert('Download is blocked in this browser. Use Copy instead.');
+    }
+  });
+
+  /* =====================================================================
+     2 · AUDITOR
+     ===================================================================== */
+  var AUDIT = { score: null, links: 0 };
+
+  function auditText(raw) {
+    var text = String(raw || '').replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n');
+    var lines = text.split('\n');
+    var res = { checks: [], syntax: [], sections: [], links: [], h1: null, quote: null, base: null, baseLine: -1, size: bytes(text) };
+
+    var firstNonEmpty = -1;
+    for (var i = 0; i < lines.length; i++) { if (lines[i].trim()) { firstNonEmpty = i; break; } }
+    if (firstNonEmpty === -1) {
+      res.checks.push({ state: 'fail', text: 'The file is empty.' });
+      return res;
+    }
+
+    // H1 + structure walk
+    var h1Count = 0, h1Line = -1;
+    var quoteLine = -1;
+    var curSection = null;
+    var h2BeforeFirstLink = [];
+    lines.forEach(function (line, idx) {
+      var m1 = line.match(/^#\s+(.+?)\s*$/);
+      var m2 = line.match(/^##\s+(.+?)\s*$/);
+      var m3 = line.match(/^###\s+(.+?)\s*$/);
+      if (m1) { h1Count++; if (h1Line === -1) { h1Line = idx; res.h1 = m1[1]; } }
+      else if (m2) {
+        curSection = { heading: m2[1], line: idx, summary: '', items: [] };
+        res.sections.push(curSection);
+      }
+      else if (m3) { /* allowed in preamble */ }
+      else {
+        if (/^\s*>\s?/.test(line) && quoteLine === -1 && !curSection) quoteLine = idx;
+        if (/^\s*base url\s*:/i.test(line) && res.baseLine === -1 && !curSection) {
+          res.baseLine = idx;
+          var val = line.replace(/^\s*base url\s*:/i, '').trim();
+          res.base = val;
+        }
+        var md = line.match(/^\s*[-*]\s*\[([^\]]*)\]\(([^)\s]+)\)\s*:?\s*(.*)$/);
+        if (md) {
+          var item = { title: md[1].trim(), url: md[2].trim(), note: md[3].trim(), line: idx };
+          res.links.push(item);
+          if (curSection) curSection.items.push(item);
+        } else if (/^\s*[-*]\s*\S/.test(line) && curSection) {
+          res.syntax.push({ state: 'warn', text: 'Line ' + (idx + 1) + ' looks like a list item but is not a markdown link: <code>' + line.trim().slice(0, 60).replace(/[<>&]/g, '') + '</code>' });
+        } else if (curSection && line.trim() && !curSection.summary) {
+          curSection.summary = line.trim();
+        }
+      }
+    });
+
+    /* --- structural checks --- */
+    if (h1Count === 0) res.checks.push({ state: 'fail', text: 'No <b>H1</b>. It is the only required element: the first non-empty line must start with <code># </code>.' });
+    else if (h1Count > 1) res.checks.push({ state: 'fail', text: '<b>' + h1Count + ' H1 headings</b>. The spec allows exactly one; parsers use it as the title.' });
+    else if (firstNonEmpty !== h1Line) res.checks.push({ state: 'warn', text: 'The H1 is not the first non-empty line. Some parsers only look at line 1.' });
+    else res.checks.push({ state: 'pass', text: 'One <b>H1</b>: ' + String(res.h1).replace(/[<>&]/g, '') });
+
+    if (quoteLine === -1) res.checks.push({ state: 'warn', text: 'No <b>blockquote summary</b> (<code>&gt; …</code>) before the first section.' });
+    else res.checks.push({ state: 'pass', text: 'Blockquote summary on line ' + (quoteLine + 1) + '.' });
+
+    if (res.baseLine > -1) {
+      if (!/^https?:\/\/\S+$/i.test(res.base)) res.checks.push({ state: 'fail', text: 'The <b>Base URL</b> line is not an absolute URL: <code>' + String(res.base).slice(0, 60).replace(/[<>&]/g, '') + '</code>' });
+      else if (!/\/$/.test(res.base)) res.checks.push({ state: 'warn', text: 'Base URL has no trailing slash. Parsers append one, but write it explicitly so the file reads the same everywhere.' });
+      else res.checks.push({ state: 'pass', text: 'Base URL present: ' + String(res.base).replace(/[<>&]/g, '') });
+    } else {
+      res.checks.push({ state: 'info', text: 'No <b>Base URL</b> line. That is optional — but every link must then be absolute.' });
+    }
+
+    if (!res.sections.length) res.checks.push({ state: 'fail', text: 'No <b>H2 sections</b>. The file lists links under H2 headings; without them there is nothing for an agent to follow.' });
+    else res.checks.push({ state: 'pass', text: res.sections.length + ' H2 section' + (res.sections.length === 1 ? '' : 's') + '.' });
+
+    var empty = res.sections.filter(function (s) { return s.items.length === 0; });
+    if (empty.length) res.checks.push({ state: 'warn', text: '<b>' + empty[0].heading.replace(/[<>&]/g, '') + '</b>' + (empty.length > 1 ? ' and ' + (empty.length - 1) + ' more' : '') + ' has a heading but no links.' });
+
+    var opt = res.sections.filter(function (s) { return /^optional$/i.test(s.heading.trim()); });
+    if (opt.length) res.checks.push({ state: 'warn', text: '<code>## Optional</code> is from the old draft. v2.1 dropped the convention; rename it to what the section actually holds.' });
+
+    var nameCount = {}, dupName = null;
+    res.sections.forEach(function (s) {
+      var k = s.heading.trim().toLowerCase();
+      nameCount[k] = (nameCount[k] || 0) + 1;
+      if (nameCount[k] > 1 && !dupName) dupName = s.heading;
+    });
+    if (dupName) res.checks.push({ state: 'warn', text: 'Duplicate section heading: <b>' + dupName.replace(/[<>&]/g, '') + '</b>.' });
+
+    if (!res.links.length) res.checks.push({ state: 'fail', text: 'No markdown links found. Use <code>- [Title](url): note</code>.' });
+    else res.checks.push({ state: 'pass', text: res.links.length + ' link' + (res.links.length === 1 ? '' : 's') + ' parsed.' });
+
+    var emptyTitles = res.links.filter(function (l) { return !l.title; }).length;
+    if (emptyTitles) res.checks.push({ state: 'warn', text: emptyTitles + ' link' + (emptyTitles === 1 ? ' has' : 's have') + ' no title text. The name is what an agent decides from.' });
+
+    var relNoBase = res.links.filter(function (l) { return !/^https?:\/\//i.test(l.url) && !res.base; });
+    if (relNoBase.length) res.checks.push({ state: 'fail', text: relNoBase.length + ' relative link' + (relNoBase.length === 1 ? '' : 's') + ' with no <b>Base URL</b> line. They resolve against wherever the file was fetched from — usually a broken path.' });
+
+    var seen = {}, dupes = 0;
+    res.links.forEach(function (l) { if (seen[l.url]) dupes++; else seen[l.url] = 1; });
+    if (dupes) res.checks.push({ state: 'warn', text: dupes + ' duplicate link' + (dupes === 1 ? '' : 's') + '.' });
+
+    var htmlLinks = res.links.filter(function (l) { return /\.html?$/i.test(l.url); }).length;
+    if (htmlLinks) res.checks.push({ state: 'info', text: htmlLinks + ' link' + (htmlLinks === 1 ? '' : 's') + ' point at .html rather than a markdown twin. The spec expects LLM-friendly targets.' });
+
+    var words = text.split(/\s+/).filter(Boolean).length;
+    if (res.size > 40000) res.checks.push({ state: 'fail', text: 'The file is ' + fmtBytes(res.size) + '. That is bigger than a context budget for a summary — link the detail instead.' });
+    else if (res.size > 12000) res.checks.push({ state: 'warn', text: 'The file is ' + fmtBytes(res.size) + '. Large for a map; check that every link earns its line.' });
+    else res.checks.push({ state: 'pass', text: fmtBytes(res.size) + ' · ' + words + ' words · about ' + Math.round(text.length / 4) + ' tokens.' });
+
+    if (/example\.(com|org|net)/i.test(text)) res.checks.push({ state: 'info', text: 'The file still contains <b>example.com</b> — likely a template you forgot to edit.' });
+    if (/\bTODO\b|\blorem ipsum\b/i.test(text)) res.checks.push({ state: 'warn', text: 'Placeholder text (TODO or lorem ipsum) is still in the file.' });
+
+    /* syntax notes last: they are line-level detail, not the structural verdict */
+    res.checks = res.checks.concat(res.syntax);
+    return res;
+  }
+
+  function aRun() {
+    var raw = $('a-text').value;
+    if (!raw.trim()) {
+      $('a-stat').textContent = 'Paste a file first.';
+      $('a-checks').innerHTML = '<li class="info"><span class="ic">i</span><span>Nothing to audit yet.</span></li>';
+      $('a-score').textContent = '–';
+      $('a-ring').style.setProperty('--p', '0%');
+      $('a-struct').textContent = '—';
+      return;
+    }
+    var r = auditText(raw);
+    var score = scoreOf(r.checks);
+    AUDIT.score = score;
+    AUDIT.links = r.links.length;
+    checksHTML(r.checks, $('a-checks'));
+    paintRing($('a-ring'), $('a-score'), score);
+    var fails = r.checks.filter(function (c) { return c.state === 'fail'; }).length;
+    $('a-stat').textContent = fails ? fails + ' blocking issue' + (fails === 1 ? '' : 's') + ' · ' + r.links.length + ' links' : (r.checks.some(function (c) { return c.state === 'warn'; }) ? 'No blockers, a few fixes worth making.' : 'Clean. This file follows the v2.1 format.');
+    paintStructure(r);
+    refreshSummary();
+  }
+
+  function paintStructure(r) {
+    var host = $('a-struct');
+    if (!r.sections.length && !r.links.length) { host.textContent = '—'; return; }
+    var html = '';
+    if (r.h1) html += '<p><strong style="color:var(--text)">' + String(r.h1).replace(/[<>&]/g, '') + '</strong></p>';
+    if (r.base) html += '<p class="small muted">Base URL: ' + String(r.base).replace(/[<>&]/g, '') + '</p>';
+    html += '<div style="margin-top:8px;display:grid;gap:8px">';
+    r.sections.forEach(function (s) {
+      html += '<div style="border-left:3px solid var(--brand);padding-left:11px">' +
+        '<div style="font-weight:700;color:var(--text)">## ' + s.heading.replace(/[<>&]/g, '') + '</div>' +
+        (s.summary ? '<div class="small muted" style="margin:2px 0 4px">' + s.summary.slice(0, 110).replace(/[<>&]/g, '') + '</div>' : '') +
+        s.items.map(function (i) { return '<div class="small" style="color:var(--text-2);overflow-wrap:anywhere">· ' + (i.title || '(no title)').replace(/[<>&]/g, '') + ' <span class="muted">→ ' + i.url.replace(/[<>&]/g, '') + '</span></div>'; }).join('') +
+        '</div>';
+    });
+    html += '</div>';
+    host.innerHTML = html;
+  }
+
+  $('a-run').addEventListener('click', aRun);
+  $('a-text').addEventListener('input', function () { /* explicit run only */ });
+
+  $('a-sample-good').addEventListener('click', function () {
+    $('a-text').value = buildLLMS({
+      name: 'Acme Analytics',
+      summary: 'Self-hosted web analytics that stores no cookies.',
+      base: 'https://acme-analytics.dev/',
+      details: 'Acme Analytics runs on your own server. Canonical documentation is under /docs.',
+      sections: [
+        { heading: 'Documentation', summary: '', items: 'Getting started | https://acme-analytics.dev/docs/getting-started.md | Install in five minutes.\nAPI reference | https://acme-analytics.dev/docs/api.md | Endpoints and rate limits.' },
+        { heading: 'Policies', summary: '', items: 'Privacy | https://acme-analytics.dev/privacy.md' }
+      ]
+    });
+    aRun();
+  });
+
+  $('a-sample-bad').addEventListener('click', function () {
+    $('a-text').value = [
+      '# My Site',
+      '',
+      'Welcome to my website! Here you can find lots of great content.',
+      '',
+      '## Links',
+      '',
+      '- Home page',
+      '- [Pricing](/pricing)',
+      '- [Blog](https://example.com/blog.html)',
+      '- [Pricing](/pricing)',
+      '',
+      '## Optional',
+      '',
+      '- [Contact](https://example.com/contact.html)',
+      '',
+      '## Links',
+      ''
+    ].join('\n');
+    aRun();
+  });
+
+  $('a-clear').addEventListener('click', function () {
+    $('a-text').value = '';
+    $('a-checks').innerHTML = '<li class="info"><span class="ic">i</span><span>Nothing to audit yet.</span></li>';
+    $('a-score').textContent = '–'; $('a-ring').style.setProperty('--p', '0%');
+    $('a-stat').textContent = 'Paste a file and press Audit.'; $('a-struct').textContent = '—';
+    AUDIT.score = null; AUDIT.links = 0; refreshSummary();
+  });
+
+  /* =====================================================================
+     3 · ROBOTS.TXT CHECKER
+     ===================================================================== */
+  var BOTS = [
+    { t: 'GPTBot', op: 'OpenAI', cls: 'training', what: 'Training corpus for OpenAI models' },
+    { t: 'OAI-SearchBot', op: 'OpenAI', cls: 'search', what: 'Index for ChatGPT search answers' },
+    { t: 'ChatGPT-User', op: 'OpenAI', cls: 'user', what: 'Live fetch a person triggered' },
+    { t: 'ClaudeBot', op: 'Anthropic', cls: 'training', what: 'Training corpus for Claude' },
+    { t: 'Claude-SearchBot', op: 'Anthropic', cls: 'search', what: 'Index for Claude search results' },
+    { t: 'Claude-User', op: 'Anthropic', cls: 'user', what: 'Live fetch a person triggered' },
+    { t: 'PerplexityBot', op: 'Perplexity', cls: 'search', what: 'Index for Perplexity answers' },
+    { t: 'Perplexity-User', op: 'Perplexity', cls: 'user', what: 'Live fetch (documented to ignore robots.txt)' },
+    { t: 'Google-Extended', op: 'Google', cls: 'training', what: 'Gemini training opt-out token (no crawl of its own)' },
+    { t: 'Applebot-Extended', op: 'Apple', cls: 'training', what: 'Apple foundation-model training token' },
+    { t: 'meta-externalagent', op: 'Meta', cls: 'training', what: 'Meta AI training and indexing crawler' },
+    { t: 'meta-webindexer', op: 'Meta', cls: 'search', what: 'Meta AI search index and citations' },
+    { t: 'Amazonbot', op: 'Amazon', cls: 'training', what: 'Amazon product and model improvement' },
+    { t: 'CCBot', op: 'Common Crawl', cls: 'training', what: 'Open training corpus' },
+    { t: 'MistralAI-User', op: 'Mistral', cls: 'user', what: 'Live fetch a person triggered' }
+  ];
+  var CLS_LABEL = { training: 'Training', search: 'AI search', user: 'User fetch' };
+
+  function parseRobots(text) {
+    var lines = String(text || '').replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n').split('\n');
+    var groups = [], cur = null, lastWasAgent = false, bad = [];
+    lines.forEach(function (raw, idx) {
+      var line = raw.replace(/#.*/, '').trim();
+      if (!line) return;
+      var m = line.match(/^([A-Za-z][A-Za-z-]*)\s*:\s*(.*)$/);
+      if (!m) { bad.push({ line: idx + 1, text: raw.trim() }); return; }
+      var field = m[1].toLowerCase(), value = m[2].trim();
+      if (field === 'user-agent' || field === 'useragent') {
+        if (!cur || !lastWasAgent) { cur = { agents: [], rules: [], line: idx + 1 }; groups.push(cur); }
+        if (value) cur.agents.push(value.toLowerCase());
+        lastWasAgent = true;
+      } else if (field === 'allow' || field === 'disallow') {
+        if (!cur) { cur = { agents: ['*'], rules: [], line: idx + 1, orphan: true }; groups.push(cur); }
+        if (value !== '') {
+          var p = value;
+          if (!/^[/*]/.test(p)) { p = '/' + p; }
+          cur.rules.push({ type: field, path: p, line: idx + 1 });
+        }
+        lastWasAgent = false;
+      } else {
+        lastWasAgent = false;
+      }
+    });
+    return { groups: groups, bad: bad };
+  }
+
+  function ruleRegex(p) {
+    var s = p, anchored = false;
+    if (s.slice(-1) === '$') { anchored = true; s = s.slice(0, -1); }
+    var body = escRe(s).replace(/\\\*/g, '.*');
+    return new RegExp('^' + body + (anchored ? '$' : ''));
+  }
+
+  function evalPath(rules, path) {
+    var best = null;
+    rules.forEach(function (r) {
+      var re;
+      try { re = ruleRegex(r.path); } catch (e) { return; }
+      if (!re.test(path)) return;
+      var len = r.path.length;
+      if (!best || len > best.len || (len === best.len && r.type === 'allow')) {
+        best = { len: len, type: r.type, path: r.path };
+      }
+    });
+    return best;
+  }
+
+  function rulesFor(parsed, token) {
+    var tk = token.toLowerCase();
+    /* RFC 9309: a crawler uses the most specific group that names it. Groups naming
+       both the token and '*' still belong to the token. Never merge '*' with it. */
+    var exact = parsed.groups.filter(function (g) { return g.agents.indexOf(tk) > -1; });
+    var wildcard = parsed.groups.filter(function (g) { return g.agents.indexOf('*') > -1 && g.agents.indexOf(tk) === -1; });
+    var use = exact.length ? exact : wildcard;
+    var rules = [];
+    use.forEach(function (g) { rules = rules.concat(g.rules); });
+    return { rules: rules, source: exact.length ? 'own' : (wildcard.length ? 'wildcard' : 'none'), groups: use };
+  }
+
+  function normalizePath(p) {
+    var v = String(p || '/').trim();
+    if (!v) return '/';
+    if (!/^\//.test(v)) v = '/' + v;
+    return v;
+  }
+
+  var ROB = { blockedSearch: 0, score: null, intent: 'max' };
+
+  function rRun() {
+    var text = $('r-text').value;
+    var path = normalizePath($('r-path').value);
+    if (!text.trim()) {
+      $('r-stat').textContent = 'Paste a robots.txt first.';
+      $('r-bots').innerHTML = '';
+      $('r-band').innerHTML = '';
+      $('r-score').textContent = '–';
+      $('r-ring').style.setProperty('--p', '0%');
+      return;
+    }
+    var parsed = parseRobots(text);
+    var rows = BOTS.map(function (b) {
+      var rf = rulesFor(parsed, b.t);
+      var hit = evalPath(rf.rules, path);
+      var blocked = !!(hit && hit.type === 'disallow');
+      return { bot: b, hit: hit, blocked: blocked, source: rf.source, ruleCount: rf.rules.length };
+    });
+
+    var search = rows.filter(function (r) { return r.bot.cls === 'search'; });
+    var training = rows.filter(function (r) { return r.bot.cls === 'training'; });
+    var blockedSearch = search.filter(function (r) { return r.blocked; });
+    var blockedTraining = training.filter(function (r) { return r.blocked; });
+    ROB.blockedSearch = blockedSearch.length;
+
+    var html = '';
+    rows.forEach(function (r) {
+      var status = r.blocked
+        ? '<span class="st no">Blocked</span>'
+        : (r.source === 'none' ? '<span class="st na">Allowed · no rules</span>' : '<span class="st ok">Allowed</span>');
+      var via = r.source === 'own' ? 'own group' : (r.source === 'wildcard' ? 'via User-agent: *' : 'no rules apply');
+      var match = r.hit ? '<span class="bc-rule">' + r.hit.type + ': ' + r.hit.path.replace(/[<>&]/g, '') + '</span>' : '';
+      html += '<div class="bot-row">' +
+        '<div class="bn">' + r.bot.t + '<small>' + r.bot.op + ' · ' + r.bot.what + '</small></div>' +
+        '<div class="bc">' + CLS_LABEL[r.bot.cls] + ' <span class="bc-via">· ' + via + '</span>' + match + '</div>' +
+        '<div>' + status + '</div>' +
+        '</div>';
+    });
+    $('r-bots').innerHTML = html;
+
+    /* headline band */
+    var band = $('r-band');
+    var core = ['OAI-SearchBot', 'Claude-SearchBot', 'PerplexityBot'];
+    var coreBlocked = rows.filter(function (r) { return core.indexOf(r.bot.t) > -1 && r.blocked; });
+    var msg, kind, icon;
+    if (coreBlocked.length === core.length) {
+      kind = 'bad'; icon = '🚫';
+      msg = ['Every AI answer engine is shut out', 'ChatGPT, Claude and Perplexity are all blocked at <code>' + path + '</code>. You will not be cited in their answers. If that is deliberate, fine — if a plugin did it, this is the bug.'];
+    } else if (coreBlocked.length > 0) {
+      kind = 'warnb'; icon = '⚠️';
+      msg = [coreBlocked.length + ' of 3 answer engines blocked', 'Blocked: ' + coreBlocked.map(function (r) { return '<b>' + r.bot.t + '</b>'; }).join(', ') + '. The others can still cite <code>' + path + '</code>.'];
+    } else {
+      kind = 'good'; icon = '✓';
+      msg = ['AI answer engines can read this page', 'OAI-SearchBot, Claude-SearchBot and PerplexityBot are all allowed at <code>' + path + '</code>. Training crawlers are ' + (blockedTraining.length ? blockedTraining.length + ' blocked, ' + (training.length - blockedTraining.length) + ' allowed' : 'all allowed') + '.'];
+    }
+    band.innerHTML = '<div class="summary-band ' + kind + '"><span class="si" aria-hidden="true">' + icon + '</span><div><h4>' + msg[0] + '</h4><p>' + msg[1] + '</p></div></div>';
+
+    /* score: 100 if all three search bots allowed, minus per blocked, minus syntax problems */
+    var score = 100 - coreBlocked.length * 28 - Math.min(3, parsed.bad.length) * 6;
+    if (!parsed.groups.length) score = 0;
+    score = Math.max(0, Math.min(100, score));
+    ROB.score = score;
+    paintRing($('r-ring'), $('r-score'), score);
+    $('r-stat').textContent = parsed.groups.length + ' group' + (parsed.groups.length === 1 ? '' : 's') + ' · ' + blockedSearch.length + '/' + search.length + ' AI search crawlers blocked'
+      + (parsed.bad.length ? ' · ' + parsed.bad.length + ' unreadable line' + (parsed.bad.length === 1 ? '' : 's') : '');
+
+    if (parsed.bad.length) {
+      $('r-stat').textContent += ' — line ' + parsed.bad[0].line + ' is not a rule';
+    }
+
+    renderSnippet();
+    refreshSummary();
+  }
+
+  var SNIPPETS = {
+    max: {
+      note: 'Every crawler allowed. Add your private paths (/admin/, /cart/) under the <code>*</code> group.',
+      text: function () { return [
+        '# Everything may read the site, including AI crawlers.',
+        'User-agent: *',
+        'Allow: /',
+        '# Disallow: /admin/',
+        '',
+        'Sitemap: https://your-site.com/sitemap.xml',
+        '',
+        '# Optional but useful: a curated map for agents.',
+        '# https://your-site.com/llms.txt'
+      ].join('\n'); }
+    },
+    split: {
+      note: 'Cited everywhere, opted out of training. The two decisions are independent at every operator.',
+      text: function () { return [
+        '# AI search and citations: allowed.',
+        'User-agent: OAI-SearchBot',
+        'Allow: /',
+        '',
+        'User-agent: Claude-SearchBot',
+        'Allow: /',
+        '',
+        'User-agent: Claude-User',
+        'Allow: /',
+        '',
+        'User-agent: PerplexityBot',
+        'Allow: /',
+        '',
+        'User-agent: meta-webindexer',
+        'Allow: /',
+        '',
+        '# Model training: opted out.',
+        'User-agent: GPTBot',
+        'Disallow: /',
+        '',
+        'User-agent: ClaudeBot',
+        'Disallow: /',
+        '',
+        'User-agent: CCBot',
+        'Disallow: /',
+        '',
+        'User-agent: meta-externalagent',
+        'Disallow: /',
+        '',
+        'User-agent: Google-Extended',
+        'Disallow: /',
+        '',
+        'User-agent: Applebot-Extended',
+        'Disallow: /',
+        '',
+        'User-agent: Amazonbot',
+        'Disallow: /'
+      ].join('\n'); }
+    },
+    none: {
+      note: 'No AI access at all. This also removes you from AI answers and from the citation traffic they send.',
+      text: function () { return [
+        '# No AI crawler may read the site.',
+        'User-agent: GPTBot',
+        'Disallow: /',
+        '',
+        'User-agent: OAI-SearchBot',
+        'Disallow: /',
+        '',
+        'User-agent: ChatGPT-User',
+        'Disallow: /',
+        '',
+        'User-agent: ClaudeBot',
+        'Disallow: /',
+        '',
+        'User-agent: Claude-SearchBot',
+        'Disallow: /',
+        '',
+        'User-agent: PerplexityBot',
+        'Disallow: /',
+        '',
+        'User-agent: Google-Extended',
+        'Disallow: /',
+        '',
+        'User-agent: Applebot-Extended',
+        'Disallow: /',
+        '',
+        'User-agent: meta-externalagent',
+        'Disallow: /',
+        '',
+        'User-agent: CCBot',
+        'Disallow: /'
+      ].join('\n'); }
+    }
+  };
+
+  function renderSnippet() {
+    var s = SNIPPETS[ROB.intent];
+    $('r-snippet').textContent = s.text();
+    $('r-intent-note').innerHTML = s.note;
+    $('r-snippet-note').textContent = ROB.intent === 'split' ? 'Search allowed · training blocked' : ROB.intent === 'max' ? 'All crawlers allowed' : 'All AI crawlers blocked';
+  }
+
+  ALL('[data-intent]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      ALL('[data-intent]').forEach(function (o) { o.setAttribute('aria-pressed', String(o === btn)); });
+      ROB.intent = btn.getAttribute('data-intent');
+      renderSnippet();
+    });
+  });
+
+  $('r-copy').addEventListener('click', function () { copyText($('r-snippet').textContent, this); });
+  $('r-run').addEventListener('click', rRun);
+  $('r-text').addEventListener('input', function () { /* explicit run only */ });
+  $('r-path').addEventListener('change', function () { if ($('r-text').value.trim()) rRun(); });
+
+  $('r-sample-shop').addEventListener('click', function () {
+    $('r-text').value = [
+      '# Example: a shop that blocked "AI" with a plugin',
+      'User-agent: *',
+      'Disallow: /wp-admin/',
+      'Allow: /wp-admin/admin-ajax.php',
+      'Disallow: /cart/',
+      'Disallow: /checkout/',
+      '',
+      'User-agent: GPTBot',
+      'Disallow: /',
+      '',
+      'User-agent: CCBot',
+      'Disallow: /',
+      '',
+      'User-agent: Google-Extended',
+      'Disallow: /',
+      '',
+      'Sitemap: https://shop.example.com/sitemap.xml'
+    ].join('\n');
+    rRun();
+  });
+
+  $('r-sample-wall').addEventListener('click', function () {
+    $('r-text').value = [
+      '# Example: a blanket block that also killed the search crawlers',
+      'User-agent: *',
+      'Disallow: /',
+      '',
+      'User-agent: OAI-SearchBot',
+      'Disallow: /',
+      '',
+      'User-agent: PerplexityBot',
+      'Disallow: /'
+    ].join('\n');
+    rRun();
+  });
+
+  $('r-load-ours').addEventListener('click', function () {
+    var btn = this, orig = btn.textContent;
+    btn.textContent = 'Loading…';
+    fetch('robots.txt', { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+      .then(function (t) {
+        $('r-text').value = t;
+        btn.textContent = orig;
+        rRun();
+      })
+      .catch(function () {
+        btn.textContent = 'Could not load — paste it';
+        setTimeout(function () { btn.textContent = orig; }, 2200);
+      });
+  });
+
+  /* =====================================================================
+     SHARED SUMMARY CARD (also read by report-share.js)
+     ===================================================================== */
+  var SUMMARY_READY = { GEN: false, AUDIT: false, ROB: false };
+  function refreshSummary() {
+    var score = null, links = '—', blocked = '—', verdict = '–';
+    if (currentTab === 'panel-gen') {
+      if (GEN.score !== null) { score = GEN.score; links = GEN.links; }
+      verdict = score === null ? '–' : score >= 85 ? 'Publish it' : score >= 60 ? 'Fix, then publish' : 'Not ready';
+    } else if (currentTab === 'panel-audit') {
+      if (AUDIT.score !== null) { score = AUDIT.score; links = AUDIT.links; }
+      verdict = score === null ? '–' : score >= 85 ? 'Spec-compliant' : score >= 60 ? 'Mostly compliant' : 'Needs work';
+    } else {
+      if (ROB.score !== null) { score = ROB.score; blocked = ROB.blockedSearch + ' of 4'; }
+      verdict = score === null ? '–' : score >= 85 ? 'AI readable' : score >= 60 ? 'Partly readable' : 'Hidden from AI';
+    }
+    $('sum-score').textContent = score === null ? '–' : score + ' / 100';
+    $('sum-links').textContent = links;
+    $('sum-blocked').textContent = blocked;
+    $('sum-verdict').textContent = verdict;
+  }
+
+  /* ---------------- boot ---------------- */
+  renderSections(PRESETS.saas.sections);
+  genRun();
+  renderSnippet();
+  refreshSummary();
+})();
+</script>
+<script src="https://jwrkh0943-ctrl.github.io/report-share.js" data-lang="en" data-cta-href="https://www.make.com/en/register?pc=rkh0943" data-cta-label="Automate the rebuild" data-cta-note="Affiliate partner"></script>
+</body>
+</html>
