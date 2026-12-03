@@ -1,6 +1,6 @@
 # AI Calc Lab (`aicalc`)
 
-Five browser-only calculators: four that turn AI subscription credits into money, and one that prices the manual work a workflow should be doing instead.
+Seven browser-only calculators: six that turn AI subscription credits into money, and one that prices the manual work a workflow should be doing instead.
 
 | Page | Question it answers |
 | --- | --- |
@@ -9,6 +9,8 @@ Five browser-only calculators: four that turn AI subscription credits into money
 | `ai-shorts-clipper-calculator.html` | OpusClip vs Vizard vs Klap at your long-form hours and clip count |
 | `ai-video-gen-calculator.html` | Runway vs Kling vs Google per generated second; Sora 2 kept as a retired reference |
 | `llm-api-token-calculator.html` | 17 models from OpenAI, Anthropic and Google on your input/output tokens, cache and batch |
+| `heygen-vs-did-cost-calculator.html` | HeyGen credits vs D-ID minutes for your monthly avatar video volume, with the 15-second rounding and the cheapest plan on each |
+| `elevenlabs-character-cost-calculator.html` | Characters per video into ElevenLabs credits, the plan that covers the month, and cost per finished minute including dubbing |
 | `b2b-automation-roi.html` | Manual hours vs a Make workflow: credits, annual cost, net saving, payback and ROI |
 
 ## How it is built
