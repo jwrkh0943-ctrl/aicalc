@@ -16,6 +16,16 @@
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/css/style.css?v=5">
+<style>
+@media (max-width: 720px) {
+  .calc-wrap { grid-template-columns: minmax(0, 1fr); }
+  .calc-wrap > * { min-width: 0; }
+  .card, .calc-card { min-width: 0; }
+  .seg { flex-wrap: wrap; }
+  .seg button { min-width: 0; flex: 1 1 45%; white-space: normal; }
+  .result-tbl td { white-space: normal; }
+}
+</style>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
