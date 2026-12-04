@@ -772,11 +772,17 @@
         " less a month than sending it fresh. Nothing to break even on.";
     } else {
       beTitle.textContent = "Caching pays above " + be.toFixed(1) + "% cache hits on " + best.name;
-      var atBreak = A.cost({ requests: p.requests, inputTokens: p.inputTokens, outputTokens: p.outputTokens, prefixPct: p.prefixPct, hitPct: be, retention: p.retention, batch: p.batch, claudeTokenizer: p.claudeTokenizer }, best.model);
-      beBody.textContent = "At your " + p.hitPct + "% hit rate the prefix saves " + money(Math.max(0, best.saving)) +
-        " a month. Below " + be.toFixed(1) + "% the " + USD2.format(best.writePrice) + " write premium on each cache miss outweighs the " +
-        USD2.format(best.model.read) + " read price, and you would pay " + money(Math.max(0, -best.saving) + Math.max(0, atBreak.withCache - atBreak.withoutCache)) +
-        " more than not caching at all.";
+      var writePrice = best.writePrice;
+      var readPrice = best.model.read;
+      var freshPrice = best.model.input;
+      var atZero = A.cost({ requests: p.requests, inputTokens: p.inputTokens, outputTokens: p.outputTokens, prefixPct: p.prefixPct, hitPct: 0, retention: p.retention, batch: p.batch, claudeTokenizer: p.claudeTokenizer }, best.model);
+      var penalty = atZero.withCache - atZero.withoutCache;
+      beBody.textContent = "At your " + p.hitPct + "% hit rate the prefix " +
+        (best.saving >= 0 ? "saves " + money(best.saving) : "costs " + money(-best.saving)) +
+        " a month against sending it fresh. A write is " + USD2.format(writePrice) + " per 1M tokens against " +
+        USD2.format(freshPrice) + " for a fresh token, while a hit costs " + USD2.format(readPrice) +
+        ", so below " + be.toFixed(1) + "% the extra paid on misses outweighs what the hits save: at 0% hits the same traffic would cost " +
+        money(penalty) + " more than not caching at all.";
     }
 
     var summary = best.name + " is the cheapest at " + money(best.withCache) + " a month for " +
