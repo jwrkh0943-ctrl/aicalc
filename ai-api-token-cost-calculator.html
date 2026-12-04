@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI API Token &amp; Prompt Caching Cost Calculator 2026 | GPT vs Claude vs Gemini</title>
+<meta name="description" content="Enter your monthly requests, tokens per request, cacheable system prompt and cache hit rate: see the real monthly bill for GPT-6.2, Claude 5.5 and Gemini 4 with prompt caching and batch pricing applied. Prices read from the official OpenAI, Anthropic and Google pages on December 4, 2026.">
+<link rel="canonical" href="https://jwrkh0943-ctrl.github.io/aicalc/ai-api-token-cost-calculator.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#3355ff">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AI Calc Lab">
+<meta property="og:title" content="AI API Token &amp; Prompt Caching Cost Calculator 2026">
+<meta property="og:description" content="Requests, tokens, cache hits and batch discounts in one model: the monthly bill for 19 models from OpenAI, Anthropic and Google, and the cache hit rate at which caching starts to pay.">
+<meta property="og:url" content="https://jwrkh0943-ctrl.github.io/aicalc/ai-api-token-cost-calculator.html">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css?v=5">
+<style>
+@media (max-width: 720px) {
+  .calc-wrap { grid-template-columns: minmax(0, 1fr); }
+  .calc-wrap > * { min-width: 0; }
+  .card, .calc-card { min-width: 0; }
+  .seg { flex-wrap: wrap; }
+  .seg button { min-width: 0; flex: 1 1 45%; white-space: normal; }
+  .result-tbl td { white-space: normal; }
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "AI API Token & Prompt Caching Cost Calculator",
+  "url": "https://jwrkh0943-ctrl.github.io/aicalc/ai-api-token-cost-calculator.html",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Any browser",
+  "inLanguage": "en",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "description": "Calculates the monthly API bill for OpenAI GPT-6.2, Anthropic Claude 5.5 and Google Gemini 4 from monthly request count, average input and output tokens, the share of input that is a cacheable system prompt, the cache hit rate, cache retention tier and batch pricing."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "Why is my bill higher than the price per million tokens suggests?", "acceptedAnswer": {"@type": "Answer", "text": "Because output tokens cost five times input on almost every current model, and because the system prompt is re-sent with every request. 300,000 requests carrying a 6,000-token input and a 700-token answer is 1.8 billion input tokens and 210 million output tokens a month — $5,700 on GPT-6.2 Sol at list price, not the few hundred dollars a headline rate implies."}},
+    {"@type": "Question", "name": "Does prompt caching always save money?", "acceptedAnswer": {"@type": "Answer", "text": "No. A cache write costs more than a fresh input token — 1.25x on GPT-6.2 Sol and Claude Sonnet 5.5, 2x for Anthropic's one-hour cache — and a cache read costs far less. Caching therefore only pays above a break-even hit rate: 20.8% on GPT-6.2 Sol and Claude Sonnet 5.5, 21.7% on Claude Haiku 5.5. Below that, the writes cost more than the reads save, and a page of unique text per request saves nothing at all."}},
+    {"@type": "Question", "name": "How much does the batch API really cut?", "acceptedAnswer": {"@type": "Answer", "text": "Half, on all three vendors: OpenAI lists batch prices at exactly 50% of standard, Anthropic's Batch API applies a flat 50% discount to input and output, and Google's Batch API is 50% of the interactive price with a 24-hour target turnaround. The discounts stack with caching, so a batch job over a cached document gets both."}},
+    {"@type": "Question", "name": "Which model is cheapest for a chat product in December 2026?", "acceptedAnswer": {"@type": "Answer", "text": "At the default volume — 300,000 requests, 6,000 input and 700 output tokens each, 60% of the input cacheable at an 80% hit rate — GPT-6 Luna at $0.10 / $0.50 comes to about $213 a month, Claude Haiku 5.5 to about $276 and Gemini 3.1 Flash-Lite to about $517. On the flagships the same traffic costs $4,166 on GPT-6.2 Sol, $5,416 on Claude Sonnet 5.5 with its newer tokenizer, and $7,253 on Gemini 4 Carbon after the December 1 doubling."}},
+    {"@type": "Question", "name": "Why do Claude models need a token adjustment?", "acceptedAnswer": {"@type": "Answer", "text": "Anthropic's own pricing page states that Claude 4.7 and later use a new tokenizer that produces about 30% more tokens for the same text. A prompt that costs 6,000 tokens on GPT-6.2 or on Claude Sonnet 4.6 costs roughly 7,800 tokens on Claude Sonnet 5.5. The calculator applies that factor to the Claude 4.7-and-later models by default; switch it off to compare raw token prices only."}},
+    {"@type": "Question", "name": "Do cached reads count against my rate limit?", "acceptedAnswer": {"@type": "Answer", "text": "Yes on all three. Caching reduces the price of the tokens, not the number of them: a cache read is still an input token for throughput and rate-limit accounting, and the vendor's minimum cacheable prefix still applies — 1,024 tokens on OpenAI's GPT-5.6-and-later models, 512 on the current Claude Sonnet, Opus, Haiku and Fable models, and 4,096 on Claude Haiku 4.5. Shorter prompts cannot be cached at all."}}
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "All free tools", "item": "https://jwrkh0943-ctrl.github.io/"},
+    {"@type": "ListItem", "position": 2, "name": "AI Calc Lab", "item": "https://jwrkh0943-ctrl.github.io/aicalc/"},
+    {"@type": "ListItem", "position": 3, "name": "AI API token &amp; caching cost calculator", "item": "https://jwrkh0943-ctrl.github.io/aicalc/ai-api-token-cost-calculator.html"}
+  ]
+}
+</script>
+  <script async src="https://jwrkh0943-ctrl.github.io/ga4.js"></script>
+</head>
+<body data-page="apitokens">
+<a class="skip-link" href="#calc">Skip to the calculator</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="AI Calc Lab home">
+      <span class="brand-mark" aria-hidden="true">Σ</span>
+      <span class="brand-name">AI Calc <span>Lab</span></span>
+    </a>
+    <nav class="nav" aria-label="Calculators">
+      <a href="ai-api-token-cost-calculator.html" aria-current="page">API tokens &amp; caching</a>
+      <a href="llm-api-token-calculator.html">LLM tokens</a>
+      <a href="heygen-vs-did-cost-calculator.html">Avatar video</a>
+      <a href="elevenlabs-character-cost-calculator.html">ElevenLabs credits</a>
+      <a href="b2b-automation-roi.html">Workflow ROI</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Switch to dark mode">☾</button>
+  </div>
+</header>
+
+<main class="page">
+  <section class="hero">
+    <span class="eyebrow">API cost · prices checked December 4, 2026</span>
+    <h1>AI API token &amp; prompt caching cost calculator</h1>
+    <p class="hero-sub">A bill is not a price per million tokens: it is your request count, the system prompt you re-send every time, how often that prompt hits the cache, and how much the model writes back. Enter those four things to price 19 models from OpenAI, Anthropic and Google on the same traffic — with cache writes, cache reads and the 50% batch tier where the vendor publishes them.</p>
+    <div class="hero-meta">
+      <span>19 models · 3 vendors</span>
+      <span>Cache write, read and batch included</span>
+      <span>No sign-up · runs in your browser</span>
+    </div>
+  </section>
+
+  <div class="banner">
+    <span class="pulse" aria-hidden="true"></span>
+    <span><strong>In effect now:</strong> Gemini 4 Carbon and 4 Argon doubled to $4 / $20 per 1M tokens on December 1, 2026. Gemini 3.8 Flash stays at $0.75 / $3.75 until December 31, then doubles, and Gemini 4 Argon stops accepting new selections on December 15.</span>
+  </div>
+
+  <section class="section" id="calc">
+    <div class="calc-wrap">
+      <form class="card calc-card" id="ac-form" onsubmit="return false">
+        <h2>Your traffic and prompt shape</h2>
+        <p class="calc-sub">Defaults: a chat or agent product at 300,000 requests a month, a 6,000-token input and a 700-token answer, with 60% of the input a fixed system prompt.</p>
+
+        <div class="field">
+          <label for="ac-requests">Requests per month <span class="hint">in thousands</span></label>
+          <div class="input-row">
+            <input id="ac-requests" type="number" min="0" max="100000" step="10" value="300" inputmode="numeric" aria-label="Requests per month in thousands">
+            <span class="unit">K requests</span>
+          </div>
+          <div class="chips" id="ac-presets" role="group" aria-label="Request volume presets">
+            <button type="button" class="chip" data-value="30">30K</button>
+            <button type="button" class="chip" data-value="100">100K</button>
+            <button type="button" class="chip" data-value="300" aria-pressed="true">300K</button>
+            <button type="button" class="chip" data-value="1000">1M</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="ac-input">Input tokens per request <span class="hint">including the system prompt</span></label>
+          <div class="input-row">
+            <input id="ac-input" type="number" min="0" max="1000000" step="100" value="6000" inputmode="numeric" aria-label="Average input tokens per request">
+            <span class="unit">tokens</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="ac-output">Output tokens per request <span class="hint">the answer</span></label>
+          <div class="input-row">
+            <input id="ac-output" type="number" min="0" max="1000000" step="50" value="700" inputmode="numeric" aria-label="Average output tokens per request">
+            <span class="unit">tokens</span>
+          </div>
+          <p class="field-note">Chat answers usually run at 10 to 20% of input. Agent and coding traffic often writes more than it reads.</p>
+        </div>
+
+        <div class="field">
+          <label for="ac-prefix">Cacheable prefix <span class="hint">percent of input</span></label>
+          <div class="input-row">
+            <input id="ac-prefix" type="number" min="0" max="100" step="5" value="60" inputmode="numeric" aria-label="Percent of input tokens that form a cacheable prefix">
+            <span class="unit">% of input</span>
+          </div>
+          <p class="field-note">The part that is identical across requests: system prompt, tool definitions, a fixed document, a code repository. It must clear the vendor's minimum — 1,024 tokens on OpenAI's GPT-5.6-and-later models, 512 on the current Claude Sonnet, Opus, Haiku and Fable models, 4,096 on Claude Haiku 4.5.</p>
+        </div>
+
+        <div class="field">
+          <label for="ac-hit">Cache hit rate <span class="hint">percent of the prefix</span></label>
+          <div class="input-row">
+            <input id="ac-hit" type="number" min="0" max="100" step="5" value="80" inputmode="numeric" aria-label="Percent of the cacheable prefix served from cache">
+            <span class="unit">% hit</span>
+          </div>
+          <p class="field-note">Low-miss traffic inside the retention window runs 80 to 95%. Anything above the break-even rate shown under the result saves money; below it, the write premium loses money.</p>
+        </div>
+
+        <div class="field">
+          <label>Cache retention tier</label>
+          <div class="seg" id="ac-retention" role="group" aria-label="Cache retention tier">
+            <button type="button" data-val="short" aria-pressed="true">Short (30 min / 5 min)</button>
+            <button type="button" data-val="long" aria-pressed="false">Long (12 h / 1 h)</button>
+          </div>
+          <p class="field-note">OpenAI prices 30-minute and 12-hour retention; Anthropic prices 5-minute and 1-hour. Google's implicit cache reads are the same either way and carry no write charge.</p>
+        </div>
+
+        <div class="field">
+          <label for="ac-batch" style="align-items:center;gap:10px">
+            <span>Apply the 50% batch tier</span>
+            <input id="ac-batch" type="checkbox" style="width:18px;height:18px;accent-color:var(--brand)">
+          </label>
+          <p class="field-note">All three vendors price batch work at half rate for a slower, asynchronous turnaround (24 hours at Google). Right for backfills and nightly evals, wrong for anything a user waits on.</p>
+        </div>
+
+        <div class="field">
+          <label for="ac-tokenizer" style="align-items:center;gap:10px">
+            <span>Apply Claude's +30% tokenizer</span>
+            <input id="ac-tokenizer" type="checkbox" checked style="width:18px;height:18px;accent-color:var(--brand)">
+          </label>
+          <p class="field-note">Anthropic documents that Claude 4.7 and later produce about 30% more tokens for the same text than earlier models. Switch it off to compare the raw per-token prices side by side.</p>
+        </div>
+
+        <div class="calc-actions">
+          <button type="button" class="btn btn-ghost btn-sm" id="ac-copy">Copy result</button>
+          <a class="btn btn-primary btn-sm" href="#prices">Full price table</a>
+        </div>
+        <pre id="ac-summary" class="sr-only" aria-live="polite"></pre>
+      </form>
+
+      <div>
+        <div class="card result-card">
+          <div class="result-head">
+            <div>
+              <div class="rh-label">Cheapest monthly bill</div>
+              <div class="rh-value num" id="ac-best">—</div>
+              <div class="rh-sub" id="ac-best-sub">—</div>
+            </div>
+            <span class="best-badge">✓ <span id="ac-best-name">—</span></span>
+          </div>
+          <div class="result-body">
+            <dl class="kpis">
+              <div class="kpi"><dt>Input tokens / month</dt><dd id="ac-kpi-input">—</dd></div>
+              <div class="kpi"><dt>Output tokens / month</dt><dd id="ac-kpi-output">—</dd></div>
+              <div class="kpi"><dt>Caching saves, cheapest model</dt><dd id="ac-kpi-save">—</dd></div>
+            </dl>
+            <div id="ac-vendor" class="seg" role="group" aria-label="Filter by vendor" style="margin:6px 0 8px">
+              <button type="button" data-val="all" aria-pressed="true">All</button>
+              <button type="button" data-val="OpenAI" aria-pressed="false">OpenAI</button>
+              <button type="button" data-val="Anthropic" aria-pressed="false">Anthropic</button>
+              <button type="button" data-val="Google" aria-pressed="false">Google</button>
+            </div>
+            <table class="result-tbl">
+              <thead><tr><th scope="col">Model</th><th scope="col" style="text-align:right">Monthly</th></tr></thead>
+              <tbody id="ac-rows"></tbody>
+            </table>
+          </div>
+          <div class="result-foot">
+            <span id="ac-foot">—</span>
+            <span>Official vendor prices, Dec 4 2026 · USD per 1M tokens</span>
+          </div>
+        </div>
+
+        <div class="callout info" style="margin-top:14px">
+          <span class="ci" aria-hidden="true">⚖️</span>
+          <div>
+            <h3 id="ac-be-title">Caching break-even</h3>
+            <p id="ac-be-body">Enter your volumes to see the hit rate at which caching starts to pay.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="prices">
+    <div class="section-head">
+      <h2>Every model in the calculator, at list price</h2>
+      <p>USD per 1,000,000 tokens, standard tier before tax, read from the vendor's own page on December 4, 2026. Cache write is the short and long retention tier each vendor publishes; Gemini has no write charge on its implicit cache. Batch is exactly half on all three.</p>
+    </div>
+    <div class="table-wrap">
+      <table class="data">
+        <caption>Standard prices · checked December 4, 2026 · USD per 1M tokens</caption>
+        <thead>
+          <tr>
+            <th scope="col">Vendor</th><th scope="col">Model</th>
+            <th class="n" scope="col">Input</th><th class="n" scope="col">Output</th>
+            <th class="n" scope="col">Cache read</th><th class="n" scope="col">Cache write</th>
+            <th class="n" scope="col">Batch in / out</th><th scope="col">Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>OpenAI</td><td class="rowlabel">gpt-6.2-sol</td><td class="n">$2.00</td><td class="n">$10.00</td><td class="n">$0.10</td><td class="n">$2.50 / $5.00</td><td class="n">$1.00 / $5.00</td><td><small>Flagship. Long context $4 / $15</small></td></tr>
+          <tr><td>OpenAI</td><td class="rowlabel">gpt-6.2-astra</td><td class="n">$8.00</td><td class="n">$40.00</td><td class="n">$0.40</td><td class="n">$10.00 / $20.00</td><td class="n">$4.00 / $20.00</td><td><small>Most expensive current tier</small></td></tr>
+          <tr><td>OpenAI</td><td class="rowlabel">gpt-6.1-terra</td><td class="n">$1.00</td><td class="n">$5.00</td><td class="n">$0.05</td><td class="n">$1.25 / $2.50</td><td class="n">$0.50 / $2.50</td><td><small>Half the flagship at the same multipliers</small></td></tr>
+          <tr><td>OpenAI</td><td class="rowlabel">gpt-6-luna</td><td class="n">$0.10</td><td class="n">$0.50</td><td class="n">$0.01</td><td class="n">$0.125 / $0.25</td><td class="n">$0.05 / $0.25</td><td><small>Smallest OpenAI tier</small></td></tr>
+          <tr><td>OpenAI</td><td class="rowlabel">gpt-5.4-mini</td><td class="n">$0.75</td><td class="n">$4.50</td><td class="n">$0.075</td><td class="n">$0.9375*</td><td class="n">$0.375 / $2.25</td><td><small>*write price not listed; 1.25x applied</small></td></tr>
+          <tr><td>OpenAI</td><td class="rowlabel">gpt-4.1</td><td class="n">$2.00</td><td class="n">$8.00</td><td class="n">$0.50</td><td class="n">$2.50*</td><td class="n">$1.00 / $4.00</td><td><small>Cached read is 25% of input</small></td></tr>
+          <tr><td>OpenAI</td><td class="rowlabel">gpt-4o-mini</td><td class="n">$0.15</td><td class="n">$0.60</td><td class="n">$0.075</td><td class="n">$0.1875*</td><td class="n">$0.075 / $0.30</td><td><small>Cached read is 50% of input</small></td></tr>
+          <tr><td>Anthropic</td><td class="rowlabel">Claude Fable 5.2</td><td class="n">$8.00</td><td class="n">$40.00</td><td class="n">$0.20</td><td class="n">$10.00 / $16.00</td><td class="n">$4.00 / $20.00</td><td><small>Cache hit 0.025x input; new tokenizer</small></td></tr>
+          <tr><td>Anthropic</td><td class="rowlabel">Claude Opus 5.5</td><td class="n">$4.00</td><td class="n">$20.00</td><td class="n">$0.20</td><td class="n">$5.00 / $8.00</td><td class="n">$2.00 / $10.00</td><td><small>Cache hit 0.05x input; new tokenizer</small></td></tr>
+          <tr><td>Anthropic</td><td class="rowlabel">Claude Sonnet 5.5</td><td class="n">$2.00</td><td class="n">$10.00</td><td class="n">$0.10</td><td class="n">$2.50 / $4.00</td><td class="n">$1.00 / $5.00</td><td><small>$2 / $10 is now the standard price</small></td></tr>
+          <tr><td>Anthropic</td><td class="rowlabel">Claude Sonnet 4.6</td><td class="n">$3.00</td><td class="n">$15.00</td><td class="n">$0.30</td><td class="n">$3.75 / $6.00</td><td class="n">$1.50 / $7.50</td><td><small>Old tokenizer, so no +30%</small></td></tr>
+          <tr><td>Anthropic</td><td class="rowlabel">Claude Haiku 5.5</td><td class="n">$0.10</td><td class="n">$0.50</td><td class="n">$0.01</td><td class="n">$0.125 / $0.20</td><td class="n">$0.05 / $0.25</td><td><small>Up to 100K-token prompts; $0.50 / $2.50 above</small></td></tr>
+          <tr><td>Anthropic</td><td class="rowlabel">Claude Haiku 4.5</td><td class="n">$1.00</td><td class="n">$5.00</td><td class="n">$0.10</td><td class="n">$1.25 / $2.00</td><td class="n">$0.50 / $2.50</td><td><small>Ten times Haiku 5.5</small></td></tr>
+          <tr><td>Google</td><td class="rowlabel">Gemini 4 Carbon</td><td class="n">$4.00</td><td class="n">$20.00</td><td class="n">$0.20</td><td class="n">none</td><td class="n">$2.00 / $10.00</td><td><small>Doubled on December 1, 2026; implicit cache only</small></td></tr>
+          <tr><td>Google</td><td class="rowlabel">Gemini 4 Neon</td><td class="n">$3.00</td><td class="n">$15.00</td><td class="n">$0.15</td><td class="n">none</td><td class="n">$1.50 / $7.50</td><td><small>1M-token window</small></td></tr>
+          <tr><td>Google</td><td class="rowlabel">Gemini 4 Hydrogen</td><td class="n">$1.50</td><td class="n">$7.50</td><td class="n">$0.075</td><td class="n">none</td><td class="n">$0.75 / $3.75</td><td><small>Free tier available</small></td></tr>
+          <tr><td>Google</td><td class="rowlabel">Gemini 3.8 Flash</td><td class="n">$0.75</td><td class="n">$3.75</td><td class="n">$0.075</td><td class="n">none</td><td class="n">$0.375 / $1.875</td><td><small>Doubles January 1, 2027</small></td></tr>
+          <tr><td>Google</td><td class="rowlabel">Gemini 3.5 Flash-Lite</td><td class="n">$0.30</td><td class="n">$2.50</td><td class="n">$0.03</td><td class="n">none</td><td class="n">$0.15 / $1.25</td><td><small>90% off cached reads</small></td></tr>
+          <tr><td>Google</td><td class="rowlabel">Gemini 3.1 Flash-Lite</td><td class="n">$0.25</td><td class="n">$1.50</td><td class="n">$0.025</td><td class="n">none</td><td class="n">$0.125 / $0.75</td><td><small>Previous Flash-Lite generation</small></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="field-note">Long-retention writes: OpenAI 12 hours at 2.5x input, Anthropic 1 hour at 2x input. Anthropic's 5-minute write is 1.25x input on every model, and Gemini charges no write fee because its cache is implicit.</p>
+  </section>
+
+  <section class="section">
+    <div class="prose">
+      <h2>Four numbers decide an API bill</h2>
+      <p>Every request is billed as two streams: the tokens it sends and the tokens it writes back. The input stream is bigger than people expect because the system prompt travels with every single call — a 3,600-token instruction block sent a million times is 3.6 billion input tokens, whether or not the model needed to read it again. The calculator multiplies your request count by both streams, so a change in request volume moves the bill linearly while a change in the output/input ratio moves it much faster: output is five times the input price on most of the models here, and eight times on Gemini 3.5 Flash-Lite.</p>
+
+      <h3>Caching is a bet on repetition</h3>
+      <p>A cache read costs 5% of input on GPT-6.2 Sol, GPT-6.1 Terra and Claude Sonnet 5.5, 10% on GPT-6 Luna, 2.5% on Claude Fable 5.2, and 10% on the Gemini 3 family. A cache write costs more than a fresh token: 125% of input on the short tier for OpenAI and Anthropic, 250% of input for OpenAI's 12-hour tier and 200% for Anthropic's one-hour tier. That asymmetry sets a break-even hit rate — 20.8% on GPT-6.2 Sol and Claude Sonnet 5.5, 21.7% on Claude Haiku 5.5 — and the result panel shows it for the model you are looking at. Traffic below that rate pays a premium for a cache it barely uses, which is the most common way a "caching optimisation" raises a bill.</p>
+      <p>Google takes the opposite approach: on Gemini 4 the cache is implicit, reads are 95% off and there is no write charge, so any hit rate above zero helps. That makes Gemini 4 the friendlier default for unpredictable traffic, and the two Claude cache tiers the better fit for a large prompt reused many times inside an hour.</p>
+
+      <h3>Batch, and what it stacks with</h3>
+      <p>Batch pricing is a flat 50% on all three vendors in exchange for asynchronous turnaround, up to 24 hours at Google. It stacks with caching: Anthropic states that the cache multipliers combine with the batch discount, and OpenAI's batch table lists cached input at half the standard cached price. A nightly re-scoring job over a fixed document therefore gets both discounts at once — which is why the checkbox in this calculator applies to every line, not just to input.</p>
+
+      <h3>Two traps the headline price hides</h3>
+      <p>The first is Claude's tokenizer. Anthropic documents that Claude 4.7 and later produce about 30% more tokens for the same text, so a prompt measured at 6,000 tokens against GPT-6.2 is roughly 7,800 tokens on Claude Sonnet 5.5. Comparing $2 / $10 to $2 / $10 without that factor understates Claude by a third; the calculator applies it by default and lets you switch it off.</p>
+      <p>The second is context length. Above 200K tokens Google bills Gemini 3.1 Pro at $4 / $18 and OpenAI moves to a long-context tier — $4 / $15 on GPT-6.2 Sol, double the short-context price. A single very long document per request can double the bill without changing the request count, which is why the input field measures tokens rather than pages.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><h2>API cost questions</h2></div>
+    <div class="faq">
+      <details open>
+        <summary>Why is my bill higher than the price per million tokens suggests?</summary>
+        <p>Because output tokens cost five times input on almost every current model, and because the system prompt is re-sent with every request. 300,000 requests carrying a 6,000-token input and a 700-token answer is 1.8 billion input tokens and 210 million output tokens a month — $5,700 on GPT-6.2 Sol at list price, not the few hundred dollars a headline rate implies.</p>
+      </details>
+      <details>
+        <summary>Does prompt caching always save money?</summary>
+        <p>No. A cache write costs more than a fresh input token — 1.25x on GPT-6.2 Sol and Claude Sonnet 5.5, 2x for Anthropic's one-hour cache — while a cache read costs far less. Caching only pays above a break-even hit rate: 20.8% on GPT-6.2 Sol and Claude Sonnet 5.5, 21.7% on Claude Haiku 5.5. Below that, the writes cost more than the reads save, and a page of unique text per request saves nothing at all.</p>
+      </details>
+      <details>
+        <summary>How much does the batch API really cut?</summary>
+        <p>Half, on all three vendors: OpenAI lists batch prices at exactly 50% of standard, Anthropic's Batch API applies a flat 50% discount to input and output, and Google's Batch API is 50% of the interactive price with a 24-hour target turnaround. The discounts stack with caching, so a batch job over a cached document gets both.</p>
+      </details>
+      <details>
+        <summary>Which model is cheapest for a chat product in December 2026?</summary>
+        <p>At the default volume — 300,000 requests, 6,000 input and 700 output tokens each, 60% of the input cacheable at an 80% hit rate — GPT-6 Luna at $0.10 / $0.50 comes to about $213 a month, Claude Haiku 5.5 to about $276 and Gemini 3.1 Flash-Lite to about $517. On the flagships the same traffic costs $4,166 on GPT-6.2 Sol, $5,416 on Claude Sonnet 5.5 with its newer tokenizer, and $7,253 on Gemini 4 Carbon after the December 1 doubling.</p>
+      </details>
+      <details>
+        <summary>Why do Claude models need a token adjustment?</summary>
+        <p>Anthropic's own pricing page states that Claude 4.7 and later use a new tokenizer that produces about 30% more tokens for the same text. A prompt that costs 6,000 tokens on GPT-6.2 or on Claude Sonnet 4.6 costs roughly 7,800 tokens on Claude Sonnet 5.5. The calculator applies that factor to the Claude 4.7-and-later models by default; switch it off to compare raw token prices only.</p>
+      </details>
+      <details>
+        <summary>Do cached reads count against my rate limit?</summary>
+        <p>Yes on all three. Caching reduces the price of the tokens, not the number of them: a cache read is still an input token for throughput and rate-limit accounting, and the vendor's minimum cacheable prefix still applies — 1,024 tokens on OpenAI's GPT-5.6-and-later models, 512 on the current Claude Sonnet, Opus, Haiku and Fable models, and 4,096 on Claude Haiku 4.5. Shorter prompts cannot be cached at all.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="section" id="disclosure">
+    <div class="cta-card">
+      <div>
+        <h3>Keep the estimate honest as prices move</h3>
+        <p>These rates changed four times in the last month: Gemini 4 doubled on December 1, Gemini 3.8 Flash doubles on January 1, Gemini 4 Argon stops being selectable on December 15, and Claude Sonnet's introductory price became permanent. Point a Make scenario at the three pricing pages and have it post a diff when a number moves, so your token budget is never a month behind the invoice.</p>
+        <p class="disclosure">Affiliate link: if you subscribe to Make through this link, AI Calc Lab may earn a commission at no extra cost to you. The calculator above is free and works without it.</p>
+      </div>
+      <div class="cta-actions">
+        <a class="btn btn-primary" href="https://www.make.com/en/register?pc=rkh0943" rel="sponsored noopener" target="_blank" data-aff="make">Automate it with Make →</a>
+        <a class="btn btn-ghost" href="#calc">Back to the calculator</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><h2>Sources for this page</h2></div>
+    <ul class="sources">
+      <li>OpenAI — <a href="https://developers.openai.com/api/docs/pricing" target="_blank" rel="noopener">API pricing</a>: Standard tier table for gpt-6.2-sol, gpt-6.2-astra, gpt-6.1-terra, gpt-6-luna, gpt-5.4-mini, gpt-4.1 and gpt-4o-mini, including cached input, the 30-minute and 12-hour cache-write columns, long-context rates and the Batch table. Checked December 4, 2026.</li>
+      <li>Anthropic — <a href="https://platform.claude.com/docs/en/about-claude/pricing" target="_blank" rel="noopener">Claude pricing</a>: model table for Claude Fable 5.2, Opus 5.5, Sonnet 5.5, Sonnet 4.6, Haiku 5.5 and Haiku 4.5, the cache multipliers (0.025x / 0.05x / 0.1x), the Batch API's 50% discount and the note on the newer tokenizer. Checked December 4, 2026.</li>
+      <li>Google — <a href="https://ai.google.dev/gemini-api/docs/pricing" target="_blank" rel="noopener">Gemini Developer API pricing</a>: Gemini 4 Carbon, 4 Neon, 4 Hydrogen, 3.8 Flash, 3.5 Flash-Lite and 3.1 Flash-Lite, the December 1 and January 1 price changes and the December 15 Argon retirement. <a href="https://aistudio.google.com/docs/batch-api" target="_blank" rel="noopener">Batch API</a> (50%, 24-hour turnaround) and the <a href="https://aistudio.google.com/docs/optimization" target="_blank" rel="noopener">optimisation page</a> (95% off cached reads on Gemini 4, 90% on Gemini 3). Checked December 4, 2026.</li>
+      <li>Cache rules — <a href="https://developers.openai.com/api/docs/guides/prompt-caching" target="_blank" rel="noopener">OpenAI prompt caching guide</a> (1,024-token minimum on GPT-5.6 and later, 1.25x write for 30 minutes, 2.5x for 12 hours, reads at 0.1x or 0.05x) and <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-caching" target="_blank" rel="noopener">Anthropic prompt caching</a> (minimum cacheable length per model, 5-minute and 1-hour writes, what invalidates a cache). Checked December 4, 2026.</li>
+    </ul>
+  </section>
+
+  <nav class="related" aria-label="Related calculators">
+    <h2>Next calculator</h2>
+    <div class="related-links">
+      <a href="llm-api-token-calculator.html">LLM API tokens: monthly volume, 17 models</a>
+      <a href="b2b-automation-roi.html">Workflow automation ROI: what the automation saves</a>
+      <a href="ai-voice-cost-calculator.html">Voiceover &amp; dubbing: ElevenLabs vs Murf vs OpenAI</a>
+      <a href="ai-video-gen-calculator.html">Video generation: Runway vs Kling vs Google</a>
+    </div>
+  </nav>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="more-tools">
+      <h4>More free tools &amp; creator kits</h4>
+      <div class="mt-links">
+        <a href="https://jwrkh0943-ctrl.github.io/microcalc/youtube-rpm-calculator.html" target="_blank" rel="noopener">YouTube RPM calculator</a>
+        <a href="https://jwrkh0943-ctrl.github.io/voiceready/" target="_blank" rel="noopener">VoiceReady script doctor</a>
+        <a href="https://jwrkh0943-ctrl.github.io/shortsafe/" target="_blank" rel="noopener">ShortSafe safe-zone checker</a>
+        <a href="https://jwrkh0943-ctrl.github.io/b2b-calc/" target="_blank" rel="noopener">B2B calculators — payroll, global hiring, field-service margin</a>
+        <a class="mt-kit" href="https://7118239603124.gumroad.com/l/faceless-ai-os" target="_blank" rel="noopener">Faceless AI Production OS — $18 with LAUNCH20</a>
+        <a class="mt-book" href="https://www.amazon.com/dp/B0GZLZG91H" target="_blank" rel="noopener">Kindle · The Solopreneur AI Workflow Recipe Book</a>
+        <a href="https://www.youtube.com/@1min_finds_lab" target="_blank" rel="noopener">YouTube · 1Min Finds Lab</a>
+        <a href="https://7118239603124.gumroad.com/l/printable-logic-puzzles" target="_blank" rel="noopener">Printable Logic Puzzles (PDF) — $4.99</a>
+        <a href="https://jwrkh0943-ctrl.github.io/" target="_blank" rel="noopener">All free tools</a>
+      </div>
+    </div>
+
+    <div>
+      <strong style="color:var(--text)">AI Calc Lab</strong>
+      <p style="margin-top:6px">Independent cost calculators for AI tools. Prices are read from each vendor's own pricing page, dated, and linked. Last check: December 4, 2026.</p>
+    </div>
+    <div>
+      <h4>Calculators</h4>
+      <div class="footer-links">
+        <a href="ai-api-token-cost-calculator.html">API tokens &amp; caching</a>
+        <a href="llm-api-token-calculator.html">LLM API tokens</a>
+        <a href="ai-voice-cost-calculator.html">Voice &amp; dubbing</a>
+        <a href="ai-video-gen-calculator.html">Video generation</a>
+        <a href="b2b-automation-roi.html">Workflow automation ROI</a>
+        <a href="llms-txt-generator.html">GEO · llms.txt generator</a>
+      </div>
+    </div>
+    <div>
+      <h4>About</h4>
+      <div class="footer-links">
+        <a href="privacy.html">Privacy</a>
+        <a href="index.html#method">Method &amp; sources</a>
+        <a href="index.html#disclosure">Affiliate disclosure</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-legal">© <span data-year>2026</span> AI Calc Lab. Not affiliated with OpenAI, Anthropic or Google. Product names and prices belong to their owners and change without notice.</div>
+</footer>
+
+<script>
+/* AIAPI-ENGINE-START — prices read 2026-12-04; verified by verify_api_cache.py */
+/* ============================================================
+   AI Calc Lab — AI API token & prompt-cache engine
+   Prices read from the vendors' own pricing pages on
+   2026-12-04 (Asia/Seoul):
+
+     OpenAI    developers.openai.com/api/docs/pricing  (Standard tier)
+     Anthropic platform.claude.com/docs/en/about-claude/pricing
+     Google    ai.google.dev/gemini-api/docs/pricing
+
+   All money is USD per 1,000,000 tokens. Cache-write prices are
+   the ones the vendor publishes for its cache-retention tier:
+   OpenAI 30 minutes and 12 hours, Anthropic 5 minutes and 1 hour,
+   Gemini 4 implicit caching (no write charge at all).
+
+   Every number here is a published price except the three rows
+   marked derivedWrite, where the vendor lists a cached-input rate
+   but no write rate; those use the 1.25x short / 2.5x long
+   multipliers OpenAI applies on the models that do publish them.
+   ============================================================ */
+(function (root) {
+  "use strict";
+
+  var CHECKED = "2026-12-04";
+  var CHECKED_LABEL = "December 4, 2026";
+
+  var SOURCES = {
+    openai: "https://developers.openai.com/api/docs/pricing",
+    anthropic: "https://platform.claude.com/docs/en/about-claude/pricing",
+    google: "https://ai.google.dev/gemini-api/docs/pricing",
+    geminiBatch: "https://aistudio.google.com/docs/batch-api",
+    geminiOpt: "https://aistudio.google.com/docs/optimization",
+    anthropicCache: "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+  };
+
+  /* input / output / read: published per-1M prices.
+     wShort / wLong: cache-write price per 1M tokens for the
+     short and long retention tier the vendor prices. */
+  var MODELS = [
+    /* ---------------- OpenAI (Standard tier) ---------------- */
+    {
+      id: "gpt-6.2-sol", vendor: "OpenAI", name: "GPT-6.2 Sol",
+      input: 2.00, output: 10.00, read: 0.10, wShort: 2.50, wLong: 5.00,
+      shortLabel: "30 min", longLabel: "12 h",
+      note: "Flagship. Long-context tier is $4 / $15 above the short window.",
+      cacheNote: "Cache reads at 5% of input."
+    },
+    {
+      id: "gpt-6.2-astra", vendor: "OpenAI", name: "GPT-6.2 Astra",
+      input: 8.00, output: 40.00, read: 0.40, wShort: 10.00, wLong: 20.00,
+      shortLabel: "30 min", longLabel: "12 h",
+      note: "Most expensive OpenAI tier on the public price list.",
+      cacheNote: "Cache reads at 5% of input."
+    },
+    {
+      id: "gpt-6.1-terra", vendor: "OpenAI", name: "GPT-6.1 Terra",
+      input: 1.00, output: 5.00, read: 0.05, wShort: 1.25, wLong: 2.50,
+      shortLabel: "30 min", longLabel: "12 h",
+      note: "Half the flagship price at the same caching multipliers.",
+      cacheNote: "Cache reads at 5% of input."
+    },
+    {
+      id: "gpt-6-luna", vendor: "OpenAI", name: "GPT-6 Luna",
+      input: 0.10, output: 0.50, read: 0.01, wShort: 0.125, wLong: 0.25,
+      shortLabel: "30 min", longLabel: "12 h",
+      note: "Smallest current OpenAI tier, ten times cheaper than Terra.",
+      cacheNote: "Cache reads at 5% of input."
+    },
+    {
+      id: "gpt-5.4-mini", vendor: "OpenAI", name: "GPT-5.4 mini",
+      input: 0.75, output: 4.50, read: 0.075, wShort: 0.9375, wLong: 1.875,
+      shortLabel: "30 min", longLabel: "12 h", derivedWrite: true,
+      note: "Write price is not listed; 1.25x short and 2.5x long applied.",
+      cacheNote: "Cached input listed at $0.075."
+    },
+    {
+      id: "gpt-4.1", vendor: "OpenAI", name: "GPT-4.1",
+      input: 2.00, output: 8.00, read: 0.50, wShort: 2.50, wLong: 5.00,
+      shortLabel: "30 min", longLabel: "12 h", derivedWrite: true,
+      note: "Older model, still sold. Write price is not listed; multipliers applied.",
+      cacheNote: "Cached read is 25% of input, not 5%."
+    },
+    {
+      id: "gpt-4o-mini", vendor: "OpenAI", name: "GPT-4o mini",
+      input: 0.15, output: 0.60, read: 0.075, wShort: 0.1875, wLong: 0.375,
+      shortLabel: "30 min", longLabel: "12 h", derivedWrite: true,
+      note: "Legacy budget model. Write price is not listed; multipliers applied.",
+      cacheNote: "Cached read is 50% of input — the weakest discount here."
+    },
+
+    /* ---------------- Anthropic ---------------- */
+    {
+      id: "claude-fable-5.2", vendor: "Anthropic", name: "Claude Fable 5.2",
+      input: 8.00, output: 40.00, read: 0.20, wShort: 10.00, wLong: 16.00,
+      shortLabel: "5 min", longLabel: "1 h", newTokenizer: true,
+      note: "Anthropic's top tier; cache hits at 0.025x input.",
+      cacheNote: "Cache hit $0.20; 5-min write 1.25x, 1-hour write 2x."
+    },
+    {
+      id: "claude-opus-5.5", vendor: "Anthropic", name: "Claude Opus 5.5",
+      input: 4.00, output: 20.00, read: 0.20, wShort: 5.00, wLong: 8.00,
+      shortLabel: "5 min", longLabel: "1 h", newTokenizer: true,
+      note: "Opus at $4 / $20; cache hits at 0.05x input.",
+      cacheNote: "Cache hit $0.20; 5-min write 1.25x, 1-hour write 2x."
+    },
+    {
+      id: "claude-sonnet-5.5", vendor: "Anthropic", name: "Claude Sonnet 5.5",
+      input: 2.00, output: 10.00, read: 0.10, wShort: 2.50, wLong: 4.00,
+      shortLabel: "5 min", longLabel: "1 h", newTokenizer: true,
+      note: "Sonnet's $2 / $10 introductory rate is now the standard price.",
+      cacheNote: "Cache hit $0.10; 5-min write 1.25x, 1-hour write 2x."
+    },
+    {
+      id: "claude-sonnet-4.6", vendor: "Anthropic", name: "Claude Sonnet 4.6",
+      input: 3.00, output: 15.00, read: 0.30, wShort: 3.75, wLong: 6.00,
+      shortLabel: "5 min", longLabel: "1 h",
+      note: "Earlier Sonnet, still listed. Old tokenizer, so no +30%.",
+      cacheNote: "Cache hit 0.1x input."
+    },
+    {
+      id: "claude-haiku-5.5", vendor: "Anthropic", name: "Claude Haiku 5.5",
+      input: 0.10, output: 0.50, read: 0.01, wShort: 0.125, wLong: 0.20,
+      shortLabel: "5 min", longLabel: "1 h", newTokenizer: true,
+      note: "Prompts up to 100K tokens; $0.50 / $2.50 above that.",
+      cacheNote: "Cache hit $0.01."
+    },
+    {
+      id: "claude-haiku-4.5", vendor: "Anthropic", name: "Claude Haiku 4.5",
+      input: 1.00, output: 5.00, read: 0.10, wShort: 1.25, wLong: 2.00,
+      shortLabel: "5 min", longLabel: "1 h",
+      note: "Earlier Haiku, ten times the price of Haiku 5.5.",
+      cacheNote: "Cache hit 0.1x input."
+    },
+
+    /* ---------------- Google ---------------- */
+    {
+      id: "gemini-4-carbon", vendor: "Google", name: "Gemini 4 Carbon",
+      input: 4.00, output: 20.00, read: 0.20, wShort: 0, wLong: 0,
+      note: "Most capable Gemini. Doubled to $4 / $20 on December 1, 2026.",
+      cacheNote: "Implicit caching only — 95% off reads, no write charge."
+    },
+    {
+      id: "gemini-4-neon", vendor: "Google", name: "Gemini 4 Neon",
+      input: 3.00, output: 15.00, read: 0.15, wShort: 0, wLong: 0,
+      note: "Frontier Gemini at $3 / $15 with a 1M-token window.",
+      cacheNote: "Implicit caching only — 95% off reads, no write charge."
+    },
+    {
+      id: "gemini-4-hydrogen", vendor: "Google", name: "Gemini 4 Hydrogen",
+      input: 1.50, output: 7.50, read: 0.075, wShort: 0, wLong: 0,
+      note: "Everyday Gemini 4 tier with a free allowance.",
+      cacheNote: "Implicit caching only — 95% off reads, no write charge."
+    },
+    {
+      id: "gemini-3.8-flash", vendor: "Google", name: "Gemini 3.8 Flash",
+      input: 0.75, output: 3.75, read: 0.075, wShort: 0, wLong: 0,
+      note: "$0.75 / $3.75 only through December 31, 2026; doubles on January 1, 2027.",
+      cacheNote: "Implicit caching; 90% off reads. Explicit cache also charges storage."
+    },
+    {
+      id: "gemini-3.5-flash-lite", vendor: "Google", name: "Gemini 3.5 Flash-Lite",
+      input: 0.30, output: 2.50, read: 0.03, wShort: 0, wLong: 0,
+      note: "High-volume tier for translation and data processing.",
+      cacheNote: "Implicit caching; 90% off reads."
+    },
+    {
+      id: "gemini-3.1-flash-lite", vendor: "Google", name: "Gemini 3.1 Flash-Lite",
+      input: 0.25, output: 1.50, read: 0.025, wShort: 0, wLong: 0,
+      note: "Previous Flash-Lite generation, still sold.",
+      cacheNote: "Implicit caching; 90% off reads."
+    }
+  ];
+
+  var BATCH_FACTOR = 0.5;          // all three publish a 50% batch discount
+  var NEW_TOKENIZER_FACTOR = 1.30; // Claude 4.7+: ~30% more tokens for the same text
+
+  function num(v, fallback) {
+    var n = typeof v === "number" ? v : parseFloat(v);
+    return isFinite(n) && n >= 0 ? n : fallback;
+  }
+
+  function normalize(p) {
+    p = p || {};
+    return {
+      requests: Math.max(0, num(p.requests, 0)),
+      inputTokens: Math.max(0, num(p.inputTokens, 0)),
+      outputTokens: Math.max(0, num(p.outputTokens, 0)),
+      prefixPct: Math.min(100, Math.max(0, num(p.prefixPct, 0))),
+      hitPct: Math.min(100, Math.max(0, num(p.hitPct, 0))),
+      retention: p.retention === "long" ? "long" : "short",
+      batch: !!p.batch,
+      claudeTokenizer: !!p.claudeTokenizer
+    };
+  }
+
+  function modelById(id) {
+    for (var i = 0; i < MODELS.length; i++) { if (MODELS[i].id === id) { return MODELS[i]; } }
+    return null;
+  }
+
+  /* Per-request token split for one model, in tokens. */
+  function split(p, m) {
+    var t = (p.claudeTokenizer && m.newTokenizer) ? NEW_TOKENIZER_FACTOR : 1;
+    var input = p.inputTokens * t;
+    var output = p.outputTokens * t;
+    var cacheable = input * p.prefixPct / 100;
+    var cacheReads = cacheable * p.hitPct / 100;
+    var cacheWrites = cacheable - cacheReads;
+    var fresh = input - cacheable;
+    return { factor: t, input: input, output: output, cacheable: cacheable, cacheReads: cacheReads, cacheWrites: cacheWrites, fresh: fresh };
+  }
+
+  /* Monthly USD for one model under the given volumes. */
+  function cost(p, m) {
+    p = normalize(p);
+    var s = split(p, m);
+    var w = p.retention === "long" ? m.wLong : m.wShort;
+    var perRequest = (
+      s.fresh * m.input +
+      s.cacheReads * m.read +
+      s.cacheWrites * w +
+      s.output * m.output
+    ) / 1e6;
+    var batch = p.batch ? BATCH_FACTOR : 1;
+    var withCache = perRequest * p.requests * batch;
+    var withoutCache = ((s.input * m.input + s.output * m.output) / 1e6) * p.requests * batch;
+    return {
+      id: m.id,
+      withCache: withCache,
+      withoutCache: withoutCache,
+      saving: withoutCache - withCache,
+      savingPct: withoutCache > 0 ? (withoutCache - withCache) / withoutCache * 100 : 0,
+      perRequest: perRequest * batch,
+      writePrice: w,
+      tokens: {
+        input: s.input * p.requests,
+        output: s.output * p.requests,
+        cacheReads: s.cacheReads * p.requests,
+        total: (s.input + s.output) * p.requests
+      }
+    };
+  }
+
+  /* All models, cheapest first. */
+  function table(p) {
+    p = normalize(p);
+    var rows = MODELS.map(function (m) {
+      var r = cost(p, m);
+      r.vendor = m.vendor;
+      r.name = m.name;
+      r.model = m;
+      return r;
+    });
+    rows.sort(function (a, b) { return a.withCache - b.withCache || a.name.localeCompare(b.name); });
+    return rows;
+  }
+
+  /* Cache hit rate at which caching breaks even for this model.
+     Below it, the write premium costs more than the reads save. */
+  function breakEvenHitRate(p, m) {
+    p = normalize(p);
+    var t = (p.claudeTokenizer && m.newTokenizer) ? NEW_TOKENIZER_FACTOR : 1;
+    var w = p.retention === "long" ? m.wLong : m.wShort;
+    var premium = w - m.input;            // extra paid on a write
+    var gain = m.input - m.read;          // saved on a read
+    if (premium <= 0) { return 0; }       // no write charge: any hit pays
+    if (gain <= 0) { return 1; }
+    void t;
+    return premium / (premium + gain);
+  }
+
+  var API = {
+    CHECKED: CHECKED,
+    CHECKED_LABEL: CHECKED_LABEL,
+    SOURCES: SOURCES,
+    MODELS: MODELS,
+    BATCH_FACTOR: BATCH_FACTOR,
+    NEW_TOKENIZER_FACTOR: NEW_TOKENIZER_FACTOR,
+    normalize: normalize,
+    modelById: modelById,
+    split: split,
+    cost: cost,
+    table: table,
+    breakEvenHitRate: breakEvenHitRate
+  };
+
+  root.AIAPI = API;
+  if (typeof module !== "undefined" && module.exports) { module.exports = API; }
+})(typeof window !== "undefined" ? window : globalThis);
+
+/* AIAPI-ENGINE-END */
+</script>
+<script>
+(function () {
+  "use strict";
+  var A = window.AIAPI;
+  if (!A) { return; }
+
+  var $ = function (id) { return document.getElementById(id); };
+  var USD = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
+  var USD2 = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  var NUM = new Intl.NumberFormat("en-US");
+
+  var state = { vendor: "all", retention: "short" };
+
+  function money(v) {
+    if (v >= 100) { return USD.format(Math.round(v)); }
+    return USD2.format(v);
+  }
+  function compact(n) {
+    if (n >= 1e9) { return (n / 1e9).toFixed(n >= 1e10 ? 0 : 1) + "B"; }
+    if (n >= 1e6) { return (n / 1e6).toFixed(n >= 1e7 ? 0 : 1) + "M"; }
+    if (n >= 1e3) { return (n / 1e3).toFixed(n >= 1e4 ? 0 : 1) + "K"; }
+    return String(Math.round(n));
+  }
+
+  function read() {
+    return {
+      requests: (parseFloat($("ac-requests").value) || 0) * 1000,
+      inputTokens: parseFloat($("ac-input").value) || 0,
+      outputTokens: parseFloat($("ac-output").value) || 0,
+      prefixPct: parseFloat($("ac-prefix").value) || 0,
+      hitPct: parseFloat($("ac-hit").value) || 0,
+      retention: state.retention,
+      batch: $("ac-batch").checked,
+      claudeTokenizer: $("ac-tokenizer").checked
+    };
+  }
+
+  function render() {
+    var p = read();
+    var rows = A.table(p);
+    var all = rows;
+    var shown = state.vendor === "all" ? rows : rows.filter(function (r) { return r.vendor === state.vendor; });
+    var best = rows[0];
+    var bestShown = shown[0] || best;
+
+    $("ac-best").textContent = money(best.withCache);
+    $("ac-best-name").textContent = best.name;
+    $("ac-best-sub").textContent = best.vendor + " · " + compact(p.requests) + " requests · " +
+      (p.batch ? "batch" : "standard") + " · " + p.hitPct + "% cache hits";
+
+    var anyTokens = A.split(p, best.model);
+    $("ac-kpi-input").textContent = compact(anyTokens.input * p.requests);
+    $("ac-kpi-output").textContent = compact(anyTokens.output * p.requests);
+    $("ac-kpi-save").textContent = best.saving > 0
+      ? money(best.saving) + " / mo"
+      : (best.saving < 0 ? "−" + money(-best.saving) : "$0");
+
+    var html = shown.map(function (r) {
+      var cls = r.id === bestShown.id ? ' class="is-best"' : "";
+      var delta = r.saving >= 0 ? "saves " + money(r.saving) : "costs " + money(-r.saving) + " more";
+      return '<tr' + cls + '><td><span class="v-name">' + r.name + " <small>" + r.vendor + " · " + money(r.withoutCache) + " without caching</small></span></td>" +
+        '<td class="v-cost">' + money(r.withCache) + "<small>" + delta + " · " + Math.round(r.savingPct) + "%</small></td></tr>";
+    }).join("");
+    $("ac-rows").innerHTML = html;
+
+    $("ac-foot").textContent = (p.batch ? "Batch tier applied (50%). " : "") +
+      "Cache: " + compact(anyTokens.cacheReads * p.requests) + " read / " + compact(anyTokens.cacheWrites * p.requests) + " written per month";
+
+    var be = A.breakEvenHitRate(p, best.model) * 100;
+    var beTitle = $("ac-be-title"), beBody = $("ac-be-body");
+    if (best.model.wShort <= 0) {
+      beTitle.textContent = best.name + " charges nothing to write the cache";
+      beBody.textContent = "Google's implicit cache has no write fee, so every cache read is pure saving: at " +
+        p.hitPct + "% hits the prefix costs " + money(best.saving > 0 ? best.saving : 0) +
+        " less a month than sending it fresh. Nothing to break even on.";
+    } else {
+      beTitle.textContent = "Caching pays above " + be.toFixed(1) + "% cache hits on " + best.name;
+      var atBreak = A.cost({ requests: p.requests, inputTokens: p.inputTokens, outputTokens: p.outputTokens, prefixPct: p.prefixPct, hitPct: be, retention: p.retention, batch: p.batch, claudeTokenizer: p.claudeTokenizer }, best.model);
+      beBody.textContent = "At your " + p.hitPct + "% hit rate the prefix saves " + money(Math.max(0, best.saving)) +
+        " a month. Below " + be.toFixed(1) + "% the " + USD2.format(best.writePrice) + " write premium on each cache miss outweighs the " +
+        USD2.format(best.model.read) + " read price, and you would pay " + money(Math.max(0, -best.saving) + Math.max(0, atBreak.withCache - atBreak.withoutCache)) +
+        " more than not caching at all.";
+    }
+
+    var summary = best.name + " is the cheapest at " + money(best.withCache) + " a month for " +
+      compact(p.requests) + " requests (" + compact(anyTokens.input * p.requests) + " input / " +
+      compact(anyTokens.output * p.requests) + " output tokens), " + (p.batch ? "batch tier, " : "") +
+      p.hitPct + "% cache hits. Caching " + (best.saving >= 0 ? "saves " : "costs ") + money(Math.abs(best.saving)) +
+      " against sending every prompt fresh.";
+    $("ac-summary").textContent = summary;
+    void all;
+  }
+
+  ["ac-requests", "ac-input", "ac-output", "ac-prefix", "ac-hit"].forEach(function (id) {
+    $(id).addEventListener("input", render);
+  });
+  $("ac-batch").addEventListener("change", render);
+  $("ac-tokenizer").addEventListener("change", render);
+
+  $("ac-presets").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-value]");
+    if (!b) { return; }
+    $("ac-requests").value = b.getAttribute("data-value");
+    Array.prototype.forEach.call(this.querySelectorAll("button"), function (x) {
+      x.setAttribute("aria-pressed", x === b ? "true" : "false");
+    });
+    render();
+  });
+
+  $("ac-retention").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-val]");
+    if (!b) { return; }
+    state.retention = b.getAttribute("data-val");
+    Array.prototype.forEach.call(this.querySelectorAll("button"), function (x) {
+      x.setAttribute("aria-pressed", x === b ? "true" : "false");
+    });
+    render();
+  });
+
+  $("ac-vendor").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-val]");
+    if (!b) { return; }
+    state.vendor = b.getAttribute("data-val");
+    Array.prototype.forEach.call(this.querySelectorAll("button"), function (x) {
+      x.setAttribute("aria-pressed", x === b ? "true" : "false");
+    });
+    render();
+  });
+
+  $("ac-copy").addEventListener("click", function () {
+    var text = $("ac-summary").textContent + " — https://jwrkh0943-ctrl.github.io/aicalc/ai-api-token-cost-calculator.html";
+    var done = function () { $("ac-copy").textContent = "Copied"; setTimeout(function () { $("ac-copy").textContent = "Copy result"; }, 1600); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () {});
+    }
+  });
+
+  render();
+})();
+</script>
+<script src="https://jwrkh0943-ctrl.github.io/report-share.js" data-lang="en" data-cta-href="https://jwrkh0943-ctrl.github.io/aicalc/llm-api-token-calculator.html" data-cta-label="Compare 17 models by token volume" data-cta-note="Free calculator"></script>
+</body>
+</html>
