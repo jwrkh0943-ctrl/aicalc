@@ -52,6 +52,7 @@
 }
 </script>
   <script async src="https://jwrkh0943-ctrl.github.io/ga4.js"></script>
+<link rel="stylesheet" href="assets/css/nav.css?v=1">
 </head>
 <body data-page="avatar">
 <a class="skip-link" href="#calc">Skip to the calculator</a>
@@ -62,13 +63,15 @@
       <span class="brand-name">AI Calc <span>Lab</span></span>
     </a>
     <nav class="nav" aria-label="Calculators">
-      <a href="heygen-vs-did-cost-calculator.html" aria-current="page">Avatar video</a>
-      <a href="elevenlabs-character-cost-calculator.html">Voice credits</a>
-      <a href="ai-voice-cost-calculator.html">Voice &amp; dubbing</a>
+      <a href="ai-voice-cost-calculator.html">AI voice</a>
       <a href="ai-shorts-clipper-calculator.html">Shorts clipping</a>
-      <a href="ai-video-gen-calculator.html">Video generation</a>
+      <a href="ai-video-gen-calculator.html">Video gen</a>
       <a href="llm-api-token-calculator.html">LLM tokens</a>
+      <a href="ai-api-token-cost-calculator.html">API tokens</a>
+      <a href="elevenlabs-character-cost-calculator.html">ElevenLabs</a>
+      <a href="heygen-vs-did-cost-calculator.html" aria-current="page">Avatar video</a>
       <a href="b2b-automation-roi.html">Workflow ROI</a>
+      <a href="index.html">All tools</a>
     </nav>
     <button class="theme-toggle" type="button" aria-label="Switch to dark mode">☾</button>
   </div>
@@ -549,5 +552,31 @@
 })();
 </script>
 <script src="https://jwrkh0943-ctrl.github.io/report-share.js" data-lang="en" data-cta-href="https://rkh0943.tistory.com/20" data-cta-label="Korean avatar comparison" data-cta-note="Blog post"></script>
+
+<script>
+/* Theme toggle for pages that do not load assets/js/app.js (2026-12-05) */
+(function () {
+  var root = document.documentElement;
+  var saved = null;
+  try { saved = localStorage.getItem("aicalc-theme"); } catch (e) {}
+  var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+  root.setAttribute("data-theme", saved || (prefersDark ? "dark" : "light"));
+  var btn = document.querySelector(".theme-toggle");
+  if (!btn) return;
+  function sync() {
+    var dark = root.getAttribute("data-theme") === "dark";
+    btn.textContent = dark ? "\u2600" : "\u263e";
+    btn.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+    btn.setAttribute("title", dark ? "Light mode" : "Dark mode");
+  }
+  sync();
+  btn.addEventListener("click", function () {
+    var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("aicalc-theme", next); } catch (e) {}
+    sync();
+  });
+})();
+</script>
 </body>
 </html>
