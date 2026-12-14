@@ -21,7 +21,8 @@
 <link rel="stylesheet" href="assets/css/style.css?v=5">
 <style>
 /* ---------- GEO toolkit page ---------- */
-.tabs{display:flex;gap:6px;padding:6px;background:var(--bg-soft);border:1px solid var(--line);border-radius:14px;margin:0 0 18px;overflow-x:auto;scrollbar-width:none}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;padding:6px;background:var(--bg-soft);border:1px solid var(--line);border-radius:14px;margin:0 0 18px}
+  @media(max-width:560px){.tabs button{flex:1 1 100%;text-align:left}}
 .tabs::-webkit-scrollbar{display:none}
 .tabs button{flex:1 0 auto;border:0;background:transparent;color:var(--text-2);font-weight:700;font-size:14px;padding:10px 14px;border-radius:10px;cursor:pointer;white-space:nowrap}
 .tabs button[aria-selected="true"]{background:var(--card);color:var(--brand);box-shadow:var(--shadow)}
