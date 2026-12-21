@@ -36,10 +36,70 @@
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
-    {"@type": "Question", "name": "Is Sora still available?", "acceptedAnswer": {"@type": "Answer", "text": "No. OpenAI closed the Sora app on April 26, 2026, and shut down sora-2, sora-2-pro and the Videos API on September 24, 2026, with no one-to-one replacement. Its last list prices were $0.10 a second for sora-2 at 720p and $0.30 to $0.70 a second for sora-2-pro depending on resolution."}},
-    {"@type": "Question", "name": "How much is a 10-second clip on each platform?", "acceptedAnswer": {"@type": "Answer", "text": "On entry plans: Runway Gen-4.5 uses 120 credits, about $2.30 at Standard's $12 per 625 credits. Kling 3.0 at 720p without audio uses 60 credits, about $0.80 at Standard's $8.80 per 660 credits; 1080p with native audio uses 120 credits, about $1.60. Google's Gemini Omni 1.2 Flash charges about $0.70 for 10 seconds at 720p."}},
-    {"@type": "Question", "name": "Do AI video credits expire?", "acceptedAnswer": {"@type": "Answer", "text": "Runway's Standard and Pro credits reset each billing cycle and do not roll over; Max rolls up to one month, and any credits you buy separately never expire. Kling's monthly credits expire 31 days after they are issued."}},
-    {"@type": "Question", "name": "Why is the cheapest option not always the right one?", "acceptedAnswer": {"@type": "Answer", "text": "Because credits buy different things. Google's per-second price includes native audio and is the cheapest per second, but clips are capped at 15 seconds. Runway charges more per second but bundles an editing model (Aleph 2.0 at 140 credits per 5 seconds) and more control over shot continuity. Kling sits between the two and prices resolution and audio separately."}}
+    {
+      "@type": "Question",
+      "name": "Is Sora still available?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. OpenAI closed the Sora app on April 26, 2026, and shut down sora-2, sora-2-pro and the Videos API on September 24, 2026, with no one-to-one replacement. Its last list prices were $0.10 a second for sora-2 at 720p and $0.30 to $0.70 a second for sora-2-pro depending on resolution."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much is a 10-second clip on each platform?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "On entry plans: Runway Gen-4.5 uses 120 credits, about $2.30 at Standard's $12 per 625 credits. Kling 3.0 at 720p without audio uses 60 credits, about $0.80 at Standard's $8.80 per 660 credits; 1080p with native audio uses 120 credits, about $1.60. Google's Gemini Omni 1.2 Flash charges about $0.70 for 10 seconds at 720p."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do AI video credits expire?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Runway's Standard and Pro credits reset each billing cycle and do not roll over; Max rolls up to one month, and any credits you buy separately never expire. Kling's monthly credits expire 31 days after they are issued."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is the cheapest option not always the right one?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Because credits buy different things. Google's per-second price includes native audio and is the cheapest per second, but clips are capped at 15 seconds. Runway charges more per second but bundles an editing model (Aleph 2.0 at 140 credits per 5 seconds) and more control over shot continuity. Kling sits between the two and prices resolution and audio separately."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does OpusClip charge per minute of input or per clip?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Per minute of input. OpusClip spends 1 credit for every minute of the original video imported, so a 30-minute podcast costs 30 credits whatever number of clips you take. Klap works the other way: one credit is one finished short, and the length of the source video is not metered."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens when I go over OpusClip Pro's 300 credits?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "OpusClip Pro lets you add packs of 300 credits for $29 a month each. Credits on a monthly plan last 60 days, and on a yearly plan you receive the whole year at once. Starter has no packs: 150 credits for $15."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the free clipping plan usable for a channel?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "OpusClip's free plan gives 60 credits a month with a watermark and three-day storage. Vizard gives 60 credits at 720p with a watermark. Klap's free tier converts one video into previewable clips, but downloading or posting needs a paid plan."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is annual billing worth it for clipping tools?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "OpusClip Pro is $174 a year, which is about $14.50 a month for 3,600 credits. Vizard Creator is also $174 a year, and Klap Basic is $174 a year for 1,200 clips. In each case annual billing roughly halves the monthly price, but you pay up front."
+      }
+    }
   ]
 }
 </script>
@@ -56,11 +116,11 @@
     </a>
     <nav class="nav" aria-label="Calculators">
       <a href="ai-voice-cost-calculator.html">AI voice</a>
-      <a href="ai-shorts-clipper-calculator.html">Shorts clipping</a>
+      <a href="#merged-aicalc-ai-shorts-clipper-calculator-html">Shorts clipping</a>
       <a href="ai-video-gen-calculator.html" aria-current="page">Video gen</a>
-      <a href="llm-api-token-calculator.html">LLM tokens</a>
+      <a href="ai-api-token-cost-calculator.html">LLM tokens</a>
       <a href="ai-api-token-cost-calculator.html">API tokens</a>
-      <a href="elevenlabs-character-cost-calculator.html">ElevenLabs</a>
+      <a href="ai-voice-cost-calculator.html">ElevenLabs</a>
       <a href="heygen-vs-did-cost-calculator.html">Avatar video</a>
       <a href="b2b-automation-roi.html">Workflow ROI</a>
       <a href="index.html">All tools</a>
@@ -290,10 +350,122 @@
     <h2>Next calculator</h2>
     <div class="related-links">
       <a href="ai-voice-cost-calculator.html">Voiceover &amp; dubbing: ElevenLabs vs Murf vs OpenAI</a>
-      <a href="ai-shorts-clipper-calculator.html">Shorts clipping: OpusClip vs Vizard vs Klap</a>
-      <a href="llm-api-token-calculator.html">LLM API tokens: GPT vs Claude vs Gemini</a>
+      <a href="#merged-aicalc-ai-shorts-clipper-calculator-html">Shorts clipping: OpusClip vs Vizard vs Klap</a>
+      <a href="ai-api-token-cost-calculator.html">LLM API tokens: GPT vs Claude vs Gemini</a>
     </div>
   </nav>
+
+<!-- Stage2 merge: aicalc/ai-shorts-clipper-calculator.html -->
+<details class="rc-merged-src" id="merged-aicalc-ai-shorts-clipper-calculator-html" style="margin:14px 0;padding:10px 14px;border:1px solid rgba(128,128,128,.3);border-radius:10px">
+<summary style="cursor:pointer;font-weight:700">Merged content from a previous page — AI Shorts Clipping Cost Calculator 2026 | OpusClip vs Vizard vs Klap</summary>
+<div class="rc-merged-body">
+<section class="hero">
+    <span class="eyebrow">Shorts clipping · prices checked November 30, 2026</span>
+    <h3>AI Shorts Clipping Cost Calculator</h3>
+<div class="rc-local-badge" role="note" style="display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 8px;max-width:100%;margin:12px 0 0;padding:7px 13px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.10);color:inherit;font-size:12.5px;line-height:1.5;font-weight:600;letter-spacing:.005em;white-space:normal">🔒 100% client-side · No sign-up · Your numbers stay in this browser</div>
+
+    <p class="hero-sub">Clipping tools look alike and bill differently: OpusClip and Vizard charge for the minutes you feed in, Klap charges for the clips you take out. Enter your long-form hours and how many shorts you want, and the calculator puts all three on the same footing — monthly cost, cost per source minute and cost per clip.</p>
+    <div class="hero-meta">
+      <span>OpusClip · Vizard · Klap</span>
+      <span>Input minutes vs output clips</span>
+      <span>Free tiers compared</span>
+    </div>
+  </section>
+<section class="section" id="m-aicalc-ai-shorts-clipper-calculator-html-plans">
+    <div class="section-head">
+      <h2>Every plan, and what it is actually metering</h2>
+      <p>The unit column is the part most comparison posts skip. OpusClip and Vizard count minutes of source video; Klap counts finished shorts.</p>
+    </div>
+    <div class="table-wrap">
+      <table class="data">
+        <caption>USD before tax · checked November 30, 2026</caption>
+        <thead>
+          <tr><th scope="col">Vendor</th><th scope="col">Plan</th><th class="n" scope="col">Monthly</th><th class="n" scope="col">Billed yearly</th><th class="n" scope="col">Allowance</th><th scope="col">What one credit buys</th><th class="n" scope="col">Cost per unit</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="rowlabel">OpusClip</td><td>Free</td><td class="n">$0</td><td class="n">—</td><td class="n">60 credits</td><td><small>1 minute of source video</small></td><td class="n">$0</td></tr>
+          <tr><td class="rowlabel">OpusClip</td><td>Starter</td><td class="n">$15</td><td class="n">monthly only</td><td class="n">150 credits</td><td><small>1 minute of source video</small></td><td class="n">$0.10 / min</td></tr>
+          <tr><td class="rowlabel">OpusClip</td><td>Pro</td><td class="n">$29</td><td class="n">$14.50/mo ($174/yr)</td><td class="n">300 credits</td><td><small>1 minute of source video · extra packs of 300 for $29</small></td><td class="n">$0.10 / min</td></tr>
+          <tr><td class="rowlabel">Vizard</td><td>Free</td><td class="n">$0</td><td class="n">—</td><td class="n">60 credits</td><td><small>1 minute analysed · 720p, watermark</small></td><td class="n">$0</td></tr>
+          <tr><td class="rowlabel">Vizard</td><td>Creator</td><td class="n">$29</td><td class="n">$14.50/mo ($174/yr)</td><td class="n">600 credits</td><td><small>1 minute analysed · 4K export</small></td><td class="n">$0.048 / min</td></tr>
+          <tr><td class="rowlabel">Vizard</td><td>Business</td><td class="n">$39</td><td class="n">$19.50/mo ($234/yr)</td><td class="n">600 credits</td><td><small>1 minute analysed · team workspace</small></td><td class="n">$0.065 / min</td></tr>
+          <tr><td class="rowlabel">Klap</td><td>Basic</td><td class="n">$29</td><td class="n">$14.50/mo ($174/yr)</td><td class="n">100 clips</td><td><small>1 finished short · source up to 3 hours</small></td><td class="n">$0.29 / clip</td></tr>
+          <tr><td class="rowlabel">Klap</td><td>Pro</td><td class="n">$79</td><td class="n">$39.50/mo ($474/yr)</td><td class="n">300 clips</td><td><small>1 finished short</small></td><td class="n">$0.26 / clip</td></tr>
+          <tr><td class="rowlabel">Klap</td><td>Pro+</td><td class="n">$189</td><td class="n">$94.50/mo ($1,134/yr)</td><td class="n">1,000 clips</td><td><small>1 finished short</small></td><td class="n">$0.19 / clip</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+<section class="section">
+    <div class="section-head">
+      <h2>Two volumes, worked out</h2>
+      <p>Same inputs as the calculator, priced by hand at today's rates.</p>
+    </div>
+    <div class="two-col">
+      <div class="card">
+        <span class="tag">10 hours · 40 clips</span>
+        <h3 style="margin-top:10px;font-size:16.5px">A weekly podcast</h3>
+        <ul class="small" style="margin-top:8px;color:var(--text-2)">
+          <li>Vizard Creator: <b>$29</b> — 600 minutes covers 600</li>
+          <li>Klap Basic: <b>$29</b> — 100 clips covers 40</li>
+          <li>OpusClip: <b>$58</b> — Pro (300) plus one 300-credit pack</li>
+        </ul>
+        <p class="field-note">At 10 hours OpusClip needs a pack, so the two flat-rate rivals win by about half.</p>
+      </div>
+      <div class="card">
+        <span class="tag">40 hours · 160 clips</span>
+        <h3 style="margin-top:10px;font-size:16.5px">An agency slate</h3>
+        <ul class="small" style="margin-top:8px;color:var(--text-2)">
+          <li>Klap Pro: <b>$79</b> — 300 clips covers 160</li>
+          <li>OpusClip: <b>$232</b> — Pro plus seven packs (2,400 minutes)</li>
+          <li>Vizard top Creator tier: <b>$295</b> — 6,200 minutes</li>
+        </ul>
+        <p class="field-note">Here Klap's output billing keeps the bill flat while input billing scales with every hour uploaded.</p>
+      </div>
+    </div>
+  </section>
+<section class="section">
+    <div class="prose">
+      <h2>Input billing versus output billing</h2>
+      <p>OpusClip spends one credit per minute of the original video imported, and its help centre is explicit: "processing a 30-minute video would use 30 credits". You can trim the range with the processing-timeframe slider before submitting, and partial minutes round down except under a minute, which rounds up. Vizard runs the same model at one credit per minute analysed. Neither cares how many shorts you take from that hour.</p>
+      <p>Klap inverts it. "Each short Klap generates counts as one clip, and your clips refill every billing period. The length of your source video doesn't use up your plan, and a video can run up to 3 hours." That is why Klap looks expensive per hour on a single 10-minute upload and cheap on a four-hour stream.</p>
+      <h3>The pack problem at OpusClip</h3>
+      <p>Starter is fixed at 150 credits. Pro allows extra packs of 300 credits for $29 each, so the real break-even is not between plans but between packs: once you pass 300 minutes, each additional 300 minutes costs another $29, and the effective rate stays near $0.10 a minute. Vizard's ladder jumps from 600 credits at $29 to 6,200 at $295, which leaves a gap between 10 and 103 hours where you pay for capacity you do not use.</p>
+      <h3>Annual billing halves the rate, but not the commitment</h3>
+      <p>All three vendors price annual billing at roughly 50% off. OpusClip Pro annual delivers the year's credits (3,600) up front, Vizard Creator is $174 a year, and Klap Basic is $174 a year for 1,200 clips. The calculator uses monthly billing because that is the number you can cancel; halve it if you are ready to commit for twelve months.</p>
+    </div>
+  </section>
+<section class="section">
+    <div class="section-head"><h2>Clipping questions</h2></div>
+    <div class="faq">
+      <details open>
+        <summary>Does OpusClip charge per minute of input or per clip?</summary>
+        <p>Per minute of input. OpusClip spends 1 credit for every minute of the original video imported, so a 30-minute podcast costs 30 credits whatever number of clips you take. Klap works the other way: one credit is one finished short, and source length is not metered.</p>
+      </details>
+      <details>
+        <summary>What happens when I go over OpusClip Pro's 300 credits?</summary>
+        <p>Pro lets you add packs of 300 credits for $29 a month each, so 600 minutes is Pro plus one pack at $58. Credits on a monthly plan last 60 days; on a yearly plan you receive the whole year's credits at once. Starter has no packs — 150 credits for $15, and nothing more.</p>
+      </details>
+      <details>
+        <summary>Is a free clipping plan usable for a channel?</summary>
+        <p>OpusClip's free plan gives 60 credits a month with a watermark and three-day storage. Vizard gives 60 credits at 720p with a watermark and one social account. Klap's free tier turns one video into previewable clips, but downloading or posting needs a paid plan. For a channel posting daily, none of the free tiers covers a month.</p>
+      </details>
+      <details>
+        <summary>Is annual billing worth it?</summary>
+        <p>If you know you will clip all year, yes: OpusClip Pro is $174 a year (about $14.50 a month for 3,600 credits), Vizard Creator is $174, and Klap Basic is $174 for 1,200 clips. The trade is paying up front and losing the ability to drop the tool in a quiet month.</p>
+      </details>
+    </div>
+  </section>
+<section class="section">
+    <div class="section-head"><h2>Sources for this page</h2></div>
+    <ul class="sources">
+      <li>OpusClip — opus.pro/pricing (Free 60, Starter $15/150, Pro $29/300, annual $174) and help.opus.pro "How Do Credits Work?" (1 credit per source minute, 3 credits per X post, 60-day rollover). Checked November 30, 2026.</li>
+      <li>Vizard — vizard.ai/pricing (Free 60, Creator $29/$14.50, Business $39/$19.50, credits 600 to 6,200, 1 credit per analysed minute). Checked November 30, 2026.</li>
+      <li>Klap — klap.app/pricing (Basic $29/$14.50 for 100 clips, Pro $79/$39.50 for 300, Pro+ $189/$94.50 for 1,000; source up to 3 hours; last updated by Klap on November 4, 2026). Checked November 30, 2026.</li>
+    </ul>
+  </section>
+</div>
+</details>
 </main>
 
 <footer class="site-footer">
@@ -320,9 +492,9 @@
       <h4>Calculators</h4>
       <div class="footer-links">
         <a href="ai-voice-cost-calculator.html">Voice &amp; dubbing</a>
-        <a href="ai-shorts-clipper-calculator.html">Shorts clipping</a>
+        <a href="#merged-aicalc-ai-shorts-clipper-calculator-html">Shorts clipping</a>
         <a href="ai-video-gen-calculator.html">Video generation</a>
-        <a href="llm-api-token-calculator.html">LLM API tokens</a>
+        <a href="ai-api-token-cost-calculator.html">LLM API tokens</a>
         <a href="b2b-automation-roi.html">Workflow automation ROI</a>
         <a href="llms-txt-generator.html">GEO · llms.txt generator</a>
       </div>

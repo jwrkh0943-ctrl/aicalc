@@ -36,10 +36,78 @@
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
-    {"@type": "Question", "name": "How many characters are in a minute of AI speech?", "acceptedAnswer": {"@type": "Answer", "text": "About 950 characters, or roughly 150 words, at a normal narration pace. ElevenLabs charges 1 credit per character, which is why its Creator plan lists 121,000 credits as about 121 minutes of speech."}},
-    {"@type": "Question", "name": "Is ElevenLabs cheaper than Murf AI?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on how you buy. On subscription plans, ElevenLabs Creator is $22 for about 121 minutes ($0.18/min) and Murf Creator is $29 for 120 minutes ($0.24/min monthly, $0.16/min billed yearly). Through the API, Murf's Gen2 voices are $0.03 per 1,000 characters against ElevenLabs v4 at $0.08, but the API route has no editor and no voice library."}},
-    {"@type": "Question", "name": "What does dubbing into another language add?", "acceptedAnswer": {"@type": "Answer", "text": "ElevenLabs bills dubbing per source minute, per target language: $0.33 a minute on the Dubbing v1 API and $2.20 on Dubbing v2, or 2,000 to 3,000 credits per minute for automatic dubbing inside the app. Dubbing 60 minutes into three languages is therefore 180 billed minutes, not 60."}},
-    {"@type": "Question", "name": "Do unused voice credits roll over?", "acceptedAnswer": {"@type": "Answer", "text": "At ElevenLabs, unused credits on paid plans roll over for up to two months, capped at three times your monthly quota, and are lost if you downgrade or cancel. Murf meters hours of generated speech; on annual billing the hours are pooled across the year, and regenerating an edited block counts the block again."}}
+    {
+      "@type": "Question",
+      "name": "How many characters are in a minute of AI speech?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "About 950 characters, or roughly 150 words, at a normal narration pace. ElevenLabs charges 1 credit per character, which is why its Creator plan lists 121,000 credits as about 121 minutes of speech."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is ElevenLabs cheaper than Murf AI?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It depends on how you buy. On subscription plans, ElevenLabs Creator is $22 for about 121 minutes ($0.18/min) and Murf Creator is $29 for 120 minutes ($0.24/min monthly, $0.16/min billed yearly). Through the API, Murf's Gen2 voices are $0.03 per 1,000 characters against ElevenLabs v4 at $0.08, but the API route has no editor and no voice library."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does dubbing into another language add?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "ElevenLabs bills dubbing per source minute, per target language: $0.33 a minute on the Dubbing v1 API and $2.20 on Dubbing v2, or 2,000 to 3,000 credits per minute for automatic dubbing inside the app. Dubbing 60 minutes into three languages is therefore 180 billed minutes, not 60."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do unused voice credits roll over?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "At ElevenLabs, unused credits on paid plans roll over for up to two months, capped at three times your monthly quota, and are lost if you downgrade or cancel. Murf meters hours of generated speech; on annual billing the hours are pooled across the year, and regenerating an edited block counts the block again."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many ElevenLabs credits does a minute of speech cost?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "About 950 credits at a normal narration pace, because text to speech costs 1 credit per character on the website and 121,000 credits is quoted by ElevenLabs as roughly 121 minutes. Faster reads use more characters per minute, so the same minute costs more."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the $22 Creator plan enough for weekly videos?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "121,000 credits is about 127 minutes of speech at 950 characters a minute. Four 5-minute videos a month at 4,750 characters each use 19,000 credits, so Creator covers them with room to spare; the plan runs out at roughly 25 minutes a week of finished audio."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do unused ElevenLabs credits roll over?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "On paid plans, unused credits roll over for up to two months, capped at three times the monthly quota, and are lost if you downgrade or cancel. Annual plans receive the year's credits up front, so the rollover question mostly matters on monthly billing."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need Creator for a commercial licence?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No — Starter at $6 already includes the commercial licence and instant voice cloning. Creator adds Professional Voice Cloning, higher quality audio and a bigger credit allowance. If you only need a licensed voice for client work, Starter is the cheaper path."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much does dubbing add?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Dubbing is billed per source minute for each target language: 2,000 credits a minute for automatic dubbing in the app with a watermark and 3,000 without, 5,000 to 10,000 in ElevenCreative, and 13,500 on Dubbing v2. Dubbing a 10-minute video into three languages can cost more credits than the voiceover itself."
+      }
+    }
   ]
 }
 </script>
@@ -56,11 +124,11 @@
     </a>
     <nav class="nav" aria-label="Calculators">
       <a href="ai-voice-cost-calculator.html" aria-current="page">AI voice</a>
-      <a href="ai-shorts-clipper-calculator.html">Shorts clipping</a>
+      <a href="ai-video-gen-calculator.html">Shorts clipping</a>
       <a href="ai-video-gen-calculator.html">Video gen</a>
-      <a href="llm-api-token-calculator.html">LLM tokens</a>
+      <a href="ai-api-token-cost-calculator.html">LLM tokens</a>
       <a href="ai-api-token-cost-calculator.html">API tokens</a>
-      <a href="elevenlabs-character-cost-calculator.html">ElevenLabs</a>
+      <a href="#merged-aicalc-elevenlabs-character-cost-calculator-html">ElevenLabs</a>
       <a href="heygen-vs-did-cost-calculator.html">Avatar video</a>
       <a href="b2b-automation-roi.html">Workflow ROI</a>
       <a href="index.html">All tools</a>
@@ -302,11 +370,142 @@
   <nav class="related" aria-label="Related calculators">
     <h2>Next calculator</h2>
     <div class="related-links">
-      <a href="ai-shorts-clipper-calculator.html">Shorts clipping: OpusClip vs Vizard vs Klap</a>
+      <a href="ai-video-gen-calculator.html">Shorts clipping: OpusClip vs Vizard vs Klap</a>
       <a href="ai-video-gen-calculator.html">Video generation: Runway vs Kling vs Google</a>
-      <a href="llm-api-token-calculator.html">LLM API tokens: GPT vs Claude vs Gemini</a>
+      <a href="ai-api-token-cost-calculator.html">LLM API tokens: GPT vs Claude vs Gemini</a>
     </div>
   </nav>
+
+<!-- Stage2 merge: aicalc/elevenlabs-character-cost-calculator.html -->
+<details class="rc-merged-src" id="merged-aicalc-elevenlabs-character-cost-calculator-html" style="margin:14px 0;padding:10px 14px;border:1px solid rgba(128,128,128,.3);border-radius:10px">
+<summary style="cursor:pointer;font-weight:700">Merged content from a previous page — ElevenLabs Creator Credit &amp;amp; Cost Calculator 2026 | Characters to Plan</summary>
+<div class="rc-merged-body">
+<section class="hero">
+    <span class="eyebrow">ElevenLabs credits &middot; prices checked December 2, 2026</span>
+    <h3>ElevenLabs Creator Credit &amp; Cost Calculator</h3>
+<div class="rc-local-badge" role="note" style="display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 8px;max-width:100%;margin:12px 0 0;padding:7px 13px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.10);color:inherit;font-size:12.5px;line-height:1.5;font-weight:600;letter-spacing:.005em;white-space:normal">🔒 100% client-side · No sign-up · Your numbers stay in this browser</div>
+
+    <p class="hero-sub">ElevenLabs bills by the character, quotes plans in credits and shows the result in minutes — three units that never quite line up. Enter the characters in one video and how many videos you publish: this page converts them to credits, picks the cheapest Creative plan that covers the month, and shows what a finished minute costs once dubbing is on the bill.</p>
+    <div class="hero-meta">
+      <span>1 credit = 1 character</span>
+      <span>~950 characters per minute</span>
+      <span>Dubbing priced per language</span>
+    </div>
+  </section>
+<section class="section" id="m-aicalc-elevenlabs-character-cost-calculator-html-plans">
+    <div class="section-head">
+      <h2>The Creative plan ladder, as listed today</h2>
+      <p>Monthly price, yearly price, the credit allowance, and what that allowance is worth in minutes at 950 characters a minute.</p>
+    </div>
+    <div class="table-wrap">
+      <table class="data">
+        <caption>ElevenLabs ElevenCreative plans · USD before tax · checked December 2, 2026</caption>
+        <thead>
+          <tr><th scope="col">Plan</th><th class="n" scope="col">Monthly</th><th class="n" scope="col">Billed yearly</th><th class="n" scope="col">Credits</th><th class="n" scope="col">≈ Minutes</th><th class="n" scope="col">$ / 1,000 chars</th><th scope="col">Notes</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="rowlabel">Free</td><td class="n">$0</td><td class="n">—</td><td class="n">10,000</td><td class="n">10</td><td class="n">$0</td><td><small>No commercial licence</small></td></tr>
+          <tr><td class="rowlabel">Starter</td><td class="n">$6</td><td class="n">$5/mo ($60/yr)</td><td class="n">30,000</td><td class="n">31</td><td class="n">$0.20</td><td><small>$1 first month · commercial licence</small></td></tr>
+          <tr><td class="rowlabel">Creator</td><td class="n">$22</td><td class="n">$18.33/mo ($220/yr)</td><td class="n">121,000</td><td class="n">127</td><td class="n">$0.18</td><td><small>$11 first month · Pro voice cloning</small></td></tr>
+          <tr><td class="rowlabel">Pro</td><td class="n">$99</td><td class="n">$82.50/mo ($990/yr)</td><td class="n">600,000</td><td class="n">631</td><td class="n">$0.17</td><td><small>44.1 kHz PCM via API</small></td></tr>
+          <tr><td class="rowlabel">Scale</td><td class="n">$299</td><td class="n">$249.17/mo ($2,990/yr)</td><td class="n">1,800,000</td><td class="n">1,895</td><td class="n">$0.17</td><td><small>3 seats</small></td></tr>
+          <tr><td class="rowlabel">Business</td><td class="n">$990</td><td class="n">$825/mo ($9,900/yr)</td><td class="n">6,000,000</td><td class="n">6,315</td><td class="n">$0.17</td><td><small>10 seats, low-latency TTS from 5¢/min</small></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="field-note">The $/1,000 characters column divides the monthly price by the credits included, because one credit buys one character on the web app and on the v4, v3 and Multilingual v2 API models. On Turbo and Flash API models the effective rate is half.</p>
+  </section>
+<section class="section">
+    <div class="section-head">
+      <h2>What a month looks like at three volumes</h2>
+      <p>All at 950 characters a minute, standard 1-credit-per-character rate, monthly billing.</p>
+    </div>
+    <div class="grid grid-3">
+      <div class="card">
+        <span class="tag">4 shorts / month</span>
+        <h3 style="margin-top:10px;font-size:16.5px">Under one hour of audio</h3>
+        <ul class="small" style="margin-top:8px;color:var(--text-2)">
+          <li>4 × 60 sec ≈ 3,800 characters</li>
+          <li>Starter ($6): 3,800 of 30,000 credits</li>
+          <li>Creator ($22): 3% of the allowance</li>
+        </ul>
+        <p class="field-note">Starter is the cheapest licensed plan, and it already includes commercial use and instant voice cloning. Creator buys better cloning and more credits you will not use.</p>
+      </div>
+      <div class="card">
+        <span class="tag">4 × 5 min / month</span>
+        <h3 style="margin-top:10px;font-size:16.5px">Weekly long-form</h3>
+        <ul class="small" style="margin-top:8px;color:var(--text-2)">
+          <li>19,000 characters → 19,000 credits</li>
+          <li>Starter ($6): 63% of 30,000</li>
+          <li>Creator ($22): 16% of 121,000</li>
+        </ul>
+        <p class="field-note">This is the volume where Starter stops being comfortable — one extra video or a re-record pushes it over. Creator is the plan with room to iterate.</p>
+      </div>
+      <div class="card">
+        <span class="tag">12 × 10 min / month</span>
+        <h3 style="margin-top:10px;font-size:16.5px">Daily podcast</h3>
+        <ul class="small" style="margin-top:8px;color:var(--text-2)">
+          <li>114,000 characters → 114,000 credits</li>
+          <li>Creator ($22): 94% of 121,000</li>
+          <li>Pro ($99): 19% of 600,000</li>
+        </ul>
+        <p class="field-note">At 114,000 credits Creator fits on paper but leaves no room for a re-render. Pro costs 4.5× more for 5× the credits and 44.1 kHz output.</p>
+      </div>
+    </div>
+  </section>
+<section class="section">
+    <div class="prose">
+      <h2>How the calculator counts your credits</h2>
+      <p>ElevenLabs uses one currency across text to speech, dubbing, music, sound effects and voice changing. Text to speech is the simplest: 1 credit per character on the website, 0.5 for Turbo, Flash and v3 Conversational through the API.</p>
+      <h3>Characters, minutes and the 950 rule</h3>
+      <p>A minute of narration is about 950 characters, roughly 150 words. That is why ElevenLabs describes 121,000 credits as about 121 minutes. If your script speaks faster — shorts often land at 1,100 to 1,200 characters a minute — the same minute costs more credits, so measure one real script rather than estimating from word count.</p>
+      <h3>Dubbing is a second bill</h3>
+      <p>Dubbing is charged per source minute, per target language. Automatic dubbing inside the app is 2,000 credits a minute with a watermark and 3,000 without; ElevenCreative dubbing is 5,000 or 10,000; Dubbing v2 is 13,500. Dubbing a 10-minute video into three languages at 3,000 credits is 90,000 credits — most of a Creator month for one video. The calculator adds it separately so it never hides inside the voiceover number.</p>
+      <h3>Rollover and the quiet month</h3>
+      <p>Paid plans roll unused credits over for up to two months, capped at three times the monthly quota, and you lose them if you downgrade or cancel. Annual plans receive the year's credits up front, which is useful for a launch month and dangerous for a plan you might leave.</p>
+      <h3>What the plan does not include</h3>
+      <p>Editing, mixing and the video itself are not in the credit price. Neither is the time to fix a mispronounced name — each re-render is charged again. If you iterate five times per finished minute, multiply the credit figure by five before choosing a plan.</p>
+    </div>
+  </section>
+<section class="section">
+    <div class="section-head"><h2>ElevenLabs questions</h2></div>
+    <div class="faq">
+      <details open>
+        <summary>How many credits is a minute of speech?</summary>
+        <p>About 950 at a normal pace, because 1 credit equals 1 character and ElevenLabs quotes 121,000 credits as roughly 121 minutes. Faster reads use 1,100 to 1,200 characters a minute, so a minute costs more.</p>
+      </details>
+      <details>
+        <summary>Is Creator ($22) enough for weekly videos?</summary>
+        <p>For four 5-minute videos a month, yes — 19,000 of 121,000 credits. It runs out at roughly 25 minutes a week of finished audio, or less if you re-render often.</p>
+      </details>
+      <details>
+        <summary>Do unused credits roll over?</summary>
+        <p>Up to two months on paid plans, capped at three times your monthly quota, and only while the subscription stays active. Downgrading or cancelling loses them.</p>
+      </details>
+      <details>
+        <summary>Do I need Creator for commercial use?</summary>
+        <p>No. Starter at $6 includes the commercial licence and instant voice cloning. Creator adds Professional Voice Cloning, 192 kbps audio and 4× the credits.</p>
+      </details>
+      <details>
+        <summary>What happens if I go over my credits?</summary>
+        <p>On Creator, generation stops until the month renews — Creator does not sell one-time credit top-ups. Pro and above can move to a larger credit tier, and Business can buy top-ups or turn on auto-reload.</p>
+      </details>
+      <details>
+        <summary>Is the API cheaper than the app?</summary>
+        <p>Only on the fast models: Turbo, Flash and v3 Conversational cost 0.5 credits per character through the API, while v4, v3 and Multilingual v2 cost the same 1 credit as the app. The API route also has no editor, so you pay in engineering time.</p>
+      </details>
+    </div>
+  </section>
+<section class="section">
+    <div class="section-head"><h2>Sources for this page</h2></div>
+    <ul class="sources">
+      <li>ElevenLabs — elevenlabs.io/pricing: Free 10,000 credits, Starter $6 (30,000), Creator $22 (121,000), Pro $99 (600,000), Scale $299 (1.8M), Business $990 (6M); first-month offers Starter $1 and Creator $11; yearly pricing read from the same page. Checked December 2, 2026.</li>
+      <li>ElevenLabs pricing FAQ — 1 credit per character on the website; API v4/v3/Multilingual v2 at 1 credit and Turbo/Flash/v3 Conversational at 0.5; speech to text 330 per minute; music about 900 per minute; dubbing 2,000 to 13,500 per minute depending on product. Checked December 2, 2026.</li>
+      <li>AI Calc Lab, <a href="ai-voice-cost-calculator.html">AI voiceover &amp; dubbing cost calculator</a> — the cross-vendor version of this page (ElevenLabs vs Murf vs OpenAI TTS).</li>
+    </ul>
+  </section>
+</div>
+</details>
 </main>
 
 <footer class="site-footer">
@@ -333,9 +532,9 @@
       <h4>Calculators</h4>
       <div class="footer-links">
         <a href="ai-voice-cost-calculator.html">Voice &amp; dubbing</a>
-        <a href="ai-shorts-clipper-calculator.html">Shorts clipping</a>
+        <a href="ai-video-gen-calculator.html">Shorts clipping</a>
         <a href="ai-video-gen-calculator.html">Video generation</a>
-        <a href="llm-api-token-calculator.html">LLM API tokens</a>
+        <a href="ai-api-token-cost-calculator.html">LLM API tokens</a>
         <a href="b2b-automation-roi.html">Workflow automation ROI</a>
         <a href="llms-txt-generator.html">GEO · llms.txt generator</a>
       </div>
